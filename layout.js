@@ -261,6 +261,31 @@
     document.documentElement.classList.remove('rgate-open');
     document.removeEventListener('keydown', trapFocus);
   }
+  // A quien llega desde la landing de Panamá (codexresearchlab.es) no se le muestra
+  // el gate: ya pasó una página de entrada con el aviso de uso en investigación y
+  // el dueño no quiere dos peajes seguidos (2026-11-25). La landing NO pide una
+  // declaración expresa; la que queda registrada es la casilla del checkout. Hacen
+  // falta las dos señales: la marca `rg=lp` que la landing pone en sus enlaces Y que
+  // el navegador diga que viene de ese dominio. Con el enlace copiado o escrito a
+  // mano no hay referente, así que el gate sale igual. La marca se quita de la
+  // barra de direcciones para que no viaje en un enlace compartido.
+  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es'];
+  function arrivedFromLanding() {
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.get('rg') !== 'lp') return false;
+      u.searchParams.delete('rg');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      const ref = document.referrer ? new URL(document.referrer).hostname : '';
+      // En local la landing se sirve desde localhost: solo cuenta si la tienda también.
+      const hosts = location.hostname === 'localhost' ? LANDING_HOSTS.concat('localhost') : LANDING_HOSTS;
+      return hosts.indexOf(ref) >= 0;
+    } catch (e) { return false; }
+  }
+  if (gate && arrivedFromLanding() && !gateAccepted()) {
+    try { localStorage.setItem(GATE_KEY, String(Date.now())); } catch (e) { /* modo privado */ }
+    gateTrack('GateSkipLanding');
+  }
   if (gate && !gateAccepted()) {
     const ship = document.getElementById('rgateShip');
     const paint = () => { if (ship) ship.innerHTML = gateShipLine(); };

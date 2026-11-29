@@ -269,7 +269,10 @@
   // el navegador diga que viene de ese dominio. Con el enlace copiado o escrito a
   // mano no hay referente, así que el gate sale igual. La marca se quita de la
   // barra de direcciones para que no viaje en un enlace compartido.
-  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es'];
+  // 2026-11-29: lo mismo para la página puente de promociones
+  // (verify.codexresearchlab.com, repo landing-verify). Esa sí pide confirmar 21+ y
+  // uso de laboratorio justo al lado del botón de entrada.
+  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es', 'verify.codexresearchlab.com'];
   function arrivedFromLanding() {
     try {
       const u = new URL(location.href);

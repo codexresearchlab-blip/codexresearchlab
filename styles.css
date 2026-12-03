@@ -1283,10 +1283,6 @@ s.was, .pd-price-was {
 .cart-sticky-pay { flex: 0 0 100%; margin: 0; font-size: .74rem; line-height: 1.3; color: var(--muted); text-align: center; }
 .sum-pay { margin: .7rem 0 1.1rem; font-size: .82rem; line-height: 1.5; color: var(--muted); }
 .sum-pay b { color: var(--ink); font-weight: 600; }
-/* La explicación solo bajo el método elegido: con cuatro opciones abiertas el
-   botón de pedir bajaba otra media pantalla. */
-.pay-opt-main .pay-note { display: none; line-height: 1.4; }
-.pay-opt:has(input:checked) .pay-note { display: block; }
 .cart-sticky-total { display: flex; flex-direction: column; line-height: 1.15; }
 .cart-sticky-total span { font-size: .72rem; color: var(--muted); }
 .cart-sticky-total b { font-size: 1.15rem; }
@@ -1618,6 +1614,54 @@ s.was, .pd-price-was {
 .co-notes > summary::-webkit-details-marker { display: none; }
 .co-notes > summary em { font-style: normal; font-weight: 400; color: var(--muted); }
 .co-notes[open] > summary { margin-bottom: .45rem; }
+/* --- Vista de pago (2026-12-03): método primero en rejilla, pedido plegado
+   y barra fija con el botón real de pedir. --- */
+.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.pay-grid .pay-opt { margin-bottom: 0; padding: .7rem .75rem; align-items: flex-start; min-width: 0; }
+.pay-grid .pay-opt input { flex: 0 0 auto; margin-top: .22rem; }
+.pay-sub { display: block; font-weight: 500; font-size: .74rem; line-height: 1.3; color: var(--muted); }
+.pay-hint { margin: .15rem 0 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.pay-hint[hidden] { display: none; }
+
+.cartpage-grid.is-checkout { grid-template-columns: 1.35fr 1fr; }
+.cartpage-grid.is-checkout .checkout-form { max-width: 580px; }
+.co-order > summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  list-style: none; cursor: pointer; font-weight: 600; }
+.co-order > summary::-webkit-details-marker { display: none; }
+.co-order > summary b { font-size: 1.15rem; letter-spacing: -.02em; }
+.co-order > summary span::after { content: ''; display: inline-block; width: .42rem; height: .42rem; margin-left: .55rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-.18rem) rotate(45deg); transition: transform .15s; }
+.co-order[open] > summary span::after { transform: translateY(.05rem) rotate(-135deg); }
+.co-order[open] > summary { margin-bottom: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--border); }
+.co-lines { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .6rem; font-size: .9rem; }
+.co-lines li { display: flex; justify-content: space-between; gap: 1rem; }
+.co-lines em { display: block; font-style: normal; font-size: .8rem; color: var(--muted); }
+.co-edit { display: inline-block; margin: 0 0 1.1rem; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .82rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.cart-sticky.is-submit .cart-sticky-total { flex: 0 0 100%; flex-direction: row; justify-content: space-between; align-items: baseline; }
+.cart-sticky.is-submit .cart-sticky-total span { font-size: .82rem; }
+.cart-sticky.is-submit .btn { flex: 0 0 100%; max-width: 100%; }
+.cart-sticky-msg { flex: 0 0 100%; margin: 0; font-size: .8rem; line-height: 1.35; text-align: center; color: var(--muted); }
+.cart-sticky-msg.err { color: var(--danger); }
+.cart-sticky-msg[hidden] { display: none; }
+
+@media (min-width: 961px) {
+  /* En escritorio el pedido va siempre abierto, a la derecha. */
+  .co-order > summary { cursor: default; pointer-events: none; }
+  .co-order > summary span::after { display: none; }
+}
+@media (max-width: 960px) {
+  .cartpage-grid.is-checkout { grid-template-columns: 1fr; gap: 1.3rem; }
+  .cartpage-grid.is-checkout .cartpage-aside { order: -1; }
+  .cartpage-grid.is-checkout .checkout-form { max-width: none; }
+  .co-order { padding: 1rem 1.1rem; }
+  /* El título no debe empujar el formulario fuera de la primera pantalla. */
+  body.co-mode .page-head { padding: 1.3rem 0 .9rem; }
+  body.co-mode .page-head h1 { margin-top: 0; font-size: 1.55rem; }
+  body.co-mode .footer { padding-bottom: 9rem; }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* ---------- Documento legal (privacidad / términos) ---------- */

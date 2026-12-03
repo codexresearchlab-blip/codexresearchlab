@@ -484,8 +484,8 @@ const COUNTRIES = {
     eta: 'Delivery in 48-72 h', etaShort: '48-72 h',
     etaFigure: '48-72 h', etaFigureLabel: 'Delivery in the U.S.',
     payments: [
-      { id: 'zelle', label: 'Zelle' },
-      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto' },
+      { id: 'zelle', label: 'Zelle', sub: 'Details by email' },
+      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto', sub: 'USDC · USDT' },
     ],
   },
   PA: {
@@ -493,18 +493,19 @@ const COUNTRIES = {
     shipping: { flat: 4, freeThreshold: 100 },
     eta: 'Panama City: 1-2 h · Interior: next-day', etaShort: '1-2 h in Panama City',
     etaFigure: '1-2 h', etaFigureLabel: 'Delivery in Panama City',
-    // `short` es el nombre corto para las listas (barra fija del carrito, pie);
-    // `hint`, la línea que explica el método bajo su opción en el checkout.
+    // `short` es el nombre corto (fichas de pago, barra fija del carrito, pie);
+    // `sub`, la segunda línea de la ficha; `hint`, la frase que explica el
+    // método elegido bajo la rejilla del checkout.
     // Efectivo: contra entrega, solo en Ciudad de Panamá (al interior va por
     // transporte y no hay quien cobre). ACH Express y efectivo desde 2026-12-03.
     payments: [
-      { id: 'yappy', label: 'Yappy',
+      { id: 'yappy', label: 'Yappy', sub: 'Mobile payment',
         hint: 'We send you the payment details on WhatsApp as soon as you order.' },
-      { id: 'ach', label: 'ACH Express',
+      { id: 'ach', label: 'ACH Express', sub: 'Bank transfer',
         hint: 'Bank transfer from your online banking. We send you the account details on WhatsApp.' },
-      { id: 'cash', label: 'Cash on delivery', short: 'Cash',
+      { id: 'cash', label: 'Cash on delivery', short: 'Cash', sub: 'On delivery',
         hint: 'You pay the courier when the order arrives. Panama City only.' },
-      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto' },
+      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto', sub: 'USDC · USDT' },
     ],
   },
 };

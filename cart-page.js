@@ -54,6 +54,16 @@
     render();
   });
   const resetBuyer = () => Object.keys(buyer).forEach((k) => { buyer[k] = ''; });
+  /* Dos vistas en la misma página (auditoría CRO 2026-12-03): «carrito» (líneas,
+     packs, cross-sell) y «pago» (formulario). Antes iba todo seguido y en móvil
+     el botón de pedir quedaba a 2,6 pantallas. La vista de pago se marca con
+     #checkout en la URL para que el botón Atrás del teléfono vuelva al carrito
+     en vez de sacar al visitante de la página. */
+  const CO_HASH = '#checkout';
+  let checkoutMode = location.hash === CO_HASH;
+  let orderOpen = false;    // resumen del pedido desplegado (móvil, vista de pago)
+  let ackChecked = false;   // la casilla 21+ sobrevive a un re-render (cupón, país)
+  const isWide = () => window.matchMedia('(min-width: 961px)').matches;
   let placing = false;      // evita doble envío
   let confirmation = null;  // { id, email } tras una orden aceptada
   const orderId = () => 'CR-' + Date.now().toString(36).toUpperCase().slice(-6);
@@ -248,8 +258,38 @@
                 ${PA_PROVINCES.map((pr) => `<option value="${esc(pr)}" ${pr === paState ? 'selected' : ''}>${esc(pr)}</option>`).join('')}
               </select></label>
           </div>`;
+    // El método de pago va PRIMERO (2026-12-03): era lo último del formulario y
+    // el visitante lo descubría tras dar todos sus datos. Fichas compactas en
+    // rejilla de dos columnas; la explicación del elegido, en una línea debajo.
+    const chosen = cfg.payments.find((p) => p.id === payId) || cfg.payments[0];
+    const payFirst = `
+        <fieldset class="co-section pay-methods">
+          <legend class="co-title">${T('Payment method')} · ${esc(cfg.label)}</legend>
+          <div class="pay-grid">
+          ${cfg.payments.map((p) => `
+            <label class="pay-opt">
+              <input type="radio" name="payMethod" value="${esc(p.id)}" ${p.id === payId ? 'checked' : ''}>
+              <span class="pay-opt-main">
+                ${esc(T(p.short || p.label))}
+                ${p.sub ? `<small class="pay-sub">${esc(T(p.sub))}</small>` : ''}
+              </span>
+            </label>`).join('')}
+          </div>
+          <p class="pay-hint" id="payHint" ${chosen.hint ? '' : 'hidden'}>${chosen.hint ? esc(T(chosen.hint)) : ''}</p>
+          ${cfg.payments.some((p) => p.id === 'crypto') ? `
+            <div class="co-field pay-asset" id="coAssetRow" ${payId === 'crypto' ? '' : 'hidden'}>
+              <label for="coAsset">${T('Stablecoin')}</label>
+              <select id="coAsset">
+                <option value="USDC">USDC</option>
+                <option value="USDT">USDT</option>
+              </select>
+              <small class="pay-note">${T('You\'ll pay from your own wallet on Ethereum. Network fees are paid by you.')}</small>
+            </div>` : ''}
+        </fieldset>`;
     return `
       <form class="checkout-form" id="checkoutForm" novalidate>
+        ${payFirst}
+
         <div class="co-section">
           <span class="co-title">${T('Your details')}</span>
           <label class="co-field"><span>${T('Full name')}</span>
@@ -266,46 +306,36 @@
           ${notes}
         </div>
 
-        <fieldset class="co-section pay-methods">
-          <legend class="co-title">${T('Payment method')} · ${esc(cfg.label)}</legend>
-          ${cfg.payments.map((p) => `
-            <label class="pay-opt">
-              <input type="radio" name="payMethod" value="${esc(p.id)}" ${p.id === payId ? 'checked' : ''}>
-              <span class="pay-opt-main">
-                ${esc(T(p.label))}
-                ${p.hint ? `<small class="pay-note">${esc(T(p.hint))}</small>` : ''}
-              </span>
-            </label>`).join('')}
-          ${cfg.payments.some((p) => p.id === 'crypto') ? `
-            <div class="co-field pay-asset" id="coAssetRow" ${payId === 'crypto' ? '' : 'hidden'}>
-              <label for="coAsset">${T('Stablecoin')}</label>
-              <select id="coAsset">
-                <option value="USDC">USDC</option>
-                <option value="USDT">USDT</option>
-              </select>
-              <small class="pay-note">${T('You\'ll pay from your own wallet on Ethereum. Network fees are paid by you.')}</small>
-            </div>` : ''}
-        </fieldset>
-
         <label class="co-ack">
-          <input type="checkbox" id="coAck" required>
+          <input type="checkbox" id="coAck" required ${ackChecked ? 'checked' : ''}>
           <span>${T('I confirm I am 21 or older and that I am purchasing these products for laboratory research use only. They are not for human or animal consumption.')} <a href="usage/" target="_blank" rel="noopener">${T('Read the usage notice')}</a></span>
         </label>
 
         <p class="co-msg" id="coMsg" role="alert" hidden></p>
         <button type="submit" class="btn btn-primary sum-checkout" id="coSubmit">${c.icon}${c.btn}</button>
         <p class="sum-note" id="coNote">${c.note}</p>
+        <!-- Antes: cuatro sellos con icono y una tarjeta «Codex Guarantee» con
+             su emblema. Ahora una nota de texto (2026-10-18). -->
+        <p class="sum-trust">${T('Sealed packaging')} · ${T('Batch-verified with COA')}. ${T('Every batch is third-party tested. If your COA doesn’t match, we make it right.')}</p>
       </form>`;
   }
 
   // Actualiza sólo el botón/nota al cambiar de método (sin re-render, conserva lo escrito).
+  // La barra fija lleva el mismo botón, así que cambia con él.
   function updateCheckoutButton() {
     const btn = document.getElementById('coSubmit');
     const note = document.getElementById('coNote');
     if (!btn) return;
-    const c = checkoutLabel(country(), currentPayment());
+    const cfg = country();
+    const payId = currentPayment();
+    const c = checkoutLabel(cfg, payId);
     btn.innerHTML = c.icon + c.btn;
+    const stickyBtn = document.getElementById('cartStickySubmit');
+    if (stickyBtn) stickyBtn.innerHTML = c.icon + c.btn;
     if (note) note.textContent = c.note;
+    const hint = document.getElementById('payHint');
+    const chosen = cfg.payments.find((p) => p.id === payId) || {};
+    if (hint) { hint.textContent = chosen.hint ? T(chosen.hint) : ''; hint.hidden = !chosen.hint; }
   }
 
   // Pantalla de éxito tras una orden aceptada.
@@ -390,11 +420,8 @@
           : `<div class="coupon-msg err">${T('Code')} “${esc(coupon)}” ${T('is not valid.')}</div>`)
       : '';
 
-    return `
-      <aside class="cartpage-aside">
-        <div class="summary-card">
-          <h3>${T('Order summary')}</h3>
-
+    // Cupón + importes: lo mismo en las dos vistas.
+    const body = `
           <form class="coupon-row" id="couponForm">
             <input type="text" id="couponInput" placeholder="${T('Discount code')}" aria-label="${T('Discount code')}" value="${coupon && !validCoupon(coupon) ? esc(coupon) : ''}">
             <button type="submit" class="btn btn-ghost">${T('Apply')}</button>
@@ -408,16 +435,36 @@
             <div class="sum-row"><span>${T('Shipping')}</span><span>${s.shipping === 0 ? `<b class="free">${T('Free')}</b>` : money(s.shipping)}</span></div>
             <p class="sum-eta">${T(cfg.eta)}</p>
             <div class="sum-row total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>
-          </div>
+          </div>`;
+
+    // Vista de pago: el pedido queda en una línea («Tu pedido · 2 productos ·
+    // $198.00») que se despliega. En escritorio va abierto, a la derecha.
+    if (checkoutMode) {
+      const n = s.lines.reduce((k, l) => k + l.qty, 0);
+      return `
+      <aside class="cartpage-aside">
+        <details class="summary-card co-order" id="coOrder" ${orderOpen || isWide() ? 'open' : ''}>
+          <summary>
+            <span>${T('Your order')} · ${n === 1 ? T('1 item') : T('{n} items', { n })}</span>
+            <b>${money(s.total)}</b>
+          </summary>
+          <ul class="co-lines">
+            ${s.lines.map((l) => `<li><span>${esc(l.name)} <em>${esc(T(l.size))} × ${l.qty}</em></span><span>${money(l.subtotal)}</span></li>`).join('')}
+          </ul>
+          <button type="button" class="co-edit" id="coEdit">${T('Edit cart')}</button>
+          ${body}
+        </details>
+      </aside>`;
+    }
+
+    return `
+      <aside class="cartpage-aside">
+        <div class="summary-card">
+          <h3>${T('Order summary')}</h3>
+          ${body}
           <p class="sum-pay">${T('You pay with')} <b>${payList(cfg)}</b>. ${T('No card needed.')}</p>
-
-          ${checkoutForm(s, cfg, payId)}
-
-          <!-- Antes: cuatro sellos con icono y una tarjeta «Codex Guarantee» con
-               su emblema. Ahora una nota de texto (2026-10-18). -->
-          <p class="sum-trust">${T('Sealed packaging')} · ${T('Batch-verified with COA')}. ${T('Every batch is third-party tested. If your COA doesn’t match, we make it right.')}</p>
+          <button type="button" class="btn btn-primary sum-checkout" id="goCheckout">${T('Complete order')}</button>
         </div>
-
       </aside>`;
   }
 
@@ -495,10 +542,35 @@
   // ---------- Render principal ----------
   function render() {
     // Tras una orden aceptada, mostramos la confirmación (el carrito ya se vació).
-    if (confirmation) { root.innerHTML = confirmationView(confirmation); return; }
     const s = compute();
+    const inCheckout = !confirmation && checkoutMode && s.lines.length > 0;
+    document.body.classList.toggle('co-mode', inCheckout);
+    const h1 = document.querySelector('.page-head h1');
+    if (h1) {
+      if (!h1.dataset.cart) h1.dataset.cart = h1.textContent;
+      h1.textContent = inCheckout ? T('Complete your order') : h1.dataset.cart;
+    }
+    if (confirmation) { root.innerHTML = confirmationView(confirmation); return; }
     if (!s.lines.length) {
       root.innerHTML = emptyState();
+    } else if (inCheckout) {
+      // Vista de pago: formulario a la izquierda, pedido plegado. Sin cross-sell
+      // ni packs: aquí solo queda terminar. La barra fija lleva el botón REAL
+      // (form="checkoutForm"), no un enlace que baja al formulario.
+      const cfg = country();
+      const c = checkoutLabel(cfg, currentPayment());
+      root.innerHTML = `
+        <div class="cartpage-grid is-checkout">
+          <div class="cartpage-main">
+            ${checkoutForm(s, cfg, currentPayment())}
+          </div>
+          ${summary(s)}
+        </div>
+        <div class="cart-sticky is-submit" id="cartSticky" hidden>
+          <p class="cart-sticky-msg" id="coStickyMsg" role="alert" hidden></p>
+          <div class="cart-sticky-total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>
+          <button type="submit" form="checkoutForm" class="btn btn-primary" id="cartStickySubmit">${c.icon}${c.btn}</button>
+        </div>`;
     } else {
       root.innerHTML = `
         <div class="cartpage-grid">
@@ -580,16 +652,34 @@
       checkoutForm.addEventListener('submit', (e) => { e.preventDefault(); placeOrder(); });
     }
 
-    // Barra sticky (móvil): lleva al formulario; se oculta cuando el botón real ya se ve.
-    const stickyGo = document.getElementById('cartStickyGo');
-    if (stickyGo) stickyGo.addEventListener('click', () => {
-      const f = document.getElementById('checkoutForm');
-      if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const first = document.getElementById('coName');
-      if (first) setTimeout(() => first.focus({ preventScroll: true }), 350);
+    // Paso a la vista de pago (botón del resumen y barra fija) y vuelta al carrito.
+    ['goCheckout', 'cartStickyGo'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', enterCheckout);
     });
+    const edit = document.getElementById('coEdit');
+    if (edit) edit.addEventListener('click', leaveCheckout);
+    const order = document.getElementById('coOrder');
+    if (order) order.addEventListener('toggle', () => { orderOpen = order.open; });
+    const ack = document.getElementById('coAck');
+    if (ack) ack.addEventListener('change', () => { ackChecked = ack.checked; });
+
+    // La barra fija repite el botón de pedir, así que también tiene que decir
+    // por qué no avanzó: copia el mensaje del formulario, que puede estar fuera
+    // de pantalla cuando se pulsa desde arriba.
+    const msgEl = document.getElementById('coMsg');
+    const stMsg = document.getElementById('coStickyMsg');
+    if (msgEl && stMsg && 'MutationObserver' in window) {
+      new MutationObserver(() => {
+        stMsg.textContent = msgEl.textContent;
+        stMsg.hidden = msgEl.hidden;
+        stMsg.className = 'cart-sticky-msg' + (/\berr\b/.test(msgEl.className) ? ' err' : '');
+      }).observe(msgEl, { attributes: true, childList: true, characterData: true, subtree: true });
+    }
+
+    // Barra fija (móvil): se oculta cuando el botón real de la vista ya se ve.
     const sticky = document.getElementById('cartSticky');
-    const submit = document.getElementById('coSubmit');
+    const submit = document.getElementById('coSubmit') || document.getElementById('goCheckout');
     if (sticky && submit && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((en) => { sticky.hidden = en[0].isIntersecting; }, { threshold: 0 });
       io.observe(submit);
@@ -608,6 +698,41 @@
       });
     }
   }
+
+  function enterCheckout() {
+    if (checkoutMode) return;
+    checkoutMode = true;
+    orderOpen = false;
+    // Ruta absoluta: las páginas en /es/ llevan <base href="/"> y un '#checkout'
+    // suelto se resolvería contra la portada.
+    try { history.pushState({ co: 1 }, '', location.pathname + location.search + CO_HASH); } catch (e) { /* sin historial, sigue igual */ }
+    // Paso nuevo del embudo, entre InitiateCheckout (ver el carrito) y Lead.
+    if (typeof fbq === 'function') fbq('trackCustom', 'CheckoutStart');
+    if (typeof gtag === 'function') gtag('event', 'checkout_start');
+    render();
+    window.scrollTo(0, 0);
+  }
+  function leaveCheckout() {
+    if (!checkoutMode) return;
+    // Si se llegó con el botón, Atrás deshace la entrada y popstate repinta.
+    if (history.state && history.state.co) { history.back(); return; }
+    checkoutMode = false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* idem */ }
+    render();
+    window.scrollTo(0, 0);
+  }
+  // Tras un pedido aceptado no se vuelve a la vista de pago con Atrás.
+  function closeCheckout() {
+    checkoutMode = false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* idem */ }
+  }
+  window.addEventListener('popstate', () => {
+    const m = location.hash === CO_HASH;
+    if (m === checkoutMode || confirmation) return;
+    checkoutMode = m;
+    render();
+    window.scrollTo(0, 0);
+  });
 
   const fireLead = (s) => {
     if (typeof fbq === 'function') fbq('track', 'Lead', { value: s.total, currency: 'USD', content_ids: s.lines.map((l) => l.slug) });
@@ -823,6 +948,8 @@
         email: clean(buyer.email), total: money(s.total), waText,
       };
       resetBuyer();
+      ackChecked = false;
+      closeCheckout();
       placing = false;
       cart.detailed().forEach((l) => cart.remove(l.id)); // vacía el carrito → render()
       render();
@@ -836,8 +963,9 @@
       if (msg) msg.hidden = true;
       const assetEl = document.getElementById('coAsset');
       const asset = (assetEl && assetEl.value) || 'USDC';
-      const setBtn = (t) => { if (btn) { btn.disabled = true; btn.textContent = t; } };
-      const restore = () => { placing = false; if (btn) { btn.disabled = false; btn.textContent = T('Pay with crypto'); } };
+      const btns = [btn, document.getElementById('cartStickySubmit')].filter(Boolean);
+      const setBtn = (t) => btns.forEach((b) => { b.disabled = true; b.textContent = t; });
+      const restore = () => { placing = false; btns.forEach((b) => { b.disabled = false; b.textContent = T('Pay with crypto'); }); };
       let txHash = null;
 
       // Se guarda antes de abrir la wallet: si abandona en ese paso, el pedido
@@ -896,9 +1024,12 @@
           crypto: true, tx: txHash, asset: conf.asset, amount: conf.amount,
         };
         resetBuyer();
+        ackChecked = false;
+        closeCheckout();
         placing = false;
         cart.detailed().forEach((l) => cart.remove(l.id)); // vacía el carrito → render()
         render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         restore();
         const code = String(err && err.message ? err.message : err);
@@ -920,6 +1051,7 @@
             msg.append(T('Your payment went through, but we couldn’t confirm it automatically') + ' (' +
               (CRYPTO_ERRORS[code] || code) + ') ' + T('Transaction') + ' ' + txHash + '. ' + T('Please') + ' ',
               link, ' ' + T('and we’ll release your order.'));
+            msg.scrollIntoView({ block: 'center' });
           }
           return;
         }

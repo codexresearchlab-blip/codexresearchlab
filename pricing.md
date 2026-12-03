@@ -1,6 +1,6 @@
 # Pricing · Codex Research (codexresearchlab.com)
 
-All prices in USD. Last updated: 2026-12-02.
+All prices in USD. Last updated: 2026-12-03.
 Research peptides sold strictly for laboratory research and development, not for
 human or animal consumption.
 
@@ -10,7 +10,7 @@ Panama City: same-day delivery in 1-2 hours, $4 flat. Interior cities (David, Ch
 
 ## Payment methods
 
-Panama: Yappy or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy or Zelle the order is placed on the site and the payment details are sent afterwards (Yappy on WhatsApp, Zelle by email); the order ships once the payment is confirmed.
+Panama: Yappy, ACH Express, cash on delivery (Panama City only) or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy, ACH Express or Zelle the order is placed on the site and the payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery the courier is paid when the order arrives.
 
 ## Catalog
 

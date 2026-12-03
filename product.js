@@ -449,15 +449,29 @@
     const pay = (window.REA.MANUAL_PAY || {})[id] || {};
     if (id === 'crypto') return T('Crypto (USDC or USDT on Ethereum): you pay from your own wallet at checkout.');
     if (id === 'zelle') return pay.to ? T('Zelle: the order confirmation shows where to send the payment.') : T('Zelle: after you place the order we email you the payment details.');
-    if (id === 'yappy') return pay.to ? T('Yappy: the order confirmation shows where to send the payment.') : T('Yappy: after you place the order we send you the payment details on WhatsApp.');
+    if (id === 'yappy' && pay.to) return T('Yappy: the order confirmation shows where to send the payment.');
+    if (id === 'ach' && pay.to) return T('ACH Express: the order confirmation shows where to send the payment.');
+    if (id === 'cash') return T('Cash on delivery: you pay the courier when the order arrives (Panama City only).');
     return '';
   };
+  // «Yappy o ACH Express» / «Yappy, ACH Express o Zelle»
+  const orList = (names) => (names.length < 2 ? names.join('')
+    : T('{a} or {b}', { a: names.slice(0, -1).join(', '), b: names[names.length - 1] }));
   function setEta() {
     const cfg = window.REACountry.config();
     document.getElementById('pdEtaText').textContent = `${T(cfg.eta)} · ${T('sealed packaging')}.`;
-    const manual = cfg.payments.find((m) => m.id === 'zelle' || m.id === 'yappy');
-    document.getElementById('pdPayText').textContent = cfg.payments.map((m) => payLine(m.id)).filter(Boolean).join(' ')
-      + (manual ? ' ' + T('With {method}, the order ships once the payment is confirmed.', { method: manual.label }) : '');
+    const MP = window.REA.MANUAL_PAY || {};
+    // Yappy y ACH Express sin datos publicados se explican igual: una sola frase.
+    const byWa = cfg.payments.filter((m) => (m.id === 'yappy' || m.id === 'ach') && !(MP[m.id] || {}).to);
+    // Se paga antes del envío con todo lo manual menos el efectivo.
+    const prepaid = cfg.payments.filter((m) => m.id === 'zelle' || m.id === 'yappy' || m.id === 'ach');
+    const lines = [];
+    if (byWa.length) lines.push(T('{methods}: after you place the order we send you the payment details on WhatsApp.',
+      { methods: orList(byWa.map((m) => m.label)) }));
+    cfg.payments.forEach((m) => { if (byWa.indexOf(m) < 0) lines.push(payLine(m.id)); });
+    if (prepaid.length) lines.push(T('With {method}, the order ships once the payment is confirmed.',
+      { method: orList(prepaid.map((m) => m.label)) }));
+    document.getElementById('pdPayText').textContent = lines.filter(Boolean).join(' ');
   }
   setEta();
   window.addEventListener('rea-country-change', setEta);

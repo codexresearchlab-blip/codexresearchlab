@@ -166,8 +166,16 @@
   // Zelle (US) y Yappy (PA) son pagos manuales: el pedido se registra aquí y el
   // dinero se manda fuera del sitio. Sin procesador de tarjeta desde el
   // 2026-10-17 (Stripe bloqueó la cuenta).
-  const isManual = (payId) => payId === 'zelle' || payId === 'yappy';
-  const manualName = (payId) => (payId === 'zelle' ? 'Zelle' : 'Yappy');
+  // ACH Express y efectivo contra entrega (PA) se suman el 2026-12-03: mismo
+  // camino manual. El nombre va en inglés a order.php, como el resto del pedido.
+  const MANUAL = { zelle: 'Zelle', yappy: 'Yappy', ach: 'ACH Express', cash: 'Cash on delivery' };
+  const isManual = (payId) => Object.prototype.hasOwnProperty.call(MANUAL, payId);
+  const manualName = (payId) => MANUAL[payId];
+  // Nombres cortos de los métodos del país, para decir cómo se paga ANTES del
+  // formulario (auditoría CRO 2026-12-03: el método aparecía tras siete campos).
+  const payList = (cfg) => cfg.payments.map((p) => esc(T(p.short || p.label))).join(' · ');
+  const PA_PROVINCES = ['Panamá', 'Panamá Oeste', 'Colón', 'Coclé', 'Herrera', 'Los Santos', 'Veraguas',
+    'Chiriquí', 'Bocas del Toro', 'Darién', 'Guna Yala', 'Emberá-Wounaan', 'Ngäbe-Buglé'];
   // Yappy (PA) sigue por WhatsApp; con Zelle (US) el dueño ve el pedido en
   // orders.php y le escribe al cliente por correo con los datos de pago.
   // Mismo correo de contacto de EE. UU. que la cabecera (layout.js).
@@ -180,35 +188,44 @@
       return { btn: T('Pay with crypto'), icon: '',
         note: T('You’ll pay now from your own wallet. The amount is transferred on-chain when you confirm. Network fees are paid by you.') };
     }
+    // El botón dice qué pasa al pulsarlo: «Hacer pedido» a secas no decía cómo
+    // ni cuándo se paga, y la barra fija prometía «Ir a pagar».
+    const getDetails = T('Order and pay with {method}', { method: manualName(payId) });
     if (payId === 'zelle') {
-      return { btn: T('Place order'), icon: '',
+      return { btn: getDetails, icon: '',
         note: T('No charge happens here. We’ll email you the Zelle payment details, and your order ships once the payment is confirmed.') };
     }
-    return { btn: T('Place order'), icon: '',
-      note: T('No charge happens here. After you place the order you’ll see how to pay with {method}, and it ships once the payment is confirmed.', { method: manualName(payId) }) };
+    if (payId === 'cash') {
+      return { btn: T('Order and pay cash on delivery'), icon: '',
+        note: T('No charge happens here. You pay the courier in cash when the order arrives. Panama City only.') };
+    }
+    const pay = MANUAL_PAY[payId] || {};
+    return { btn: pay.to ? T('Place order') : getDetails, icon: '',
+      note: pay.to
+        ? T('No charge happens here. After you place the order you’ll see how to pay with {method}, and it ships once the payment is confirmed.', { method: manualName(payId) })
+        : T('No charge happens here. Right after you order we send you the {method} details on WhatsApp, and it ships once the payment is confirmed.', { method: manualName(payId) }) };
   };
 
   // Formulario único de checkout (US y Panamá, todos los métodos):
   // contacto + dirección obligatorios → método de pago → pagar.
   function checkoutForm(s, cfg, payId) {
-    const postalReq = cfg.code === 'US';
-    const region = cfg.code === 'US' ? 'State' : 'Province';
-    const regionLabel = T(region);
+    const isUS = cfg.code === 'US';
     const c = checkoutLabel(cfg, payId);
-    return `
-      <form class="checkout-form" id="checkoutForm" novalidate>
-        <div class="co-section">
-          <span class="co-title">${T('Your details')}</span>
-          <label class="co-field"><span>${T('Full name')}</span>
-            <input type="text" id="coName" required maxlength="80" autocomplete="name" value="${esc(buyer.name)}" placeholder="${T('First and last name')}"></label>
-          <label class="co-field"><span>${T('Email')}</span>
-            <input type="email" id="coEmail" required maxlength="120" autocomplete="email" value="${esc(buyer.email)}" placeholder="${T('you@email.com')}"></label>
-          <label class="co-field"><span>${T('Phone')}</span>
-            <input type="tel" id="coPhone" required maxlength="40" autocomplete="tel" value="${esc(buyer.phone)}" placeholder="${T('Incl. country code')}"></label>
-        </div>
-
-        <div class="co-section">
-          <span class="co-title">${T('Shipping address')}</span>
+    // Las notas van plegadas en los dos países: casi nadie las usa y eran un
+    // campo más que pasar con el pulgar. Abiertas si ya hay algo escrito.
+    const notes = `
+          <details class="co-notes" ${buyer.notes ? 'open' : ''}>
+            <summary>${T('Add a note')} <em>${T('(optional)')}</em></summary>
+            <label class="co-field"><span class="sr-only">${T('Notes')}</span>
+              <textarea id="coNotes" maxlength="500" rows="2" placeholder="${T('Anything we should know?')}">${esc(buyer.notes)}</textarea></label>
+          </details>`;
+    // Panamá: formulario corto (2026-12-03). Sin apto ni código postal —allí no
+    // se usan—, la dirección admite un punto de referencia, que es como se
+    // reparte, y la provincia es una lista con Panamá ya elegida. EE. UU.
+    // conserva los campos de siempre: el ZIP es obligatorio para el envío.
+    const paState = PA_PROVINCES.indexOf(buyer.state) >= 0 ? buyer.state : PA_PROVINCES[0];
+    const usState = PA_PROVINCES.indexOf(buyer.state) >= 0 ? '' : buyer.state;
+    const address = isUS ? `
           <label class="co-field"><span>${T('Address')}</span>
             <input type="text" id="coAddr1" required maxlength="120" autocomplete="address-line1" value="${esc(buyer.address1)}" placeholder="${T('Street and number')}"></label>
           <label class="co-field"><span>${T('Apt, suite, etc.')} <em>${T('(optional)')}</em></span>
@@ -216,13 +233,37 @@
           <label class="co-field"><span>${T('City')}</span>
             <input type="text" id="coCity" required maxlength="60" autocomplete="address-level2" value="${esc(buyer.city)}" placeholder="${T('City')}"></label>
           <div class="co-grid">
-            <label class="co-field"><span>${regionLabel}</span>
-              <input type="text" id="coState" required maxlength="60" autocomplete="address-level1" value="${esc(buyer.state)}" placeholder="${regionLabel}"></label>
-            <label class="co-field"><span>${T('ZIP / Postal')}${postalReq ? '' : ` <em>${T('(optional)')}</em>`}</span>
-              <input type="text" id="coPostal" ${postalReq ? 'required' : ''} maxlength="20" autocomplete="postal-code" value="${esc(buyer.postal)}" placeholder="${postalReq ? T('ZIP code') : T('Optional')}"></label>
-          </div>
-          <label class="co-field"><span>${T('Notes')} <em>${T('(optional)')}</em></span>
-            <textarea id="coNotes" maxlength="500" rows="2" placeholder="${T('Anything we should know?')}">${esc(buyer.notes)}</textarea></label>
+            <label class="co-field"><span>${T('State')}</span>
+              <input type="text" id="coState" required maxlength="60" autocomplete="address-level1" value="${esc(usState)}" placeholder="${T('State')}"></label>
+            <label class="co-field"><span>${T('ZIP / Postal')}</span>
+              <input type="text" id="coPostal" required maxlength="20" autocomplete="postal-code" value="${esc(buyer.postal)}" placeholder="${T('ZIP code')}"></label>
+          </div>` : `
+          <label class="co-field"><span>${T('Address or reference point')}</span>
+            <input type="text" id="coAddr1" required maxlength="120" autocomplete="street-address" value="${esc(buyer.address1)}" placeholder="${T('Neighborhood, street, building or house')}"></label>
+          <div class="co-grid co-grid-keep">
+            <label class="co-field"><span>${T('City')}</span>
+              <input type="text" id="coCity" required maxlength="60" autocomplete="address-level2" value="${esc(buyer.city)}" placeholder="${T('City')}"></label>
+            <label class="co-field"><span>${T('Province')}</span>
+              <select id="coState" required autocomplete="address-level1">
+                ${PA_PROVINCES.map((pr) => `<option value="${esc(pr)}" ${pr === paState ? 'selected' : ''}>${esc(pr)}</option>`).join('')}
+              </select></label>
+          </div>`;
+    return `
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <div class="co-section">
+          <span class="co-title">${T('Your details')}</span>
+          <label class="co-field"><span>${T('Full name')}</span>
+            <input type="text" id="coName" required maxlength="80" autocomplete="name" value="${esc(buyer.name)}" placeholder="${T('First and last name')}"></label>
+          <label class="co-field"><span>${isUS ? T('Phone') : T('Phone or WhatsApp')}</span>
+            <input type="tel" id="coPhone" required maxlength="40" autocomplete="tel" value="${esc(buyer.phone)}" placeholder="${isUS ? T('Incl. country code') : '6000-0000'}"></label>
+          <label class="co-field"><span>${T('Email')}</span>
+            <input type="email" id="coEmail" required maxlength="120" autocomplete="email" value="${esc(buyer.email)}" placeholder="${T('you@email.com')}"></label>
+        </div>
+
+        <div class="co-section">
+          <span class="co-title">${T('Shipping address')}</span>
+          ${address}
+          ${notes}
         </div>
 
         <fieldset class="co-section pay-methods">
@@ -232,6 +273,7 @@
               <input type="radio" name="payMethod" value="${esc(p.id)}" ${p.id === payId ? 'checked' : ''}>
               <span class="pay-opt-main">
                 ${esc(T(p.label))}
+                ${p.hint ? `<small class="pay-note">${esc(T(p.hint))}</small>` : ''}
               </span>
             </label>`).join('')}
           ${cfg.payments.some((p) => p.id === 'crypto') ? `
@@ -294,6 +336,20 @@
     // cómo pagar y lleva a WhatsApp con el pedido escrito, que es por donde se
     // manda el comprobante.
     const pay = MANUAL_PAY[c.method] || {};
+    // Efectivo contra entrega: no hay pago que mandar. Se confirma por WhatsApp
+    // para acordar la hora, y se paga al mensajero.
+    if (c.method === 'cash') {
+      return `
+      <div class="order-success">
+        <div class="order-success-mark" aria-hidden="true">✓</div>
+        <h2>${T('Order received')}</h2>
+        <p>${T('Thanks! Your order')} <b>${esc(c.id)}</b> ${T('is registered.')}</p>
+        <p>${T('You pay {total} in cash when it arrives. Confirm it on WhatsApp and we’ll tell you the delivery time.', { total: '<b>' + esc(c.total) + '</b>' })}</p>
+        <a class="btn btn-primary" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(c.waText)}" target="_blank" rel="noopener">${WA_ICON}${T('Confirm the order on WhatsApp')}</a>
+        <p class="order-success-sub">${T('Cash on delivery is available in Panama City only.')}</p>
+        <a class="btn" href="${U('catalog/')}">${T('Continue shopping')}</a>
+      </div>`;
+    }
     // Zelle sin datos publicados: el dueño escribe por correo. Sin botón de
     // WhatsApp, que es el número de Panamá.
     if (c.method === 'zelle' && !pay.to) {
@@ -353,6 +409,7 @@
             <p class="sum-eta">${T(cfg.eta)}</p>
             <div class="sum-row total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>
           </div>
+          <p class="sum-pay">${T('You pay with')} <b>${payList(cfg)}</b>. ${T('No card needed.')}</p>
 
           ${checkoutForm(s, cfg, payId)}
 
@@ -454,8 +511,9 @@
         </div>
         ${crossSell(s)}
         <div class="cart-sticky" id="cartSticky" hidden>
+          <p class="cart-sticky-pay">${T('You pay with')} ${payList(country())}</p>
           <div class="cart-sticky-total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>
-          <button class="btn btn-primary" id="cartStickyGo">${T('Checkout')}</button>
+          <button class="btn btn-primary" id="cartStickyGo">${T('Complete order')}</button>
         </div>`;
     }
     wire();
@@ -742,7 +800,8 @@
       placing = true;
       const methodName = manualName(payId);
       const waText =
-        'Hi Codex Research, I placed this order and will pay with ' + methodName + ':\n' +
+        'Hi Codex Research, I placed this order and will pay ' +
+        (payId === 'cash' ? 'in cash on delivery' : 'with ' + methodName) + ':\n' +
         s.lines.map((l) => `• ${l.name} (${l.size}) x${l.qty} - ${money(l.subtotal)}`).join('\n') +
         `\n\nOrder: ${id}` +
         `\nName: ${clean(buyer.name)}` +

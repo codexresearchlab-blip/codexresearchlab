@@ -364,7 +364,7 @@ const FAQS = [
   { q: 'Are these products for human consumption?', a: 'No. All products are sold strictly for research and development purposes and are not intended for human or animal consumption.' },
   { q: 'Who can buy from Codex Research?', a: 'Adults 21 or older buying for laboratory research. At checkout you confirm that the order is for research use only and not for human or animal consumption. We do not sell for personal use, and we cancel any order that refers to human use, dosing or administration.' },
   { q: 'Do you ship internationally?', a: 'Message us on WhatsApp with your destination country and we’ll confirm coverage, timing and cost before you pay.' },
-  { q: 'What payment methods do you accept?', a: 'Panamá: Yappy or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy or Zelle you place the order on the site and we send you the payment details (Yappy on WhatsApp, Zelle by email); the order ships once the payment is confirmed.' },
+  { q: 'What payment methods do you accept?', a: 'Panamá: Yappy, ACH Express, cash on delivery (Panama City only) or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy, ACH Express or Zelle you place the order on the site and we send you the payment details (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery you pay the courier when the order arrives.' },
   { q: 'How should I store the products?', a: 'Lyophilized vials are stored cool and protected from light, and kept refrigerated (2-8 °C) once in solution. Every vial label shows its storage conditions.' },
 ];
 
@@ -376,7 +376,7 @@ const FAQS_ES = [
   { q: '¿Estos productos son para consumo humano?', a: 'No. Todos los productos se venden estrictamente para fines de investigación y desarrollo, y no están destinados al consumo humano ni animal.' },
   { q: '¿Quién puede comprar en Codex Research?', a: 'Mayores de 21 años que compran para investigación de laboratorio. Al finalizar la compra confirmas que el pedido es solo para uso en investigación y no para consumo humano ni animal. No vendemos para uso personal y cancelamos cualquier pedido que hable de uso humano, dosis o administración.' },
   { q: '¿Hacen envíos internacionales?', a: 'Escríbenos por WhatsApp con tu país de destino y te confirmamos cobertura, tiempo y costo antes de que pagues.' },
-  { q: '¿Qué métodos de pago aceptan?', a: 'Panamá: Yappy o cripto (USDC o USDT en Ethereum). Estados Unidos: Zelle o cripto. La cripto se paga en nuestro propio checkout desde tu wallet. Con Yappy o Zelle haces el pedido en el sitio y te mandamos los datos de pago (Yappy por WhatsApp, Zelle por correo); el pedido sale en cuanto se confirma el pago.' },
+  { q: '¿Qué métodos de pago aceptan?', a: 'Panamá: Yappy, ACH Express, efectivo contra entrega (solo en Ciudad de Panamá) o cripto (USDC o USDT en Ethereum). Estados Unidos: Zelle o cripto. La cripto se paga en nuestro propio checkout desde tu wallet. Con Yappy, ACH Express o Zelle haces el pedido en el sitio y te mandamos los datos de pago (Yappy y ACH Express por WhatsApp, Zelle por correo); el pedido sale en cuanto se confirma el pago. Con efectivo contra entrega le pagas al mensajero cuando recibes el pedido.' },
   { q: '¿Cómo debo almacenar los productos?', a: 'Los viales liofilizados se guardan en un lugar fresco y protegidos de la luz, y refrigerados (2-8 °C) una vez en disolución. La etiqueta de cada vial indica sus condiciones de almacenamiento.' },
 ];
 
@@ -485,7 +485,7 @@ const COUNTRIES = {
     etaFigure: '48-72 h', etaFigureLabel: 'Delivery in the U.S.',
     payments: [
       { id: 'zelle', label: 'Zelle' },
-      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)' },
+      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto' },
     ],
   },
   PA: {
@@ -493,21 +493,32 @@ const COUNTRIES = {
     shipping: { flat: 4, freeThreshold: 100 },
     eta: 'Panama City: 1-2 h · Interior: next-day', etaShort: '1-2 h in Panama City',
     etaFigure: '1-2 h', etaFigureLabel: 'Delivery in Panama City',
+    // `short` es el nombre corto para las listas (barra fija del carrito, pie);
+    // `hint`, la línea que explica el método bajo su opción en el checkout.
+    // Efectivo: contra entrega, solo en Ciudad de Panamá (al interior va por
+    // transporte y no hay quien cobre). ACH Express y efectivo desde 2026-12-03.
     payments: [
-      { id: 'yappy', label: 'Yappy' },
-      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)' },
+      { id: 'yappy', label: 'Yappy',
+        hint: 'We send you the payment details on WhatsApp as soon as you order.' },
+      { id: 'ach', label: 'ACH Express',
+        hint: 'Bank transfer from your online banking. We send you the account details on WhatsApp.' },
+      { id: 'cash', label: 'Cash on delivery', short: 'Cash',
+        hint: 'You pay the courier when the order arrives. Panama City only.' },
+      { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto' },
     ],
   },
 };
 
-/* Datos para pagar con Zelle (US) o Yappy (PA). Son pagos manuales: el pedido
-   se registra en el sitio y se confirma a mano al ver el dinero. Si se rellenan,
-   la confirmación del pedido los enseña; vacíos, dice que se mandan por
-   WhatsApp (Yappy) o por correo (Zelle). No hay procesador de tarjeta desde el 2026-10-17 (Stripe bloqueó la
+/* Datos para pagar con Zelle (US) o con Yappy / ACH Express (PA). Son pagos
+   manuales: el pedido se registra en el sitio y se confirma a mano al ver el
+   dinero. Si se rellenan, la confirmación del pedido los enseña; vacíos, dice
+   que se mandan por WhatsApp (Yappy, ACH Express) o por correo (Zelle). El
+   efectivo contra entrega no lleva datos: se paga al recibir. No hay procesador de tarjeta desde el 2026-10-17 (Stripe bloqueó la
    cuenta). */
 const MANUAL_PAY = {
   zelle: { to: '', name: '' },   // correo o teléfono de Zelle, y a nombre de quién
   yappy: { to: '', name: '' },   // número de Yappy (o @directorio), y a nombre de quién
+  ach: { to: '', name: '' },     // banco + número de cuenta, y a nombre de quién
 };
 
 const COUPONS = {
@@ -602,8 +613,8 @@ function panamaBlockEs(p) {
 <p>Los pedidos de ${n} ${p.mg} en Panamá salen de nuestro inventario local. En Ciudad de Panamá
 la entrega tarda de 1 a 2 horas; en el interior (David, Chitré, Colón y otras ciudades), llega
 el siguiente día hábil por transporte Fergunson. El envío cuesta $4 y es gratis en pedidos sobre
-$100. El precio es el mismo en todo el país, desde $${from} USD, y se paga con Yappy o con
-cripto.</p>
+$100. El precio es el mismo en todo el país, desde $${from} USD, y se paga con Yappy, ACH
+Express o cripto; en Ciudad de Panamá también en efectivo contra entrega.</p>
 <p>${batch ? `Cada vial lleva impreso su número de lote (el vigente es ${batch.code}) y se puede
 comprobar en la <a href="es/verify/">página de verificación</a>, con el certificado de análisis
 de un laboratorio independiente disponible antes de comprar. ` : ''}Solo para uso de
@@ -1342,10 +1353,12 @@ const SHIPPING_LINE_PA = 'Panama City: same-day delivery in 1-2 hours, $4 flat. 
   '(David, Chitre, Colon and more): next business day via Fergunson transport. Free shipping over $100. ' +
   'Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.';
 const shippingLineFor = (p) => (noUsShipping(p) ? SHIPPING_LINE_PA : SHIPPING_LINE);
-const PAYMENT_LINE = 'Panama: Yappy or crypto (USDC or USDT on Ethereum). United States: Zelle or ' +
-  'crypto. Crypto is paid on our own checkout from your wallet. With Yappy or Zelle the order is ' +
-  'placed on the site and the payment details are sent afterwards (Yappy on WhatsApp, Zelle by ' +
-  'email); the order ships once the payment is confirmed.';
+const PAYMENT_LINE = 'Panama: Yappy, ACH Express, cash on delivery (Panama City only) or crypto ' +
+  '(USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout ' +
+  'from your wallet. With Yappy, ACH Express or Zelle the order is placed on the site and the ' +
+  'payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the ' +
+  'order ships once the payment is confirmed. With cash on delivery the courier is paid when the ' +
+  'order arrives.';
 
 /* FAQ por producto, derivado del propio producto: build-seo.js lo hornea en el HTML
    y en el JSON-LD, y product.js lo pinta al hidratar. Vive aquí para que las dos
@@ -1416,7 +1429,7 @@ function productFaqEs(p) {
   // Responde a «comprar [producto] panamá» con lo que de verdad pasa al comprar.
   const where = { q: `¿Dónde comprar ${the} en Panamá?`,
     a: `En Codex Research (codexresearchlab.com). ${The} se agrega al carrito en el sitio y se paga con ` +
-       'Yappy o con cripto. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y ' +
+       'Yappy, ACH Express o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y ' +
        'al interior (David, Chitré, Colón) al día hábil siguiente.' +
        (isDiluent(p) ? '' : ' Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.') };
   const list = p.sizes.map((z) => `${SIZE_ES[z.label] || z.label}: $${z.price.toFixed(2)} USD`).join('. ');

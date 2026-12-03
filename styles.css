@@ -1127,7 +1127,9 @@ s.was, .pd-price-was {
   width: 100%; margin-top: .75rem; padding: .6rem .8rem; border: 1px dashed var(--border); border-radius: 10px;
   background: transparent; font: inherit; font-size: .85rem; text-align: left; color: var(--ink); cursor: pointer; }
 .ci-pack:hover { border-style: solid; border-color: var(--ink); }
-.ci-pack em { font-style: normal; color: #1f7a55; font-weight: 600; white-space: nowrap; }
+/* Sin nowrap: en móvil «$22.80 menos que 3 viales sueltos» se salía de la
+   tarjeta y quedaba cortado (2026-12-03). */
+.ci-pack em { font-style: normal; color: #1f7a55; font-weight: 600; }
 .ci-price b { font-size: 1.05rem; }
 .ci-price span { display: block; font-size: .76rem; color: var(--muted); }
 .cartpage-continue { display: inline-block; margin-top: 1.3rem; font-weight: 600; font-size: .9rem; color: var(--accent); }
@@ -1276,6 +1278,15 @@ s.was, .pd-price-was {
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 -1px 0 rgba(20,22,28,.07), 0 -6px 24px rgba(29,32,38,.1);
 }
+/* Cómo se paga, antes del formulario: una línea propia encima del total. */
+.cart-sticky { flex-wrap: wrap; row-gap: .4rem; }
+.cart-sticky-pay { flex: 0 0 100%; margin: 0; font-size: .74rem; line-height: 1.3; color: var(--muted); text-align: center; }
+.sum-pay { margin: .7rem 0 1.1rem; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+.sum-pay b { color: var(--ink); font-weight: 600; }
+/* La explicación solo bajo el método elegido: con cuatro opciones abiertas el
+   botón de pedir bajaba otra media pantalla. */
+.pay-opt-main .pay-note { display: none; line-height: 1.4; }
+.pay-opt:has(input:checked) .pay-note { display: block; }
 .cart-sticky-total { display: flex; flex-direction: column; line-height: 1.15; }
 .cart-sticky-total span { font-size: .72rem; color: var(--muted); }
 .cart-sticky-total b { font-size: 1.15rem; }
@@ -1599,7 +1610,15 @@ s.was, .pd-price-was {
 .checkout-form .sum-checkout { width: 100%; margin-top: .1rem; }
 @media (max-width: 540px) {
   .co-grid { grid-template-columns: 1fr; }
+  /* Ciudad + provincia (Panamá) caben lado a lado también en móvil. */
+  .co-grid.co-grid-keep { grid-template-columns: 1fr 1fr; }
 }
+/* Notas plegadas: un enlace en vez de un campo más. */
+.co-notes > summary { cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.co-notes > summary::-webkit-details-marker { display: none; }
+.co-notes > summary em { font-style: normal; font-weight: 400; color: var(--muted); }
+.co-notes[open] > summary { margin-bottom: .45rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* ---------- Documento legal (privacidad / términos) ---------- */
 .legal-doc { max-width: 760px; color: var(--ink); }
@@ -1795,7 +1814,7 @@ a, button, input, select, textarea, label, summary,
    (`:has` ya se usa arriba para el esqueleto de las fotos.) */
 @media (max-width: 960px) {
   body:has(.pd-sticky) .footer,
-  body:has(.cart-sticky) .footer { padding-bottom: 6.5rem; }
+  body:has(.cart-sticky) .footer { padding-bottom: 8rem; }
 }
 
 /* --- 6. Objetivo táctil del botón de cuenta --------------------------

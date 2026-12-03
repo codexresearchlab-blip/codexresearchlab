@@ -4,9 +4,10 @@
 > batch-verified with a third-party certificate of analysis (COA) and 99% HPLC purity.
 > Same-day delivery in Panama City (1-2 hours) and shipping across Panama and
 > the United States. Orders are placed on the site and paid with crypto (USDC/USDT),
-> Zelle (United States) or Yappy (Panama); Zelle and Yappy are confirmed by hand before shipping.
+> Zelle (United States), or Yappy, ACH Express or cash on delivery (Panama); Zelle, Yappy and ACH
+> Express are confirmed by hand before shipping, and cash is paid to the courier on delivery.
 
-Last updated: 2026-12-02. Machine-readable pricing: https://codexresearchlab.com/pricing.md
+Last updated: 2026-12-03. Machine-readable pricing: https://codexresearchlab.com/pricing.md
 
 All products are sold strictly for laboratory research and development. They are not for
 human or animal consumption and are not intended to diagnose, treat, cure or prevent any
@@ -16,7 +17,7 @@ disease. Dosage and clinical questions are outside what this catalog documents.
 
 Panama City: same-day delivery in 1-2 hours, $4 flat. Interior cities (David, Chitre, Colon and more): next business day via Fergunson transport. United States: $20 from U.S. stock, 48-72 hours. Free shipping over $100 (Panama) or $250 (U.S.). Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.
 
-Panama: Yappy or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy or Zelle the order is placed on the site and the payment details are sent afterwards (Yappy on WhatsApp, Zelle by email); the order ships once the payment is confirmed.
+Panama: Yappy, ACH Express, cash on delivery (Panama City only) or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy, ACH Express or Zelle the order is placed on the site and the payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery the courier is paid when the order arrives.
 
 # Catalog
 
@@ -511,7 +512,7 @@ Message us on WhatsApp with your destination country and we’ll confirm coverag
 
 ### What payment methods do you accept?
 
-Panamá: Yappy or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy or Zelle you place the order on the site and we send you the payment details (Yappy on WhatsApp, Zelle by email); the order ships once the payment is confirmed.
+Panamá: Yappy, ACH Express, cash on delivery (Panama City only) or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy, ACH Express or Zelle you place the order on the site and we send you the payment details (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery you pay the courier when the order arrives.
 
 ### How should I store the products?
 

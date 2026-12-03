@@ -51,6 +51,8 @@
         <p>El pedido se hace en el checkout del sitio, con dos métodos de pago disponibles.</p>
         <ul>
           <li><b>Yappy:</b> haces el pedido, envías el pago por Yappy y mandas el comprobante por WhatsApp. El pedido sale en cuanto se confirma el pago.</li>
+          <li><b>ACH Express:</b> haces el pedido y recibes los datos de la cuenta por WhatsApp. Transfieres desde tu banca en línea y el pedido sale en cuanto se confirma el pago.</li>
+          <li><b>Efectivo contra entrega:</b> solo en Ciudad de Panamá. Haces el pedido en el sitio y le pagas al mensajero cuando lo recibes.</li>
           <li><b>Cripto:</b> USDC o USDT en Ethereum, enviados desde tu propia billetera y verificados en cadena antes de liberar el pedido.</li>
         </ul>
         <p>Los precios se muestran en dólares estadounidenses, la moneda de curso en Panamá, así que no hay conversión al momento de pagar.</p>
@@ -94,7 +96,7 @@
         },
         {
           "q": "¿Cómo se paga?",
-          "a": "El pedido se hace en el checkout del sitio. Puedes pagar por Yappy, mandando el comprobante por WhatsApp después de pedir, o con cripto en USDC o USDT sobre Ethereum, verificada en cadena antes de liberar el pedido."
+          "a": "El pedido se hace en el checkout del sitio. Puedes pagar por Yappy o ACH Express, mandando el comprobante por WhatsApp después de pedir, en efectivo contra entrega en Ciudad de Panamá, o con cripto en USDC o USDT sobre Ethereum, verificada en cadena antes de liberar el pedido."
         },
         {
           "q": "¿Tengo que pedir por WhatsApp?",
@@ -141,7 +143,7 @@
         <p>En Codex Research, cada lote se analiza en un laboratorio independiente por HPLC y espectrometría de masas, y el COA completo está disponible a solicitud antes de pagar. Para confirmar que un vial es auténtico, ingresa su número de lote en la <a href="verify/">página de verificación</a>: un número válido devuelve el producto y confirma que está registrado. Si un número no aparece, puedes enviarlo al equipo para que lo revise.</p>
 
         <h2>Comprar en Panamá</h2>
-        <p>En Panamá puedes pedir el COA antes de ordenar, pagar con Yappy o cripto, y recibir tu pedido en 1 a 2 horas dentro de la ciudad. La guía completa de <a href="article/buy-research-peptides-panama/">cómo comprar péptidos de investigación en Panamá</a> cubre el envío y el pago en detalle.</p>
+        <p>En Panamá puedes pedir el COA antes de ordenar, pagar con Yappy, ACH Express, efectivo contra entrega o cripto, y recibir tu pedido en 1 a 2 horas dentro de la ciudad. La guía completa de <a href="article/buy-research-peptides-panama/">cómo comprar péptidos de investigación en Panamá</a> cubre el envío y el pago en detalle.</p>
 
         <h2>Empieza por la etiqueta, no por el anuncio</h2>
         <p>La verificación va en una sola dirección: del vial que tienes en la mano hacia el papel. Cada vial de Codex Research lleva un número de lote con el formato CDX-NNNN (por ejemplo, CDX-1017), y esa cadena es la llave de todo lo demás. Léela primero en la etiqueta y después comprueba que esa misma cadena aparece en el certificado que te enviaron. Un COA que no nombra tu lote es un documento sobre otro material, por buenos que se vean los números.</p>

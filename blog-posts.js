@@ -2468,6 +2468,8 @@
         <p>The order is placed at checkout on the site, with two payment methods available.</p>
         <ul>
           <li><b>Yappy:</b> you place the order, send the payment by Yappy and share the receipt on WhatsApp. The order ships once the payment is confirmed.</li>
+          <li><b>ACH Express:</b> you place the order and receive the account details on WhatsApp. You transfer from your online banking, and the order ships once the payment is confirmed.</li>
+          <li><b>Cash on delivery:</b> in Panama City only. You place the order on the site and pay the courier when it arrives.</li>
           <li><b>Crypto:</b> USDC or USDT on Ethereum, sent from your own wallet and verified on-chain before the order is released.</li>
         </ul>
         <p>Prices are shown in U.S. dollars, the currency used in Panama, so there is no conversion at the point of payment.</p>
@@ -2517,7 +2519,7 @@
         },
         {
           "q": "How is payment handled?",
-          "a": "The order is placed at checkout on the site. You can pay by Yappy, sending the receipt on WhatsApp after ordering, or with crypto as USDC or USDT on Ethereum, verified on-chain before the order is released."
+          "a": "The order is placed at checkout on the site. You can pay by Yappy or ACH Express, sending the receipt on WhatsApp after ordering, in cash on delivery in Panama City, or with crypto as USDC or USDT on Ethereum, verified on-chain before the order is released."
         },
         {
           "q": "Do I have to order through WhatsApp?",
@@ -2589,7 +2591,7 @@
         <p>At Codex Research, every batch is third-party tested with HPLC and mass spectrometry, and the full COA is available on request before you pay. To confirm a vial is genuine, enter its batch number on the <a href="verify/">batch verification page</a>: a valid number returns the product and confirms it is on record. If a number does not match, you can send it to the team to check.</p>
 
         <h2>Buying in Panama</h2>
-        <p>In Panama, you can ask for the COA before you order, pay with Yappy or crypto, and receive your order in 1-2 hours in Panama City. See the full guide to <a href="article/buy-research-peptides-panama/">buying research peptides in Panama</a> for shipping and payment details.</p>
+        <p>In Panama, you can ask for the COA before you order, pay with Yappy, ACH Express, cash on delivery or crypto, and receive your order in 1-2 hours in Panama City. See the full guide to <a href="article/buy-research-peptides-panama/">buying research peptides in Panama</a> for shipping and payment details.</p>
 
         <h2>Start from the label, not from the listing</h2>
         <p>Verification runs in one direction: from the vial in your hand back to the paperwork. Every Codex Research vial carries a batch number in the format CDX-NNNN (for example, CDX-1017), and that string is the key to everything else. Read it off the label first, then check that the same string appears on the certificate you were sent. A COA that does not name your batch is a document about some other material, however impressive the numbers on it look.</p>

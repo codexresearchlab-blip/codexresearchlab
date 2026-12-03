@@ -375,7 +375,7 @@
     if (foot) foot.innerHTML = isPA ? waLink : mailLink;
     // Medios de pago según el país: los mismos que anuncia la barra superior.
     const pay = document.getElementById('footerPay');
-    if (pay) pay.innerHTML = [isPA ? 'Yappy' : 'Zelle', 'USDC', 'USDT']
+    if (pay) pay.innerHTML = (isPA ? ['Yappy', 'ACH Express', T('Cash')] : ['Zelle']).concat(['USDC', 'USDT'])
       .map(m => `<li>${m}</li>`).join('');
   }
   window.addEventListener('rea-country-change', updateContact);

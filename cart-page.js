@@ -66,7 +66,34 @@
   const isWide = () => window.matchMedia('(min-width: 961px)').matches;
   let placing = false;      // evita doble envío
   let confirmation = null;  // { id, email } tras una orden aceptada
-  const orderId = () => 'CR-' + Date.now().toString(36).toUpperCase().slice(-6);
+  /* Número de pedido: la hora (lo ordena) y cuatro caracteres al azar, para
+     que no se pueda adivinar el de otro cliente. */
+  const azar = (n) => {
+    const b = new Uint8Array(n);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  };
+  const orderId = () => 'CR-' + Date.now().toString(36).toUpperCase().slice(-6)
+    + parseInt(azar(3), 16).toString(36).toUpperCase().padStart(4, '0').slice(-4);
+  /* Llave del pedido: sólo quien la tiene puede volver a guardarlo (el pago en
+     cripto lo guarda dos veces). Vive en esta pestaña; si se recarga, sigue. */
+  const orderKey = (id) => {
+    try {
+      const k = sessionStorage.getItem('okey:' + id);
+      if (k) return k;
+      const n = azar(16);
+      sessionStorage.setItem('okey:' + id, n);
+      return n;
+    } catch (e) {
+      orderKey.mem = orderKey.mem || {};
+      return orderKey.mem[id] || (orderKey.mem[id] = azar(16));
+    }
+  };
+  // Embudo propio (panel «Embudo»): cada paso del checkout, sin lo que se escribe.
+  const track = (step, d) => { if (window.REATrack) window.REATrack.step(step, d); };
+  const FIELD_KEYS = { coName: 'name', coEmail: 'email', coPhone: 'phone', coAddr1: 'address1', coAddr2: 'address2',
+    coCity: 'city', coState: 'state', coPostal: 'postal', coNotes: 'notes', coAck: 'ack' };
+  let fieldsSeen = new Set();   // un aviso por campo y por entrada a la vista de pago
   const WA_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>`;
 
   const country = () => window.REACountry.config();
@@ -346,7 +373,8 @@
     if (c.crypto) {
       const waText = encodeURIComponent(
         'Hi Codex Research, I just paid order ' + c.id + ' with ' + c.asset + '.' +
-        '\nAmount: $' + c.amount +
+        // El importe lleva un sello de menos de un centavo (ver crypto-lib.php): se enseña redondeado.
+        '\nAmount: $' + Number(c.amount).toFixed(2) +
         '\nTransaction: ' + c.tx
       );
       return `
@@ -609,7 +637,7 @@
         if (act === 'inc') cart.setQty(id, line.qty + 1);
         if (act === 'dec') cart.setQty(id, line.qty - 1);
         if (act === 'rm') cart.remove(id);
-        if (act === 'pack3') { cart.remove(id); cart.add(line.slug, PACK3, 1); }
+        if (act === 'pack3') { cart.remove(id, { noTrack: true }); cart.add(line.slug, PACK3, 1); }
       });
     }
 
@@ -621,18 +649,21 @@
         const code = document.getElementById('couponInput').value.trim().toUpperCase();
         coupon = code;
         if (code) localStorage.setItem(COUPON_KEY, code); else localStorage.removeItem(COUPON_KEY);
+        // Sólo se registra el código si existe: lo que alguien teclee de más no sale de aquí.
+        if (code) track('coupon', { detail: validCoupon(code) ? code : 'código no válido' });
         render();
       });
     }
     const rm = root.querySelector('[data-coupon-remove]');
     if (rm) rm.addEventListener('click', () => { coupon = ''; localStorage.removeItem(COUPON_KEY); render(); });
     const applyWelcome = root.querySelector('[data-apply-welcome]');
-    if (applyWelcome) applyWelcome.addEventListener('click', () => { coupon = 'WELCOME10'; localStorage.setItem(COUPON_KEY, coupon); render(); });
+    if (applyWelcome) applyWelcome.addEventListener('click', () => { coupon = 'WELCOME10'; localStorage.setItem(COUPON_KEY, coupon); track('coupon', { detail: coupon }); render(); });
 
     // Método de pago: se guarda y sólo actualiza el botón/nota (conserva el formulario).
     root.querySelectorAll('input[name="payMethod"]').forEach((r) => {
       r.addEventListener('change', () => {
         localStorage.setItem(PAY_KEY, r.value);
+        track('pay_method', { detail: r.value });
         const row = document.getElementById('coAssetRow');
         if (row) row.hidden = r.value !== 'crypto';
         updateCheckoutButton();
@@ -644,7 +675,14 @@
     if (checkoutForm) {
       const bind = (id, key) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('input', () => { buyer[key] = el.value; });
+        if (!el) return;
+        el.addEventListener('input', () => { buyer[key] = el.value; });
+        // `change` salta al salir del campo: avisa de cuál se llenó, nunca de con qué.
+        el.addEventListener('change', () => {
+          if (!el.value.trim() || fieldsSeen.has(key)) return;
+          fieldsSeen.add(key);
+          track('field', { detail: key });
+        });
       };
       bind('coName', 'name'); bind('coEmail', 'email'); bind('coPhone', 'phone');
       bind('coAddr1', 'address1'); bind('coAddr2', 'address2'); bind('coCity', 'city');
@@ -662,7 +700,10 @@
     const order = document.getElementById('coOrder');
     if (order) order.addEventListener('toggle', () => { orderOpen = order.open; });
     const ack = document.getElementById('coAck');
-    if (ack) ack.addEventListener('change', () => { ackChecked = ack.checked; });
+    if (ack) ack.addEventListener('change', () => {
+      ackChecked = ack.checked;
+      if (ack.checked && !fieldsSeen.has('ack')) { fieldsSeen.add('ack'); track('field', { detail: 'ack' }); }
+    });
 
     // La barra fija repite el botón de pedir, así que también tiene que decir
     // por qué no avanzó: copia el mensaje del formulario, que puede estar fuera
@@ -709,6 +750,8 @@
     // Paso nuevo del embudo, entre InitiateCheckout (ver el carrito) y Lead.
     if (typeof fbq === 'function') fbq('trackCustom', 'CheckoutStart');
     if (typeof gtag === 'function') gtag('event', 'checkout_start');
+    fieldsSeen = new Set();
+    track('checkout', { detail: currentPayment() });
     render();
     window.scrollTo(0, 0);
   }
@@ -718,6 +761,7 @@
     if (history.state && history.state.co) { history.back(); return; }
     checkoutMode = false;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* idem */ }
+    track('checkout_back');
     render();
     window.scrollTo(0, 0);
   }
@@ -730,6 +774,9 @@
     const m = location.hash === CO_HASH;
     if (m === checkoutMode || confirmation) return;
     checkoutMode = m;
+    // Atrás del teléfono o «editar carrito»: los dos pasan por aquí.
+    if (m) { fieldsSeen = new Set(); track('checkout', { detail: currentPayment() }); }
+    else track('checkout_back');
     render();
     window.scrollTo(0, 0);
   });
@@ -741,6 +788,12 @@
       items: s.lines.map((l) => ({ item_id: l.slug, item_name: l.name, price: l.unit, quantity: l.qty })),
     });
   };
+
+  // Embudo propio: el pedido y cada línea, para saber qué producto llega al final.
+  function trackOrder(s, id, methodName) {
+    track('order', { detail: methodName + ' · ' + id, value: s.total });
+    s.lines.forEach((l) => track('order_item', { slug: l.slug, detail: String(l.qty), value: l.subtotal }));
+  }
 
   // Registra el uso de un código (para el panel de cupones). Fire-and-forget:
   // no bloquea ni afecta al cliente aunque el contador esté caído.
@@ -787,11 +840,11 @@
   // Fire-and-forget igual que el resto del tracking: pase lo que pase con el
   // servidor, el cliente completa su compra.
   const ORDER_URL = 'https://hooks.codexresearchlab.com/order.php';
-  function saveOrder(s, id, cfg, payLabel, status, extraNote) {
+  function saveOrder(s, id, cfg, payLabel, status, extraNote, payRef) {
     try {
       const notes = [buyer.notes || '', extraNote || ''].filter(Boolean).join(' · ');
       const data = new URLSearchParams({
-        order_id: id, status: status || 'pending',
+        order_id: id, status: status || 'pending', key: orderKey(id), pay_ref: payRef || '',
         name: buyer.name || '', email: buyer.email || '', phone: buyer.phone || '',
         address1: buyer.address1 || '', address2: buyer.address2 || '',
         city: buyer.city || '', state: buyer.state || '', postal: buyer.postal || '',
@@ -887,7 +940,11 @@
     const msg = document.getElementById('coMsg');
     const btn = document.getElementById('coSubmit');
     const setErr = (text) => { if (msg) { msg.className = 'co-msg err'; msg.hidden = false; msg.textContent = text; } };
-    const focusErr = (id, text) => { setErr(text); const el = document.getElementById(id); if (el) el.focus(); };
+    const focusErr = (id, text) => {
+      setErr(text); const el = document.getElementById(id); if (el) el.focus();
+      track('error', { detail: FIELD_KEYS[id] || id });
+    };
+    track('submit', { detail: currentPayment() });
     const get = (id) => { const el = document.getElementById(id); return (el ? el.value : '').trim(); };
 
     // Recoger + persistir todos los campos.
@@ -900,7 +957,7 @@
     const postalReq = cfg.code === 'US';
 
     // Validación: contacto + dirección obligatorios (dirección 2, notas y postal-fuera-de-US opcionales).
-    if (!s.lines.length) return setErr(T('Your cart is empty.'));
+    if (!s.lines.length) { track('error', { detail: 'cart_empty' }); return setErr(T('Your cart is empty.')); }
     if (buyer.name.length < 2) return focusErr('coName', T('Please enter your full name.'));
     if (buyer.email.length > 120 || !EMAIL_RE.test(buyer.email)) return focusErr('coEmail', T('Please enter a valid email address.'));
     if (buyer.phone.replace(/\D/g, '').length < 6) return focusErr('coPhone', T('Please enter a valid phone number.'));
@@ -943,6 +1000,7 @@
       trackCoupon(s, id, cfg, methodName);
       stageForCapi(s, id, cfg);
       saveOrder(s, id, cfg, methodName, 'pending');
+      trackOrder(s, id, methodName);
       confirmation = {
         manual: true, method: payId, methodName, id,
         email: clean(buyer.email), total: money(s.total), waText,
@@ -951,7 +1009,7 @@
       ackChecked = false;
       closeCheckout();
       placing = false;
-      cart.detailed().forEach((l) => cart.remove(l.id)); // vacía el carrito → render()
+      cart.detailed().forEach((l) => cart.remove(l.id, { noTrack: true })); // vacía el carrito → render()
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -971,6 +1029,7 @@
       // Se guarda antes de abrir la wallet: si abandona en ese paso, el pedido
       // igual queda registrado y se le puede dar seguimiento.
       saveOrder(s, id, cfg, 'Crypto ' + asset, 'pending');
+      trackOrder(s, id, 'Crypto ' + asset);
 
       try {
         setBtn(T('Preparing payment…'));
@@ -1016,9 +1075,10 @@
           items: s.lines.map((l) => ({ item_id: l.slug, item_name: l.name, price: l.unit, quantity: l.qty })),
         });
         stageForCapi(s, conf.order_id, cfg);
+        track('paid', { detail: 'Crypto ' + conf.asset + ' · ' + conf.order_id, value: Number(conf.amount) });
         trackCoupon(s, conf.order_id, cfg, 'Crypto ' + conf.asset);
         // Mismo order_id que el guardado de arriba: actualiza la fila, no la duplica.
-        saveOrder(s, id, cfg, 'Crypto ' + conf.asset, 'paid', 'cobro ' + conf.order_id + ' tx ' + txHash);
+        saveOrder(s, id, cfg, 'Crypto ' + conf.asset, 'paid', 'cobro ' + conf.order_id + ' tx ' + txHash, conf.order_id);
         confirmation = {
           id: conf.order_id, email: clean(buyer.email),
           crypto: true, tx: txHash, asset: conf.asset, amount: conf.amount,
@@ -1027,12 +1087,13 @@
         ackChecked = false;
         closeCheckout();
         placing = false;
-        cart.detailed().forEach((l) => cart.remove(l.id)); // vacía el carrito → render()
+        cart.detailed().forEach((l) => cart.remove(l.id, { noTrack: true })); // vacía el carrito → render()
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         restore();
         const code = String(err && err.message ? err.message : err);
+        track('error', { detail: 'crypto:' + code.replace(/[^a-z0-9_ ]/gi, '').slice(0, 60) });
         if (code === 'cancelled' || /reject|denied|cancel/i.test(code)) {
           if (msg) { msg.className = 'co-msg'; msg.hidden = false; msg.textContent = T('Payment cancelled. Your cart is untouched.'); }
           return;
@@ -1062,6 +1123,7 @@
 
     // Ningún otro método cobra en este sitio: si llegara aquí, es un estado
     // imposible (país mal configurado) y es mejor decirlo que fingir un pedido.
+    track('error', { detail: 'method' });
     setErr(T('That payment method is no longer available. Please choose another one.'));
   }
 
@@ -1085,6 +1147,9 @@
         currency: 'USD', value: s0.total,
         items: s0.lines.map((l) => ({ item_id: l.slug, item_name: l.name, price: l.unit, quantity: l.qty })),
       });
+      track('cart', { detail: s0.lines.map((l) => l.slug + ' ×' + l.qty).join(', '), value: s0.total });
+      // Quien recarga con #checkout en la URL ya está en la vista de pago.
+      if (checkoutMode) track('checkout', { detail: currentPayment() });
     }
   }
   // Lead se dispara dentro de placeOrder(); Purchase, al verificarse el cobro en

@@ -81,6 +81,9 @@
     });
   }
 
+  // Embudo propio (panel «Embudo» en Hostinger).
+  if (window.REATrack) window.REATrack.step('view_item', { slug: p.slug, value: p.sizes[0].price });
+
   // ---------- SEO meta (per-product; article.js pattern) ----------
   const SITE = 'https://codexresearchlab.com';
   const url = `${SITE}/product/${p.slug}/`;

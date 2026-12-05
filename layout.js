@@ -254,6 +254,9 @@
   function gateTrack(name) {
     try { if (typeof fbq === 'function') fbq('trackCustom', name); } catch (e) { /* sin píxel */ }
     try { if (typeof gtag === 'function') gtag('event', name.replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase()); } catch (e) { /* sin GA */ }
+    // Embudo propio: sólo ver, aceptar y rechazar (lo demás no es un paso del cliente).
+    const paso = { GateView: 'gate_view', GateAccept: 'gate_accept', GateDecline: 'gate_decline' }[name];
+    if (paso && window.REATrack) window.REATrack.step(paso);
   }
   function closeGate() {
     try { localStorage.setItem(GATE_KEY, String(Date.now())); } catch (e) { /* modo privado */ }

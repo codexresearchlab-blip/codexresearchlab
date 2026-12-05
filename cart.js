@@ -1,3 +1,106 @@
+/* Registro de pasos de la visita (embudo propio) — window.REATrack.step(paso, datos)
+
+   Vive aquí porque cart.js es el primer script propio que cargan TODAS las
+   páginas: así el registro existe antes que el header, el carrito o la ficha.
+
+   Cada paso sale por sendBeacon a hooks.codexresearchlab.com/funnel.php y se
+   lee en el panel «Embudo». Meta y Analytics reciben casi lo mismo, pero uno
+   sólo da conteos sin producto y el otro tarda horas; esto se ve al instante
+   y visita por visita.
+
+   Lo que NO sale nunca de aquí: nada de lo que el cliente escribe. De un campo
+   se manda cuál fue ('phone'), no su contenido. La visita es un identificador
+   al azar guardado en este navegador.
+
+   - ?notrack=1 apaga el registro en este navegador (queda guardado); ?notrack=0
+     lo vuelve a encender. Para que las pruebas propias no ensucien el panel.
+   - Fuera de codexresearchlab.com no se envía nada, salvo en localhost con
+     localStorage['rea-funnel-url'] apuntando a un receptor de pruebas. */
+(function () {
+  const PROD = 'https://hooks.codexresearchlab.com/funnel.php';
+  const SES_KEY = 'rea-ses', VID_KEY = 'rea-vid', OFF_KEY = 'rea-notrack';
+  const SES_MIN = 30;   // minutos sin actividad para dar la visita por terminada
+  const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } };
+  const host = location.hostname;
+  const local = host === 'localhost' || host === '127.0.0.1';
+  const qs = new URLSearchParams(location.search);
+
+  if (qs.has('notrack')) {
+    if (qs.get('notrack') === '0') { try { localStorage.removeItem(OFF_KEY); } catch (e) { /* idem */ } }
+    else set(OFF_KEY, '1');
+  }
+  const endpoint = /(^|\.)codexresearchlab\.com$/.test(host) ? PROD : (local ? (get('rea-funnel-url') || '') : '');
+  const off = !endpoint || get(OFF_KEY) === '1' || navigator.webdriver === true;
+
+  const rnd = () => {
+    const a = new Uint8Array(12);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  // De dónde viene: la etiqueta del anuncio si la trae; si no, el sitio que la mandó.
+  function origin() {
+    const fb = qs.get('fbclid'), gg = qs.get('gclid');
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { /* referrer raro */ }
+    if (ref === host) ref = '';
+    return {
+      src: (qs.get('utm_source') || (fb ? 'meta' : gg ? 'google-ads' : '')).slice(0, 60),
+      medium: (qs.get('utm_medium') || '').slice(0, 40),
+      campaign: (qs.get('utm_campaign') || '').slice(0, 80),
+      content: (qs.get('utm_content') || '').slice(0, 80),
+      ref: ref.slice(0, 80),
+      // Huella del clic: si llega otro distinto, es otra visita aunque no hayan pasado 30 min.
+      k: [qs.get('utm_source'), qs.get('utm_campaign'), qs.get('utm_content'), (fb || gg || '').slice(-12)]
+        .map((x) => x || '').join('|').replace(/^\|+$/, ''),
+    };
+  }
+
+  let vid = get(VID_KEY);
+  if (!/^[a-f0-9]{24}$/.test(vid || '')) { vid = rnd(); set(VID_KEY, vid); }
+
+  function session() {
+    let s = null;
+    try { s = JSON.parse(get(SES_KEY)); } catch (e) { /* corrupto: se crea otra */ }
+    const o = origin();
+    const now = Date.now();
+    const caduca = !s || !s.id || now - (s.t || 0) > SES_MIN * 60000;
+    const otroClic = s && o.k && o.k !== s.k;
+    if (caduca || otroClic) s = Object.assign({ id: rnd() }, o);
+    s.t = now;
+    set(SES_KEY, JSON.stringify(s));
+    return s;
+  }
+
+  function step(name, d) {
+    if (off) return;
+    try {
+      const s = session();
+      const data = new URLSearchParams({
+        step: name, sid: s.id, vid: vid, path: location.pathname,
+        country: (window.REACountry && window.REACountry.code()) || '',
+        lang: (document.documentElement.getAttribute('lang') || 'en').slice(0, 2),
+        src: s.src || '', medium: s.medium || '', campaign: s.campaign || '', content: s.content || '', ref: s.ref || '',
+      });
+      if (d && d.slug) data.set('slug', d.slug);
+      if (d && d.detail != null && d.detail !== '') data.set('detail', String(d.detail).slice(0, 120));
+      if (d && typeof d.value === 'number' && isFinite(d.value)) data.set('value', d.value.toFixed(2));
+      if (navigator.sendBeacon) navigator.sendBeacon(endpoint, data);
+      else fetch(endpoint, { method: 'POST', body: data, keepalive: true, mode: 'no-cors' });
+    } catch (e) { /* el registro nunca rompe la tienda */ }
+  }
+
+  window.REATrack = { step: step, off: off };
+  step('page');
+
+  // Irse a WhatsApp también es un paso: es por donde se sale quien no pide en el sitio.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if (a) step('wa_click');
+  }, true);
+})();
+
 /* REA Store - carrito compartido
    Estado persistente en localStorage, drawer inyectado, contador en header.
    Funciona en cualquier página que cargue data.js y cart.js.
@@ -83,15 +186,20 @@
         items: [{ item_id: slug, item_name: prod.name, price: priceFor(slug, size), quantity: qty }],
       });
     }
+    // Embudo propio: qué producto, en qué presentación y por cuánto.
+    if (prod && !opts.noPixel) window.REATrack.step('add_to_cart', { slug, detail: size, value: priceFor(slug, size) * qty });
     if (!opts.silent) open();
   }
-  function setQty(id, qty) {
+  // `opts.noTrack`: vaciar el carrito tras un pedido no es «quitar un producto».
+  function setQty(id, qty, opts = {}) {
+    const antes = items.find((i) => lineId(i.slug, i.size) === id);
     items = items
       .map((i) => (lineId(i.slug, i.size) === id ? { ...i, qty } : i))
       .filter((i) => i.qty > 0);
     save(items);
+    if (antes && qty <= 0 && !opts.noTrack) window.REATrack.step('remove', { slug: antes.slug, detail: antes.size });
   }
-  function remove(id) { setQty(id, 0); }
+  function remove(id, opts) { setQty(id, 0, opts); }
 
   // ---------- Markup del drawer (inyectado una vez) ----------
   function ensureDom() {

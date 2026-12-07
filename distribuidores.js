@@ -309,6 +309,19 @@
     }, { threshold: 0.25 });
     vids.forEach((v) => vio.observe(v));
   }
+  // Si el navegador frena la reproducción automática (modo de bajo consumo en
+  // iPhone, ahorro de datos), el primer toque o desplazamiento la arranca.
+  if (vids.length && !quieto) {
+    const empuja = () => {
+      vids.forEach((v) => {
+        const r = v.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        if (!v.src) v.src = v.dataset.src;
+        if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      });
+    };
+    ['touchstart', 'pointerdown', 'scroll'].forEach((ev) => window.addEventListener(ev, empuja, { passive: true }));
+  }
 
   // Botón fijo (móvil): visible sólo mientras el formulario está fuera de la pantalla.
   const bar = document.getElementById('distBar');

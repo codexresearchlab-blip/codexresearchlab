@@ -105,11 +105,33 @@ body[data-nav="distribuidores"] [data-header] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .dq-bar i, .dq-opt { transition: none; } }
 .dist-table tbody th { white-space: nowrap; }
 
-/* Dónde está Codex: una franja de texto, sin banderas ni iconos. */
-.dist-where { padding: 1.6rem 0; border-bottom: 1px solid var(--border); background: #fff; }
-.dist-where .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 2rem; }
-.dist-where-t { font-weight: 600; }
-.dist-where-l { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; color: var(--muted); font-size: .95rem; }
+/* Dónde está Codex: franja oscura, el 7 en grande y los países como
+   tarjetas. Las banderas son SVG propios en la página (el emoji de bandera no
+   se ve en Windows); los dos países que se buscan van marcados. */
+.dist-where { padding: clamp(2.6rem, 6vw, 4.5rem) 0; background: #14171c; color: #fff; }
+.dist-where-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2rem 3.5rem; align-items: center; }
+.dist-where-n { font-family: var(--font-display, inherit); font-size: clamp(6rem, 15vw, 11rem); font-weight: 600; line-height: .8; letter-spacing: -.05em; color: #57c99a; margin-bottom: 1.1rem; }
+.dist-where-h h2 { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; margin: 0 0 .7rem; }
+.dist-where-h p:last-child { color: #aab0ba; max-width: 34ch; }
+.dist-where-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.dist-where-l li { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; min-height: 6.2rem; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-sm); background: rgba(255,255,255,.03); }
+.dist-where-l b { font-size: 1.08rem; font-weight: 600; line-height: 1.2; color: #fff; }
+.dw-r { font-family: var(--font-mono, ui-monospace, monospace); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #8d949f; }
+.dist-where-l li.is-open { grid-column: span 3; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: 1.2rem 1.3rem; border-color: #57c99a; background: rgba(87,201,154,.1); }
+.dist-where-l li.is-open .dw-r { flex-basis: 100%; color: #57c99a; }
+.dist-where-l li.is-open b { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.02em; }
+.dw-f { width: 30px; height: 20px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
+.dist-where-l li:not(.is-open) .dw-f { order: -1; margin-bottom: .2rem; }
+.dist-where-l li.is-open .dw-f { width: 42px; height: 28px; border-radius: 4px; }
+.dw-o { margin-left: auto; padding: .3rem .7rem; border-radius: 99px; background: #57c99a; color: #0c2a1e; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+@media (min-width: 901px) { .dist-where-l { grid-template-columns: repeat(6, minmax(0, 1fr)); } .dist-where-l li { grid-column: span 2; } .dist-where-l li.is-open { grid-column: span 3; } .dist-where-l li:nth-child(n+6) { grid-column: span 3; } }
+@media (max-width: 900px) {
+  .dist-where-g { grid-template-columns: 1fr; }
+  .dist-where-n { margin-bottom: .6rem; }
+  .dist-where-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dist-where-l li.is-open { grid-column: span 2; }
+  .dist-where-l li:last-child { grid-column: span 2; min-height: 0; }
+}
 .dist-eg { margin-top: 1.4rem; max-width: 70ch; padding-left: 1rem; border-left: 2px solid var(--ink); }
 
 /* Botón fijo en móvil: sale cuando el formulario no está a la vista. */

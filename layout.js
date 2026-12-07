@@ -292,7 +292,10 @@
     try { localStorage.setItem(GATE_KEY, String(Date.now())); } catch (e) { /* modo privado */ }
     gateTrack('GateSkipLanding');
   }
-  if (gate && !gateAccepted()) {
+  // /distribuidores/ (2026-12-07) no enseña el gate: es un formulario para negocios,
+  // sin productos ni precios, y un peaje delante de la primera pregunta tira la
+  // solicitud. No se da por aceptado: si de ahí pasa al catálogo, el gate sale.
+  if (gate && !gateAccepted() && !document.body.dataset.noGate) {
     const ship = document.getElementById('rgateShip');
     const paint = () => { if (ship) ship.innerHTML = gateShipLine(); };
     paint();

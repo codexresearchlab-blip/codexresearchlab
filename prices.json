@@ -3,116 +3,152 @@
   "products": {
     "tirzepatide": {
       "name": "GLP2-T",
+      "nameEs": "Tirzepatida",
+      "mg": "20 mg",
+      "photo": "assets/products/tirzepatide.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 149,
         "Pack · 3 vials": 411.24,
         "Pack · 5 vials": 633.25,
-        "Pack · 10 vials": 1043
+        "Pack · 10 vials": 1117.5
       }
     },
     "retatrutide": {
       "name": "GLP3-R",
+      "nameEs": "Retatrutide",
+      "mg": "10 mg",
+      "photo": "assets/products/retatrutide.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 150,
         "Pack · 3 vials": 414,
         "Pack · 5 vials": 637.5,
-        "Pack · 10 vials": 1050
+        "Pack · 10 vials": 1125
       }
     },
     "retatrutide-20mg": {
       "name": "GLP3-R",
+      "nameEs": "Retatrutide",
+      "mg": "20 mg",
+      "photo": "assets/products/retatrutide-20mg.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 194,
         "Pack · 3 vials": 535.44,
         "Pack · 5 vials": 824.5,
-        "Pack · 10 vials": 1358
+        "Pack · 10 vials": 1455
       }
     },
     "retatrutide-30mg": {
       "name": "GLP3-R",
+      "nameEs": "Retatrutide",
+      "mg": "30 mg",
+      "photo": "assets/products/retatrutide-30mg.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 214,
         "Pack · 3 vials": 590.64,
         "Pack · 5 vials": 909.5,
-        "Pack · 10 vials": 1498
+        "Pack · 10 vials": 1605
       }
     },
     "bpc-157": {
       "name": "BPC-157",
+      "nameEs": "BPC-157",
+      "mg": "10 mg",
+      "photo": "assets/products/bpc-157.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 79,
         "Pack · 3 vials": 218.04,
         "Pack · 5 vials": 335.75,
-        "Pack · 10 vials": 553
+        "Pack · 10 vials": 592.5
       }
     },
     "mots-c": {
       "name": "MOTS-c",
+      "nameEs": "MOTS-c",
+      "mg": "10 mg",
+      "photo": "assets/products/mots-c.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 85,
         "Pack · 3 vials": 234.6,
         "Pack · 5 vials": 361.25,
-        "Pack · 10 vials": 595
+        "Pack · 10 vials": 637.5
       }
     },
     "ipamorelin": {
       "name": "Ipamorelin",
+      "nameEs": "Ipamorelina",
+      "mg": "10 mg",
+      "photo": "assets/products/ipamorelin.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 135,
         "Pack · 3 vials": 372.6,
         "Pack · 5 vials": 573.75,
-        "Pack · 10 vials": 945
+        "Pack · 10 vials": 1012.5
       }
     },
     "ghk-cu": {
       "name": "GHK-Cu",
+      "nameEs": "GHK-Cu",
+      "mg": "100 mg",
+      "photo": "assets/products/ghk-cu.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 95,
         "Pack · 3 vials": 262.2,
         "Pack · 5 vials": 403.75,
-        "Pack · 10 vials": 665
+        "Pack · 10 vials": 712.5
       }
     },
     "ghk-cu-50mg": {
       "name": "GHK-Cu",
+      "nameEs": "GHK-Cu",
+      "mg": "50 mg",
+      "photo": "assets/products/ghk-cu-50mg.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 64,
         "Pack · 3 vials": 176.64,
         "Pack · 5 vials": 272,
-        "Pack · 10 vials": 448
+        "Pack · 10 vials": 480
       }
     },
     "pt-141": {
       "name": "PT-141",
+      "nameEs": "PT-141",
+      "mg": "10 mg",
+      "photo": "assets/products/pt-141.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 85,
         "Pack · 3 vials": 234.6,
         "Pack · 5 vials": 361.25,
-        "Pack · 10 vials": 595
+        "Pack · 10 vials": 637.5
       }
     },
     "nad-plus": {
       "name": "NAD+",
+      "nameEs": "NAD+",
+      "mg": "1000 mg",
+      "photo": "assets/products/nad-plus.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 130,
         "Pack · 3 vials": 358.8,
         "Pack · 5 vials": 552.5,
-        "Pack · 10 vials": 910
+        "Pack · 10 vials": 975
       }
     },
     "ahk-cu": {
       "name": "AHK-Cu",
+      "nameEs": "AHK-Cu",
+      "mg": "50 mg",
+      "photo": "assets/products/ahk-cu.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 120
@@ -120,102 +156,132 @@
     },
     "tesamorelin": {
       "name": "Tesamorelin",
+      "nameEs": "Tesamorelina",
+      "mg": "10 mg",
+      "photo": "assets/products/tesamorelin.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 164,
         "Pack · 3 vials": 452.64,
         "Pack · 5 vials": 697,
-        "Pack · 10 vials": 1148
+        "Pack · 10 vials": 1230
       }
     },
     "tesamorelin-20mg": {
       "name": "Tesamorelin",
+      "nameEs": "Tesamorelina",
+      "mg": "20 mg",
+      "photo": "assets/products/tesamorelin-20mg.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 279,
         "Pack · 3 vials": 770.04,
         "Pack · 5 vials": 1185.75,
-        "Pack · 10 vials": 1953
+        "Pack · 10 vials": 2092.5
       }
     },
     "cjc-1295-no-dac": {
       "name": "CJC-1295 no DAC",
+      "nameEs": "CJC-1295 sin DAC",
+      "mg": "10 mg",
+      "photo": "assets/products/cjc-1295-no-dac.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 129,
         "Pack · 3 vials": 356.04,
         "Pack · 5 vials": 548.25,
-        "Pack · 10 vials": 903
+        "Pack · 10 vials": 967.5
       }
     },
     "igf-1-lr3": {
       "name": "IGF-1 LR3",
+      "nameEs": "IGF-1 LR3",
+      "mg": "1 mg",
+      "photo": "assets/products/igf-1-lr3.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 159,
         "Pack · 3 vials": 438.84,
         "Pack · 5 vials": 675.75,
-        "Pack · 10 vials": 1113
+        "Pack · 10 vials": 1192.5
       }
     },
     "tb-500": {
       "name": "TB-500",
+      "nameEs": "TB-500",
+      "mg": "10 mg",
+      "photo": "assets/products/tb-500.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 119,
         "Pack · 3 vials": 328.44,
         "Pack · 5 vials": 505.75,
-        "Pack · 10 vials": 833
+        "Pack · 10 vials": 892.5
       }
     },
     "ss-31": {
       "name": "SS-31",
+      "nameEs": "SS-31",
+      "mg": "10 mg",
+      "photo": "assets/products/ss-31.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 99,
         "Pack · 3 vials": 273.24,
         "Pack · 5 vials": 420.75,
-        "Pack · 10 vials": 693
+        "Pack · 10 vials": 742.5
       }
     },
     "epithalon": {
       "name": "Epithalon",
+      "nameEs": "Epitalón",
+      "mg": "10 mg",
+      "photo": "assets/products/epithalon.jpg",
       "outOfStock": true,
       "sizes": {
         "Single vial": 74,
         "Pack · 3 vials": 204.24,
         "Pack · 5 vials": 314.5,
-        "Pack · 10 vials": 518
+        "Pack · 10 vials": 555
       }
     },
     "kisspeptin": {
       "name": "Kisspeptin-10",
+      "nameEs": "Kisspeptina-10",
+      "mg": "10 mg",
+      "photo": "assets/products/kisspeptin.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 94,
         "Pack · 3 vials": 259.44,
         "Pack · 5 vials": 399.5,
-        "Pack · 10 vials": 658
+        "Pack · 10 vials": 705
       }
     },
     "bac-water": {
       "name": "Bacteriostatic Water",
+      "nameEs": "Agua bacteriostática",
+      "mg": "3 ml",
+      "photo": "assets/products/bac-water.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 10,
         "Pack · 3 vials": 27.6,
         "Pack · 5 vials": 42.5,
-        "Pack · 10 vials": 70
+        "Pack · 10 vials": 75
       }
     },
     "bac-water-10ml": {
       "name": "Bacteriostatic Water",
+      "nameEs": "Agua bacteriostática",
+      "mg": "10 ml",
+      "photo": "assets/products/bac-water-10ml.jpg",
       "outOfStock": false,
       "sizes": {
         "Single vial": 17,
         "Pack · 3 vials": 46.92,
         "Pack · 5 vials": 72.25,
-        "Pack · 10 vials": 119
+        "Pack · 10 vials": 127.5
       }
     }
   },
@@ -234,67 +300,67 @@
       "Single vial": 149,
       "Pack · 3 vials": 411.24,
       "Pack · 5 vials": 633.25,
-      "Pack · 10 vials": 1043
+      "Pack · 10 vials": 1117.5
     },
     "retatrutide": {
       "Single vial": 150,
       "Pack · 3 vials": 414,
       "Pack · 5 vials": 637.5,
-      "Pack · 10 vials": 1050
+      "Pack · 10 vials": 1125
     },
     "retatrutide-20mg": {
       "Single vial": 194,
       "Pack · 3 vials": 535.44,
       "Pack · 5 vials": 824.5,
-      "Pack · 10 vials": 1358
+      "Pack · 10 vials": 1455
     },
     "retatrutide-30mg": {
       "Single vial": 214,
       "Pack · 3 vials": 590.64,
       "Pack · 5 vials": 909.5,
-      "Pack · 10 vials": 1498
+      "Pack · 10 vials": 1605
     },
     "bpc-157": {
       "Single vial": 79,
       "Pack · 3 vials": 218.04,
       "Pack · 5 vials": 335.75,
-      "Pack · 10 vials": 553
+      "Pack · 10 vials": 592.5
     },
     "mots-c": {
       "Single vial": 85,
       "Pack · 3 vials": 234.6,
       "Pack · 5 vials": 361.25,
-      "Pack · 10 vials": 595
+      "Pack · 10 vials": 637.5
     },
     "ipamorelin": {
       "Single vial": 135,
       "Pack · 3 vials": 372.6,
       "Pack · 5 vials": 573.75,
-      "Pack · 10 vials": 945
+      "Pack · 10 vials": 1012.5
     },
     "ghk-cu": {
       "Single vial": 95,
       "Pack · 3 vials": 262.2,
       "Pack · 5 vials": 403.75,
-      "Pack · 10 vials": 665
+      "Pack · 10 vials": 712.5
     },
     "ghk-cu-50mg": {
       "Single vial": 64,
       "Pack · 3 vials": 176.64,
       "Pack · 5 vials": 272,
-      "Pack · 10 vials": 448
+      "Pack · 10 vials": 480
     },
     "pt-141": {
       "Single vial": 85,
       "Pack · 3 vials": 234.6,
       "Pack · 5 vials": 361.25,
-      "Pack · 10 vials": 595
+      "Pack · 10 vials": 637.5
     },
     "nad-plus": {
       "Single vial": 130,
       "Pack · 3 vials": 358.8,
       "Pack · 5 vials": 552.5,
-      "Pack · 10 vials": 910
+      "Pack · 10 vials": 975
     },
     "ahk-cu": {
       "Single vial": 120
@@ -303,61 +369,61 @@
       "Single vial": 164,
       "Pack · 3 vials": 452.64,
       "Pack · 5 vials": 697,
-      "Pack · 10 vials": 1148
+      "Pack · 10 vials": 1230
     },
     "tesamorelin-20mg": {
       "Single vial": 279,
       "Pack · 3 vials": 770.04,
       "Pack · 5 vials": 1185.75,
-      "Pack · 10 vials": 1953
+      "Pack · 10 vials": 2092.5
     },
     "cjc-1295-no-dac": {
       "Single vial": 129,
       "Pack · 3 vials": 356.04,
       "Pack · 5 vials": 548.25,
-      "Pack · 10 vials": 903
+      "Pack · 10 vials": 967.5
     },
     "igf-1-lr3": {
       "Single vial": 159,
       "Pack · 3 vials": 438.84,
       "Pack · 5 vials": 675.75,
-      "Pack · 10 vials": 1113
+      "Pack · 10 vials": 1192.5
     },
     "tb-500": {
       "Single vial": 119,
       "Pack · 3 vials": 328.44,
       "Pack · 5 vials": 505.75,
-      "Pack · 10 vials": 833
+      "Pack · 10 vials": 892.5
     },
     "ss-31": {
       "Single vial": 99,
       "Pack · 3 vials": 273.24,
       "Pack · 5 vials": 420.75,
-      "Pack · 10 vials": 693
+      "Pack · 10 vials": 742.5
     },
     "epithalon": {
       "Single vial": 74,
       "Pack · 3 vials": 204.24,
       "Pack · 5 vials": 314.5,
-      "Pack · 10 vials": 518
+      "Pack · 10 vials": 555
     },
     "kisspeptin": {
       "Single vial": 94,
       "Pack · 3 vials": 259.44,
       "Pack · 5 vials": 399.5,
-      "Pack · 10 vials": 658
+      "Pack · 10 vials": 705
     },
     "bac-water": {
       "Single vial": 10,
       "Pack · 3 vials": 27.6,
       "Pack · 5 vials": 42.5,
-      "Pack · 10 vials": 70
+      "Pack · 10 vials": 75
     },
     "bac-water-10ml": {
       "Single vial": 17,
       "Pack · 3 vials": 46.92,
       "Pack · 5 vials": 72.25,
-      "Pack · 10 vials": 119
+      "Pack · 10 vials": 127.5
     }
   },
   "coupons": {

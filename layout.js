@@ -275,7 +275,7 @@
   // 2026-11-29: lo mismo para la página puente de promociones
   // (verify.codexresearchlab.com, repo landing-verify). Esa sí pide confirmar 21+ y
   // uso de laboratorio justo al lado del botón de entrada.
-  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es', 'verify.codexresearchlab.com'];
+  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es', 'verify.codexresearchlab.com', 'distribuidores.codexresearchlab.com'];
   function arrivedFromLanding() {
     try {
       const u = new URL(location.href);

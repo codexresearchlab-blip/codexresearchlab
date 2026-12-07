@@ -294,30 +294,47 @@
 
   // Videos de los viales: ~660 KB cada uno. No se piden hasta que entran en
   // pantalla y se pausan al salir. Con «reducir movimiento» queda el póster.
-  const vids = document.querySelectorAll('.dist-shots video');
+  // Arrancan uno tras otro (350 ms): los tres a la vez daban un tirón al
+  // desplazar, porque el navegador abre tres decodificadores en el mismo cuadro.
+  const vids = Array.from(document.querySelectorAll('.dist-shots video'));
   const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (vids.length && !quieto && 'IntersectionObserver' in window) {
-    const vio = new IntersectionObserver((es) => {
-      es.forEach((e) => {
-        const v = e.target;
-        if (e.isIntersecting) {
-          if (!v.src) v.src = v.dataset.src;
-          const pr = v.play();
-          if (pr && pr.catch) pr.catch(() => { /* ahorro de datos o batería: se queda el póster */ });
-        } else if (!v.paused) v.pause();
-      });
-    }, { threshold: 0.25 });
-    vids.forEach((v) => vio.observe(v));
-  }
-  // Si el navegador frena la reproducción automática (modo de bajo consumo en
-  // iPhone, ahorro de datos), el primer toque o desplazamiento la arranca.
   if (vids.length && !quieto) {
+    const aLaVista = new Set();
+    const espera = new Map();
+    const toca = (v) => {
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => { /* ahorro de datos o batería: se queda el póster */ });
+    };
+    const arranca = (v) => {
+      if (v.src) { if (v.paused) toca(v); return; }
+      if (espera.has(v)) return;
+      espera.set(v, setTimeout(() => {
+        espera.delete(v);
+        if (!aLaVista.has(v)) return;
+        v.src = v.dataset.src;
+        toca(v);
+      }, vids.indexOf(v) * 350));
+    };
+    if ('IntersectionObserver' in window) {
+      const vio = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          const v = e.target;
+          if (e.isIntersecting) { aLaVista.add(v); arranca(v); }
+          else { aLaVista.delete(v); if (!v.paused) v.pause(); }
+        });
+      }, { threshold: 0.25 });
+      vids.forEach((v) => vio.observe(v));
+    }
+    // Si el navegador frena la reproducción automática (modo de bajo consumo en
+    // iPhone, ahorro de datos), el primer toque o desplazamiento la arranca.
     const empuja = () => {
       vids.forEach((v) => {
         const r = v.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
-        if (!v.src) v.src = v.dataset.src;
-        if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+        // Con observador, manda él: así el que se va de pantalla siempre se pausa.
+        if ('IntersectionObserver' in window && !aLaVista.has(v)) return;
+        aLaVista.add(v);
+        arranca(v);
       });
     };
     ['touchstart', 'pointerdown', 'scroll'].forEach((ev) => window.addEventListener(ev, empuja, { passive: true }));
@@ -326,6 +343,18 @@
   // Botón fijo (móvil): visible sólo mientras el formulario está fuera de la pantalla.
   const bar = document.getElementById('distBar');
   if (bar && 'IntersectionObserver' in window) {
-    new IntersectionObserver((es) => { bar.hidden = es[0].isIntersecting; }, { threshold: 0.05 }).observe(root);
+    new IntersectionObserver((es) => {
+      bar.hidden = es[0].isIntersecting;
+      // La cabecera saca su botón (escritorio) con la misma señal.
+      document.body.classList.toggle('form-fuera', !es[0].isIntersecting);
+    }, { threshold: 0.05 }).observe(root);
+  }
+
+  // Cabecera: transparente arriba, con fondo en cuanto se baja.
+  const top = document.getElementById('distTop');
+  if (top) {
+    const pega = () => top.classList.toggle('is-stuck', window.scrollY > 8);
+    window.addEventListener('scroll', pega, { passive: true });
+    pega();
   }
 })();

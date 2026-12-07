@@ -292,6 +292,24 @@
   if (st.a.tipo === 'personal') { delete st.a.tipo; st.i = 0; }
   pinta(false);
 
+  // Videos de los viales: ~660 KB cada uno. No se piden hasta que entran en
+  // pantalla y se pausan al salir. Con «reducir movimiento» queda el póster.
+  const vids = document.querySelectorAll('.dist-shots video');
+  const quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (vids.length && !quieto && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src;
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => { /* ahorro de datos o batería: se queda el póster */ });
+        } else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach((v) => vio.observe(v));
+  }
+
   // Botón fijo (móvil): visible sólo mientras el formulario está fuera de la pantalla.
   const bar = document.getElementById('distBar');
   if (bar && 'IntersectionObserver' in window) {

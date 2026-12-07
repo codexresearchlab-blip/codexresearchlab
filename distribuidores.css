@@ -119,3 +119,31 @@ body[data-nav="distribuidores"] [data-header] { display: none !important; }
   .dist-bar .btn { width: 100%; justify-content: center; min-height: 48px; }
 }
 @media (max-width: 900px) { body[data-nav="distribuidores"] { padding-bottom: 76px; } }
+
+/* ---------- Color (2026-12-07) ----------
+   La página era toda gris: el formulario, que es lo que hay que mirar, tenía
+   bordes a 1,24:1 y no se distinguía. Ahora los controles pasan de 3:1 y hay
+   UN acento, verde profundo, sólo en dos cosas: las cifras de ganancia y lo
+   que se pulsa para avanzar. No ponerlo en nada más: deja de señalar. */
+body[data-nav="distribuidores"] { --dist-accent: #0f6e4a; --dist-accent-hover: #0b5c3e; --dist-accent-soft: #e6f2ed; --dist-line: #8a8f99; }
+.dist-num { color: var(--dist-accent); font-weight: 600; white-space: nowrap; }
+.dist-table td:last-child { color: var(--dist-accent); }
+.dist-eg { border-left-color: var(--dist-accent); }
+
+.dist-card { border-color: #c4c8cf; box-shadow: 0 2px 4px rgba(29, 32, 38, .05), 0 18px 48px rgba(29, 32, 38, .14); }
+.dq-bar { background: #dcdfe4; height: 4px; }
+.dq-bar i { background: var(--dist-accent); }
+.dq-opt { border: 1.5px solid var(--dist-line); }
+.dq-opt:hover { border-color: var(--dist-accent); background: var(--dist-accent-soft); }
+.dq-opt[aria-pressed="true"] { border-color: var(--dist-accent); background: var(--dist-accent-soft); box-shadow: inset 0 0 0 1px var(--dist-accent); }
+.dq-opt.is-aside { border-style: dashed; border-width: 1px; }
+.dq-field input { border: 1.5px solid var(--dist-line); }
+.dq-field input:focus-visible { outline-color: var(--dist-accent); border-color: var(--dist-accent); }
+.dist-card .btn-primary, .dist-cta, .dist-bar .btn { background: var(--dist-accent); }
+.dist-card .btn-primary:hover, .dist-cta:hover, .dist-bar .btn:hover { background: var(--dist-accent-hover); }
+/* En móvil ya está el botón fijo: los enlaces al formulario dentro del texto sobran. */
+@media (max-width: 900px) { .dist-cta { display: none; } }
+
+/* Los renders de los viales: video en bucle, sin sonido. Se cargan y arrancan
+   sólo al entrar en pantalla (distribuidores.js); hasta entonces se ve el póster. */
+.dist-shots video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-sm); background: #8d8f92; }

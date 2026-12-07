@@ -291,4 +291,10 @@
   }
   if (st.a.tipo === 'personal') { delete st.a.tipo; st.i = 0; }
   pinta(false);
+
+  // Botón fijo (móvil): visible sólo mientras el formulario está fuera de la pantalla.
+  const bar = document.getElementById('distBar');
+  if (bar && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { bar.hidden = es[0].isIntersecting; }, { threshold: 0.05 }).observe(root);
+  }
 })();

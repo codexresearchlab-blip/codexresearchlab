@@ -104,3 +104,18 @@ body[data-nav="distribuidores"] [data-header] { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .dq-bar i, .dq-opt { transition: none; } }
 .dist-table tbody th { white-space: nowrap; }
+
+/* Dónde está Codex: una franja de texto, sin banderas ni iconos. */
+.dist-where { padding: 1.6rem 0; border-bottom: 1px solid var(--border); background: #fff; }
+.dist-where .container { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 2rem; }
+.dist-where-t { font-weight: 600; }
+.dist-where-l { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; color: var(--muted); font-size: .95rem; }
+.dist-eg { margin-top: 1.4rem; max-width: 70ch; padding-left: 1rem; border-left: 2px solid var(--ink); }
+
+/* Botón fijo en móvil: sale cuando el formulario no está a la vista. */
+.dist-bar { display: none; }
+@media (max-width: 900px) {
+  .dist-bar:not([hidden]) { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: .7rem 4% calc(.7rem + env(safe-area-inset-bottom)); background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: 0 -1px 0 var(--border); }
+  .dist-bar .btn { width: 100%; justify-content: center; min-height: 48px; }
+}
+@media (max-width: 900px) { body[data-nav="distribuidores"] { padding-bottom: 76px; } }

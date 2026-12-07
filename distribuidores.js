@@ -37,7 +37,7 @@
       ['personal', 'Es para uso personal', '', true],
     ] },
     { k: 'pais', q: '¿Dónde operas?' },
-    { k: 'vende', q: '¿Ya vendes péptidos de investigación?', o: [
+    { k: 'vende', q: '¿Ya vendes compuestos de investigación?', o: [
       ['si', 'Sí, los vendo hoy'],
       ['relacionados', 'Vendo productos relacionados', 'Suplementos, insumos, estética'],
       ['no', 'Todavía no'],

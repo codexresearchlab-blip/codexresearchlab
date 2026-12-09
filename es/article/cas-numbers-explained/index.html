@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/cas-numbers-explained.jpg" alt="Un número de registro con dígito de control, y los otros tres identificadores que lo acompañan." width="1200" height="630">
-          <figcaption>Un número de registro con dígito de control, y los otros tres identificadores que lo acompañan.</figcaption>
+          <a href="assets/blog/cas-numbers-explained.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen a tamaño completo">
+            <img src="assets/blog/cas-numbers-explained.jpg" alt="Un número de registro con dígito de control, y los otros tres identificadores que lo acompañan." width="1200" height="630" fetchpriority="high">
+          </a>
+          <figcaption>Un número de registro con dígito de control, y los otros tres identificadores que lo acompañan. · <span>Clic para verla a tamaño completo</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -141,10 +143,72 @@
           <section class="article-product"><h2>Compruébalo contra un lote real</h2>
             <p>Cada compuesto del <a href="es/catalog/">catálogo</a> lleva su fórmula, su peso molecular y su número CAS, y cada lote que enviamos tiene un certificado que puedes <a href="es/verify/">buscar por número</a>.</p>
           </section>
-          <section class="article-faq"><h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Qué es un número CAS?</h3><p>Un identificador único de registro para una sustancia química, de hasta diez dígitos en tres partes separadas por guiones. No contiene información estructural y no se deduce de una fórmula: los números se asignan por orden según se registran las sustancias.</p></div><div class="faq-item"><h3>¿El último dígito significa algo?</h3><p>Sí. Es un dígito de control calculado a partir de los anteriores, así que un número mal tecleado suele fallar la aritmética en vez de resolver a otro compuesto.</p></div><div class="faq-item"><h3>¿Un péptido y su sal comparten número CAS?</h3><p>No. El registro trata el ácido libre, sus sales, hidratos y estereoisómeros como sustancias distintas con números distintos. Como los péptidos suelen aislarse como sales tras la purificación, más de un número puede ser correcto según la forma que se describa.</p></div><div class="faq-item"><h3>¿Y si un compuesto no tiene número CAS?</h3><p>El registro no es automático, así que un compuesto bien caracterizado puede carecer de él en fuentes públicas. La ausencia no dice nada del material: significa que el registro público es más delgado y que la documentación del lote carga más peso.</p></div><div class="faq-item"><h3>¿En qué se diferencia un InChI de un número CAS?</h3><p>Un InChI se calcula a partir de la estructura con un algoritmo publicado, así que cualquiera con la misma estructura produce la misma cadena. Un número CAS lo asigna un registro y hay que consultarlo.</p></div><div class="faq-item"><h3>¿Un número CAS en la etiqueta prueba lo que hay en el vial?</h3><p>No. Indica qué sustancia afirma la etiqueta. La pureza y la identidad salen de mediciones, reportadas en un certificado de análisis ligado a un lote concreto.</p></div></section>
-          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1186/s13321-015-0068-4" target="_blank" rel="noopener nofollow">Heller, S.R., McNaught, A., Pletnev, I., Stein, S., &amp;amp; Tchekhovskoi, D. (2015). InChI, the IUPAC International Chemical Identifier. Journal of Cheminformatics, 7, 23.</a></li><li><a href="https://doi.org/10.1042/bj2190345" target="_blank" rel="noopener nofollow">IUPAC-IUB Joint Commission on Biochemical Nomenclature (1984). Nomenclature and symbolism for amino acids and peptides. Biochemical Journal, 219(2), 345-373.</a></li><li><a href="https://doi.org/10.1016/1044-0305(95)00017-8" target="_blank" rel="noopener nofollow">Senko, M.W., Beu, S.C., &amp;amp; McLafferty, F.W. (1995). Determination of monoisotopic masses and ion populations for large biomolecules from resolved isotopic distributions. Journal of the American Society for Mass Spectrometry, 6(4), 229-233.</a></li><li><a href="https://doi.org/10.1351/pac200678112051" target="_blank" rel="noopener nofollow">Wieser, M.E. (2006). Atomic weights of the elements 2005 (IUPAC Technical Report). Pure and Applied Chemistry, 78(11), 2051-2066.</a></li></ul></section>
-          <section class="article-related"><h2>Artículos relacionados</h2><ul><li><a href="es/article/how-to-read-a-certificate-of-analysis/">Cómo leer un certificado de análisis de péptidos</a></li><li><a href="es/article/what-is-bpc-157/">¿Qué es BPC-157?</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Preguntas frecuentes</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Qué es un número CAS?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Un identificador único de registro para una sustancia química, de hasta diez dígitos en tres partes separadas por guiones. No contiene información estructural y no se deduce de una fórmula: los números se asignan por orden según se registran las sustancias.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿El último dígito significa algo?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Sí. Es un dígito de control calculado a partir de los anteriores, así que un número mal tecleado suele fallar la aritmética en vez de resolver a otro compuesto.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Un péptido y su sal comparten número CAS?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. El registro trata el ácido libre, sus sales, hidratos y estereoisómeros como sustancias distintas con números distintos. Como los péptidos suelen aislarse como sales tras la purificación, más de un número puede ser correcto según la forma que se describa.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Y si un compuesto no tiene número CAS?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">El registro no es automático, así que un compuesto bien caracterizado puede carecer de él en fuentes públicas. La ausencia no dice nada del material: significa que el registro público es más delgado y que la documentación del lote carga más peso.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿En qué se diferencia un InChI de un número CAS?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Un InChI se calcula a partir de la estructura con un algoritmo publicado, así que cualquiera con la misma estructura produce la misma cadena. Un número CAS lo asigna un registro y hay que consultarlo.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Un número CAS en la etiqueta prueba lo que hay en el vial?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. Indica qué sustancia afirma la etiqueta. La pureza y la identidad salen de mediciones, reportadas en un certificado de análisis ligado a un lote concreto.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1186/s13321-015-0068-4" target="_blank" rel="noopener nofollow">Heller, S.R., McNaught, A., Pletnev, I., Stein, S., &amp; Tchekhovskoi, D. (2015). InChI, the IUPAC International Chemical Identifier. Journal of Cheminformatics, 7, 23.</a></li><li><a href="https://doi.org/10.1042/bj2190345" target="_blank" rel="noopener nofollow">IUPAC-IUB Joint Commission on Biochemical Nomenclature (1984). Nomenclature and symbolism for amino acids and peptides. Biochemical Journal, 219(2), 345-373.</a></li><li><a href="https://doi.org/10.1016/1044-0305(95)00017-8" target="_blank" rel="noopener nofollow">Senko, M.W., Beu, S.C., &amp; McLafferty, F.W. (1995). Determination of monoisotopic masses and ion populations for large biomolecules from resolved isotopic distributions. Journal of the American Society for Mass Spectrometry, 6(4), 229-233.</a></li><li><a href="https://doi.org/10.1351/pac200678112051" target="_blank" rel="noopener nofollow">Wieser, M.E. (2006). Atomic weights of the elements 2005 (IUPAC Technical Report). Pure and Applied Chemistry, 78(11), 2051-2066.</a></li></ul></section>
+          <div class="article-cta">Mira el <a href="es/catalog/">catálogo de Codex Research</a>, donde cada producto lista su número CAS, o <a href="es/verify/">revisa un número de lote</a>.</div>
+          <p class="article-disclaimer"><b>Aviso:</b> Todos los productos que vende Codex Research son estrictamente para uso en investigación de laboratorio. No están destinados al consumo humano ni animal, ni a uso médico o terapéutico. La información de este sitio es únicamente educativa e informativa.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Artículos relacionados</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="es/article/how-to-read-a-certificate-of-analysis/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 03 ago 2026</span>
+                <h3>Cómo leer un certificado de análisis de péptidos</h3>
+                <p>Qué reporta un certificado de análisis, campo por campo.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/what-is-bpc-157/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 03 ago 2026</span>
+                <h3>¿Qué es BPC-157?</h3>
+                <p>Un péptido sintético de 15 aminoácidos con una secuencia tomada de una proteína gástrica, y la investigación a su alrededor.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

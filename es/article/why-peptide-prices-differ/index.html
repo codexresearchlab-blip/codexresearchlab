@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/why-peptide-prices-differ.jpg" alt="Qué hay detrás de una diferencia de precio entre dos viales con etiquetas idénticas." width="1200" height="630">
-          <figcaption>Qué hay detrás de una diferencia de precio entre dos viales con etiquetas idénticas.</figcaption>
+          <a href="assets/blog/why-peptide-prices-differ.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen a tamaño completo">
+            <img src="assets/blog/why-peptide-prices-differ.jpg" alt="Qué hay detrás de una diferencia de precio entre dos viales con etiquetas idénticas." width="1200" height="630" fetchpriority="high">
+          </a>
+          <figcaption>Qué hay detrás de una diferencia de precio entre dos viales con etiquetas idénticas. · <span>Clic para verla a tamaño completo</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -133,10 +135,79 @@
           <section class="article-product"><h2>Compruébalo contra un lote real</h2>
             <p>Cada compuesto del <a href="es/catalog/">catálogo</a> lleva su fórmula, su peso molecular y su número CAS, y cada lote que enviamos tiene un certificado que puedes <a href="es/verify/">buscar por número</a>.</p>
           </section>
-          <section class="article-faq"><h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Por qué varía tanto el precio de los péptidos de investigación de un mismo compuesto?</h3><p>Sobre todo por el contenido neto de péptido, la longitud de la síntesis, si se pagaron análisis por lote y el tamaño del lote. El primero es el mayor y el menos visible, porque los miligramos de una etiqueta son miligramos de polvo y no de péptido.</p></div><div class="faq-item"><h3>¿Qué es el contenido neto de péptido y por qué afecta al precio?</h3><p>La proporción del polvo pesado que es péptido y no contraión ni agua absorbida. Un vial que no informa contenido neto no se puede comparar por precio por miligramo de péptido, que es la unidad que de verdad compras.</p></div><div class="faq-item"><h3>¿Por qué la longitud del péptido cambia el coste?</h3><p>Cada residuo es un acoplamiento que puede fallar, y eso produce secuencias de deleción difíciles de separar. Pasar del 95 al 99 % de pureza puede significar descartar buena parte de lo hecho, y ese coste sube con la longitud.</p></div><div class="faq-item"><h3>¿Analizar por lote encarece un producto?</h3><p>Sí. Analizar cada lote significa pagar tiempo de instrumento en cada uno, en lugar de una vez sobre una tirada representativa. Esa diferencia se ve como la distancia entre un certificado con tu número de lote y un documento de muestra.</p></div><div class="faq-item"><h3>¿Tener número CAS encarece un compuesto?</h3><p>No. Un número CAS es una entrada de índice que se asigna cuando una sustancia se cataloga. No dice nada sobre lo difícil que es sintetizar o purificar el compuesto.</p></div><div class="faq-item"><h3>¿Un precio muy bajo prueba que se saltaron algo?</h3><p>Da motivo para preguntar, no para concluir. Las preguntas útiles son cuál es el contenido neto de péptido y si el certificado lleva tu número de lote.</p></div></section>
-          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1002/0471973106" target="_blank" rel="noopener nofollow">Dong, M.W. (2006). Modern HPLC for Practicing Scientists. Wiley.</a></li><li><a href="https://doi.org/10.1021/ja00897a025" target="_blank" rel="noopener nofollow">Merrifield, R.B. (1963). Solid phase peptide synthesis. I. The synthesis of a tetrapeptide. Journal of the American Chemical Society, 85(14), 2149-2154.</a></li><li><a href="https://doi.org/10.1201/b12039" target="_blank" rel="noopener nofollow">Swartz, M.E., &amp;amp; Krull, I.S. (2012). Handbook of Analytical Validation. CRC Press.</a></li><li><a href="https://doi.org/10.1007/s11095-009-0045-6" target="_blank" rel="noopener nofollow">Manning, M.C., Chou, D.K., Murphy, B.M., Payne, R.W., &amp;amp; Katayama, D.S. (2010). Stability of protein pharmaceuticals: an update. Pharmaceutical Research, 27(4), 544-575.</a></li></ul></section>
-          <section class="article-related"><h2>Artículos relacionados</h2><ul><li><a href="es/article/excipients-in-peptides/">Excipientes en péptidos: qué son y para qué se usan</a></li><li><a href="es/article/peptide-purity-hplc-explained/">Pureza de péptidos: qué significa 99% por HPLC</a></li><li><a href="es/article/verifying-a-peptide-supplier-checklist/">Verificar a un proveedor de péptidos: la lista</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Preguntas frecuentes</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Por qué varía tanto el precio de los péptidos de investigación de un mismo compuesto?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Sobre todo por el contenido neto de péptido, la longitud de la síntesis, si se pagaron análisis por lote y el tamaño del lote. El primero es el mayor y el menos visible, porque los miligramos de una etiqueta son miligramos de polvo y no de péptido.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Qué es el contenido neto de péptido y por qué afecta al precio?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">La proporción del polvo pesado que es péptido y no contraión ni agua absorbida. Un vial que no informa contenido neto no se puede comparar por precio por miligramo de péptido, que es la unidad que de verdad compras.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Por qué la longitud del péptido cambia el coste?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Cada residuo es un acoplamiento que puede fallar, y eso produce secuencias de deleción difíciles de separar. Pasar del 95 al 99 % de pureza puede significar descartar buena parte de lo hecho, y ese coste sube con la longitud.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Analizar por lote encarece un producto?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Sí. Analizar cada lote significa pagar tiempo de instrumento en cada uno, en lugar de una vez sobre una tirada representativa. Esa diferencia se ve como la distancia entre un certificado con tu número de lote y un documento de muestra.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Tener número CAS encarece un compuesto?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. Un número CAS es una entrada de índice que se asigna cuando una sustancia se cataloga. No dice nada sobre lo difícil que es sintetizar o purificar el compuesto.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Un precio muy bajo prueba que se saltaron algo?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Da motivo para preguntar, no para concluir. Las preguntas útiles son cuál es el contenido neto de péptido y si el certificado lleva tu número de lote.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1002/0471973106" target="_blank" rel="noopener nofollow">Dong, M.W. (2006). Modern HPLC for Practicing Scientists. Wiley.</a></li><li><a href="https://doi.org/10.1021/ja00897a025" target="_blank" rel="noopener nofollow">Merrifield, R.B. (1963). Solid phase peptide synthesis. I. The synthesis of a tetrapeptide. Journal of the American Chemical Society, 85(14), 2149-2154.</a></li><li><a href="https://doi.org/10.1201/b12039" target="_blank" rel="noopener nofollow">Swartz, M.E., &amp; Krull, I.S. (2012). Handbook of Analytical Validation. CRC Press.</a></li><li><a href="https://doi.org/10.1007/s11095-009-0045-6" target="_blank" rel="noopener nofollow">Manning, M.C., Chou, D.K., Murphy, B.M., Payne, R.W., &amp; Katayama, D.S. (2010). Stability of protein pharmaceuticals: an update. Pharmaceutical Research, 27(4), 544-575.</a></li></ul></section>
+          <div class="article-cta">Pide el contenido neto de péptido y el certificado de tu lote antes de comparar precios. <a href="es/catalog/">Ver el catálogo</a>.</div>
+          <p class="article-disclaimer"><b>Aviso:</b> Todos los productos que vende Codex Research son estrictamente para uso en investigación de laboratorio. No están destinados al consumo humano ni animal, ni a uso médico o terapéutico. La información de este sitio es únicamente educativa e informativa.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Artículos relacionados</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="es/article/excipients-in-peptides/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Formulación · 06 sep 2025</span>
+                <h3>Excipientes en péptidos: qué son y para qué se usan</h3>
+                <p>El papel de los estabilizantes, los tampones y los agentes de carga en un vial liofilizado.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/peptide-purity-hplc-explained/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 03 ago 2026</span>
+                <h3>Pureza de péptidos: qué significa 99% por HPLC</h3>
+                <p>Qué mide un porcentaje de pureza, y qué no, cuando lo lees en un COA.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/verifying-a-peptide-supplier-checklist/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 28 sep 2026</span>
+                <h3>Verificar a un proveedor de péptidos: la lista</h3>
+                <p>Siete cosas que se pueden comprobar antes de pagar, y qué resuelve cada una.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

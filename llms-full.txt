@@ -7,7 +7,7 @@
 > Zelle (United States), or Yappy, ACH Express or cash on delivery (Panama); Zelle, Yappy and ACH
 > Express are confirmed by hand before shipping, and cash is paid to the courier on delivery.
 
-Last updated: 2026-12-07. Machine-readable pricing: https://codexresearchlab.com/pricing.md
+Last updated: 2026-12-09. Machine-readable pricing: https://codexresearchlab.com/pricing.md
 
 All products are sold strictly for laboratory research and development. They are not for
 human or animal consumption and are not intended to diagnose, treat, cure or prevent any

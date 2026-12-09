@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/peptide-synthesis.jpg" alt="Solid-phase peptide synthesis on resin beads in a laboratory" width="1415" height="1800">
-          <figcaption>Solid-phase peptide synthesis on resin beads in a laboratory</figcaption>
+          <a href="assets/blog/peptide-synthesis.jpg" target="_blank" rel="noopener" aria-label="Open full-size image">
+            <img src="assets/blog/peptide-synthesis.jpg" alt="Solid-phase peptide synthesis on resin beads in a laboratory" width="1415" height="1800" fetchpriority="high">
+          </a>
+          <figcaption>Solid-phase peptide synthesis on resin beads in a laboratory · <span>Click to view full size</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -140,10 +142,86 @@
           <section class="article-product"><h2>Check this against a real batch</h2>
             <p>Every compound in the <a href="catalog/">catalog</a> lists its formula, molecular weight and CAS number, and every batch we ship has a certificate you can <a href="verify/">look up by number</a>.</p>
           </section>
-          <section class="article-faq"><h2>Frequently asked questions</h2><div class="faq-item"><h3>How are research peptides made?</h3><p>Almost always by solid-phase peptide synthesis. The first residue is anchored to an insoluble resin and the chain is extended one amino acid at a time through repeated cycles of deprotection, washing and coupling. The finished chain is then cleaved from the resin and purified.</p></div><div class="faq-item"><h3>Why is the peptide attached to a resin?</h3><p>Because it removes the need to purify after every step. The chain stays on the solid support while reagents and by-products are washed away through a filter, which is what makes the process repeatable and automatable.</p></div><div class="faq-item"><h3>What is the difference between Fmoc and Boc synthesis?</h3><p>They differ in how the temporary N-terminal protecting group is removed. Boc uses acid; Fmoc uses a mild base, leaving the acid-labile side-chain protection untouched until the end. That separation of conditions makes Fmoc the more common choice.</p></div><div class="faq-item"><h3>What is a deletion sequence?</h3><p>A chain that missed one residue because a coupling step did not go to completion, then continued through the remaining cycles. It is almost identical to the target and differs by a single residue, which makes it the impurity a purity method most has to resolve.</p></div><div class="faq-item"><h3>Why does a synthetic peptide contain trifluoroacetate?</h3><p>Trifluoroacetic acid is used to cleave the peptide from the resin and again as an additive during reversed-phase purification. Some of it stays bound to the material, so the peptide is usually isolated as a salt and part of the weighed powder is counterion.</p></div><div class="faq-item"><h3>Why are some peptides harder to synthesise than others?</h3><p>Hydrophobic sequences can aggregate on the resin, physically blocking the reactive end so couplings stall. Length also compounds small losses, since every additional cycle is another opportunity for an incomplete step.</p></div></section>
-          <section class="article-refs"><h2>References</h2><ul><li><a href="https://doi.org/10.1021/ja00897a025" target="_blank" rel="noopener nofollow">Merrifield, R.B. (1963). Solid Phase Peptide Synthesis. I. The Synthesis of a Tetrapeptide. Journal of the American Chemical Society, 85(14), 2149-2154.</a></li><li><a href="https://doi.org/10.1002/anie.198507993" target="_blank" rel="noopener nofollow">Merrifield, R.B. (1985). Solid Phase Synthesis (Nobel Lecture). Angewandte Chemie International Edition, 24(10), 799-810.</a></li><li><a href="https://doi.org/10.1021/jo00795a005" target="_blank" rel="noopener nofollow">Carpino, L.A., &amp;amp; Han, G.Y. (1972). The 9-fluorenylmethoxycarbonyl amino-protecting group. The Journal of Organic Chemistry, 37(22), 3404-3409.</a></li><li><a href="https://doi.org/10.1093/oso/9780199637256.001.0001" target="_blank" rel="noopener nofollow">Chan, W.C., &amp;amp; White, P.D. (1999). Fmoc Solid Phase Peptide Synthesis: A Practical Approach. Oxford University Press.</a></li><li><a href="https://doi.org/10.1021/ja00063a082" target="_blank" rel="noopener nofollow">Carpino, L.A. (1993). 1-Hydroxy-7-azabenzotriazole. An efficient peptide coupling additive. Journal of the American Chemical Society, 115(10), 4397-4398.</a></li><li><a href="https://doi.org/10.1016/0003-2697(70)90146-6" target="_blank" rel="noopener nofollow">Kaiser, E., Colescott, R.L., Bossinger, C.D., &amp;amp; Cook, P.I. (1970). Color test for detection of free terminal amino groups in the solid-phase synthesis of peptides. Analytical Biochemistry, 34(2), 595-598.</a></li><li><a href="https://doi.org/10.1038/nprot.2007.454" target="_blank" rel="noopener nofollow">Coin, I., Beyermann, M., &amp;amp; Bienert, M. (2007). Solid-phase peptide synthesis: from standard procedures to the synthesis of difficult sequences. Nature Protocols, 2(12), 3247-3256.</a></li><li><a href="https://doi.org/10.1126/science.7973629" target="_blank" rel="noopener nofollow">Dawson, P.E., Muir, T.W., Clark-Lewis, I., &amp;amp; Kent, S.B.H. (1994). Synthesis of proteins by native chemical ligation. Science, 266(5186), 776-779.</a></li></ul></section>
-          <section class="article-related"><h2>Related articles</h2><ul><li><a href="article/amino-acids-peptides-proteins-difference/">Amino Acids, Peptides, and Proteins: What Is the Difference?</a></li><li><a href="article/high-performance-liquid-chromatography-hplc/">What Is High Performance Liquid Chromatography (HPLC)?</a></li><li><a href="article/mass-spectrometry-peptide-research/">Mass Spectrometry in Peptide Research</a></li><li><a href="article/cyclic-vs-linear-peptides/">Cyclic vs Linear Peptides</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">How are research peptides made?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Almost always by solid-phase peptide synthesis. The first residue is anchored to an insoluble resin and the chain is extended one amino acid at a time through repeated cycles of deprotection, washing and coupling. The finished chain is then cleaved from the resin and purified.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Why is the peptide attached to a resin?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Because it removes the need to purify after every step. The chain stays on the solid support while reagents and by-products are washed away through a filter, which is what makes the process repeatable and automatable.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">What is the difference between Fmoc and Boc synthesis?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">They differ in how the temporary N-terminal protecting group is removed. Boc uses acid; Fmoc uses a mild base, leaving the acid-labile side-chain protection untouched until the end. That separation of conditions makes Fmoc the more common choice.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">What is a deletion sequence?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">A chain that missed one residue because a coupling step did not go to completion, then continued through the remaining cycles. It is almost identical to the target and differs by a single residue, which makes it the impurity a purity method most has to resolve.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Why does a synthetic peptide contain trifluoroacetate?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Trifluoroacetic acid is used to cleave the peptide from the resin and again as an additive during reversed-phase purification. Some of it stays bound to the material, so the peptide is usually isolated as a salt and part of the weighed powder is counterion.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Why are some peptides harder to synthesise than others?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Hydrophobic sequences can aggregate on the resin, physically blocking the reactive end so couplings stall. Length also compounds small losses, since every additional cycle is another opportunity for an incomplete step.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>References</h2><ul><li><a href="https://doi.org/10.1021/ja00897a025" target="_blank" rel="noopener nofollow">Merrifield, R.B. (1963). Solid Phase Peptide Synthesis. I. The Synthesis of a Tetrapeptide. Journal of the American Chemical Society, 85(14), 2149-2154.</a></li><li><a href="https://doi.org/10.1002/anie.198507993" target="_blank" rel="noopener nofollow">Merrifield, R.B. (1985). Solid Phase Synthesis (Nobel Lecture). Angewandte Chemie International Edition, 24(10), 799-810.</a></li><li><a href="https://doi.org/10.1021/jo00795a005" target="_blank" rel="noopener nofollow">Carpino, L.A., &amp; Han, G.Y. (1972). The 9-fluorenylmethoxycarbonyl amino-protecting group. The Journal of Organic Chemistry, 37(22), 3404-3409.</a></li><li><a href="https://doi.org/10.1093/oso/9780199637256.001.0001" target="_blank" rel="noopener nofollow">Chan, W.C., &amp; White, P.D. (1999). Fmoc Solid Phase Peptide Synthesis: A Practical Approach. Oxford University Press.</a></li><li><a href="https://doi.org/10.1021/ja00063a082" target="_blank" rel="noopener nofollow">Carpino, L.A. (1993). 1-Hydroxy-7-azabenzotriazole. An efficient peptide coupling additive. Journal of the American Chemical Society, 115(10), 4397-4398.</a></li><li><a href="https://doi.org/10.1016/0003-2697(70)90146-6" target="_blank" rel="noopener nofollow">Kaiser, E., Colescott, R.L., Bossinger, C.D., &amp; Cook, P.I. (1970). Color test for detection of free terminal amino groups in the solid-phase synthesis of peptides. Analytical Biochemistry, 34(2), 595-598.</a></li><li><a href="https://doi.org/10.1038/nprot.2007.454" target="_blank" rel="noopener nofollow">Coin, I., Beyermann, M., &amp; Bienert, M. (2007). Solid-phase peptide synthesis: from standard procedures to the synthesis of difficult sequences. Nature Protocols, 2(12), 3247-3256.</a></li><li><a href="https://doi.org/10.1126/science.7973629" target="_blank" rel="noopener nofollow">Dawson, P.E., Muir, T.W., Clark-Lewis, I., &amp; Kent, S.B.H. (1994). Synthesis of proteins by native chemical ligation. Science, 266(5186), 776-779.</a></li></ul></section>
+          <div class="article-cta">Explore our catalog of lab-synthesized <a href="catalog/">research peptides</a>, verified by HPLC and mass spectrometry.</div>
+          <p class="article-disclaimer"><b>Disclaimer:</b> All products sold by Codex Research are strictly for laboratory research purposes only. They are not intended for human or animal consumption, medical, or therapeutic use. The information provided on this website is for educational and informational purposes only.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Related articles</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="article/amino-acids-peptides-proteins-difference/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Basics · Aug 16, 2025</span>
+                <h3>Amino Acids, Peptides, and Proteins: What Is the Difference?</h3>
+                <p>A short guide to the hierarchy of biological molecules, from single residues to folded proteins.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/high-performance-liquid-chromatography-hplc/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Analytical Techniques · Aug 29, 2025</span>
+                <h3>What Is High Performance Liquid Chromatography (HPLC)?</h3>
+                <p>The standard for verifying a batch’s purity before it ships, explained step by step.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/mass-spectrometry-peptide-research/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Analytical Techniques · Oct 11, 2025</span>
+                <h3>Mass Spectrometry in Peptide Research</h3>
+                <p>How this technique confirms the identity, molecular mass and purity of every compound.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/cyclic-vs-linear-peptides/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Research · Aug 03, 2026</span>
+                <h3>Cyclic vs Linear Peptides</h3>
+                <p>A ring or a chain, and why that single structural choice changes how a peptide behaves.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

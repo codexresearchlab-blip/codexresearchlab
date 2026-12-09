@@ -68,14 +68,9 @@
     });
   };
 
-  window.REAui.faqAccordion = (root, faqs) => {
-    root.innerHTML = faqs.map((f) => `
-      <div class="faq-item">
-        <button class="faq-q">${f.q}
-          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-a">${f.a}</div>
-      </div>`).join('');
+  // El acordeón tiene dos mitades: pintar y encender. Los artículos traen las
+  // preguntas ya pintadas desde build-seo.js y sólo usan la segunda.
+  window.REAui.faqWire = (root) => {
     root.addEventListener('click', (e) => {
       const q = e.target.closest('.faq-q');
       if (!q) return;
@@ -84,6 +79,17 @@
       root.querySelectorAll('.faq-item.open').forEach((el) => el.classList.remove('open'));
       if (!wasOpen) item.classList.add('open');
     });
+  };
+  // Si cambia este marcado, cambiar también el de los artículos en build-seo.js.
+  window.REAui.faqAccordion = (root, faqs) => {
+    root.innerHTML = faqs.map((f) => `
+      <div class="faq-item">
+        <button class="faq-q" type="button">${f.q}
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">${f.a}</div>
+      </div>`).join('');
+    window.REAui.faqWire(root);
   };
 
   // ---------- Render de la home ----------

@@ -55,14 +55,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .container { width: min(1200px, 92%); margin-inline: auto; }
 
 /* ---------- Salto de carga (2026-10-18) ----------
-   Fichas y artículos traen en el HTML una versión simple para Google (foto de
-   320 px y texto corrido) que product.js / article.js reemplazan al cargar: se
-   veía un segundo una página «pequeña o mal puesta» antes de la real. Con JS
-   (html.js, lo pone un script en el <head>) esa versión queda invisible hasta
-   que el script marca .is-ready; si el script fallara, a los 2,5 s se muestra
-   igual. Google sigue leyendo el HTML: visibility no lo quita del documento. */
-html.js #productMain:not(.is-ready),
-html.js #articleMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s 2.5s forwards; }
+   Las fichas traen en el HTML una versión simple para Google (foto de 320 px y
+   texto corrido) que product.js reemplaza al cargar: se veía un segundo una
+   página «pequeña o mal puesta» antes de la real. Con JS (html.js, lo pone un
+   script en el <head>) esa versión queda invisible hasta que el script marca
+   .is-ready; si el script fallara, a los 2,5 s se muestra igual. Google sigue
+   leyendo el HTML: visibility no lo quita del documento.
+   2026-12-09: los artículos salieron de esta regla. Su HTML ya es el definitivo
+   (lo hornea build-seo.js) y ocultarlo costaba hasta 2,5 s en blanco en móvil.
+   No volver a meter aquí una página sin medirlo: lo que hay que hacer es
+   hornear el marcado final, no taparlo. */
+html.js #productMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s 2.5s forwards; }
 @keyframes cdx-show { to { visibility: visible; } }
 /* La cabecera la monta layout.js: se reserva su alto (aviso 38 + barra 69)
    para que el contenido no baje de golpe cuando aparece. */
@@ -530,6 +533,9 @@ html.js #articleMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s
 .faq-item.open .chev { transform: rotate(180deg); }
 .faq-a { display: none; padding: 0 1.4rem 1.2rem; color: var(--muted); font-size: .92rem; }
 .faq-item.open .faq-a { display: block; }
+/* Sin JavaScript no hay quien abra el acordeón: las respuestas van a la vista. */
+html:not(.js) .faq-a { display: block; }
+html:not(.js) .faq-q .chev { display: none; }
 
 /* ---------- Footer ----------
    Bloque oscuro con esquinas superiores redondeadas y separado de los bordes,
@@ -1941,6 +1947,10 @@ a, button, input, select, textarea, label, summary,
 }
 .article-product h2 { font-size: 1.02rem; margin: 0 0 .4rem; }
 .article-product p { margin: 0; }
+/* La lista de los artículos de clase: sin el margen de .article-body ul, que
+   dejaba la caja con más aire abajo que arriba. */
+.article-product ul { margin-bottom: 0; }
+.article-product li:last-child { margin-bottom: 0; }
 
 /* Tablas de datos en los artículos (secuencias, identificadores, cifras).
    El blog no usaba <table> hasta ahora, así que no había ningún estilo: sin

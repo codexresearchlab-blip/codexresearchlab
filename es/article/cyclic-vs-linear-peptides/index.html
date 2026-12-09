@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/cyclic-vs-linear-peptides.jpg" alt="Tres formas de cerrar un anillo y lo que la masa sí y no resuelve." width="1200" height="630">
-          <figcaption>Tres formas de cerrar un anillo y lo que la masa sí y no resuelve.</figcaption>
+          <a href="assets/blog/cyclic-vs-linear-peptides.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen a tamaño completo">
+            <img src="assets/blog/cyclic-vs-linear-peptides.jpg" alt="Tres formas de cerrar un anillo y lo que la masa sí y no resuelve." width="1200" height="630" fetchpriority="high">
+          </a>
+          <figcaption>Tres formas de cerrar un anillo y lo que la masa sí y no resuelve. · <span>Clic para verla a tamaño completo</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -142,10 +144,72 @@
           <section class="article-product"><h2>Compruébalo contra un lote real</h2>
             <p>Cada compuesto del <a href="es/catalog/">catálogo</a> lleva su fórmula, su peso molecular y su número CAS, y cada lote que enviamos tiene un certificado que puedes <a href="es/verify/">buscar por número</a>.</p>
           </section>
-          <section class="article-faq"><h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Qué hace cíclico a un péptido?</h3><p>Que la cadena se une consigo misma: extremo amino con carboxilo, una cadena lateral con otra, o dos cisteínas oxidadas en un disulfuro. Cada vía da una estructura distinta y un cambio de masa distinto.</p></div><div class="faq-item"><h3>¿Cuánto cambia la masa al ciclar?</h3><p>Unir una amina a un carboxilo libera un agua, así que el producto es unos dieciocho daltons más ligero que el precursor lineal. Un disulfuro en cambio retira dos hidrógenos, unos dos daltons.</p></div><div class="faq-item"><h3>¿La espectrometría de masas confirma dónde cicló?</h3><p>No con una sola medición. Si más de un par de cadenas laterales podía reaccionar, todos los productos tienen la misma fórmula y masa. Separarlos exige fragmentar la molécula, que es lo que hace la espectrometría en tándem.</p></div><div class="faq-item"><h3>¿Para qué fabricar un péptido cíclico?</h3><p>Una cadena lineal explora muchas formas y una cerrada muchas menos, así que la restricción da una forma definida. Quitar los extremos libres además lo hace más resistente a enzimas que degradan desde un terminal.</p></div><div class="faq-item"><h3>¿Qué sale mal al ciclar un péptido?</h3><p>A concentración alta las cadenas reaccionan entre sí en vez de cerrarse sobre sí mismas, produciendo dímeros y especies mayores. Cerrar en resina o trabajar diluido lo reduce, y lo que no cicló queda para que lo retire la purificación.</p></div><div class="faq-item"><h3>¿Un disulfuro es lo mismo que un puente lactámico?</h3><p>No. Un disulfuro se puede reducir y reabrir, así que la restricción no aguanta en condiciones reductoras. Un lactama es un enlace amida como los del esqueleto y no se deshace así.</p></div></section>
-          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1038/nchem.1062" target="_blank" rel="noopener nofollow">White, C.J., &amp;amp; Yudin, A.K. (2011). Contemporary strategies for peptide macrocyclization. Nature Chemistry, 3, 509-524.</a></li><li><a href="https://doi.org/10.1021/ja00191a044" target="_blank" rel="noopener nofollow">Al-Obeidi, F., Hadley, M.E., Pettitt, B.M., &amp;amp; Hruby, V.J. (1989). Design of a new class of superpotent cyclic alpha-melanotropins. Journal of the American Chemical Society, 111(9), 3413-3416.</a></li><li><a href="https://doi.org/10.1016/s0041-0101(01)00129-5" target="_blank" rel="noopener nofollow">Craik, D.J., Daly, N.L., Mulvenna, J., Plan, M.R., &amp;amp; Trabi, M. (2001). Plant cyclotides: circular, knotted peptide toxins. Toxicon, 39(11), 1809-1813.</a></li><li><a href="https://doi.org/10.1093/oso/9780199637256.001.0001" target="_blank" rel="noopener nofollow">Chan, W.C., &amp;amp; White, P.D. (1999). Fmoc Solid Phase Peptide Synthesis: A Practical Approach. Oxford University Press.</a></li></ul></section>
-          <section class="article-related"><h2>Artículos relacionados</h2><ul><li><a href="es/article/peptide-synthesis/">Síntesis de péptidos: cómo se fabrican en el laboratorio</a></li><li><a href="es/article/what-is-pt-141/">PT-141 (bremelanotida): un péptido cíclico de melanocortina</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Preguntas frecuentes</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Qué hace cíclico a un péptido?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Que la cadena se une consigo misma: extremo amino con carboxilo, una cadena lateral con otra, o dos cisteínas oxidadas en un disulfuro. Cada vía da una estructura distinta y un cambio de masa distinto.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Cuánto cambia la masa al ciclar?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Unir una amina a un carboxilo libera un agua, así que el producto es unos dieciocho daltons más ligero que el precursor lineal. Un disulfuro en cambio retira dos hidrógenos, unos dos daltons.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿La espectrometría de masas confirma dónde cicló?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No con una sola medición. Si más de un par de cadenas laterales podía reaccionar, todos los productos tienen la misma fórmula y masa. Separarlos exige fragmentar la molécula, que es lo que hace la espectrometría en tándem.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Para qué fabricar un péptido cíclico?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Una cadena lineal explora muchas formas y una cerrada muchas menos, así que la restricción da una forma definida. Quitar los extremos libres además lo hace más resistente a enzimas que degradan desde un terminal.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Qué sale mal al ciclar un péptido?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">A concentración alta las cadenas reaccionan entre sí en vez de cerrarse sobre sí mismas, produciendo dímeros y especies mayores. Cerrar en resina o trabajar diluido lo reduce, y lo que no cicló queda para que lo retire la purificación.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Un disulfuro es lo mismo que un puente lactámico?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. Un disulfuro se puede reducir y reabrir, así que la restricción no aguanta en condiciones reductoras. Un lactama es un enlace amida como los del esqueleto y no se deshace así.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1038/nchem.1062" target="_blank" rel="noopener nofollow">White, C.J., &amp; Yudin, A.K. (2011). Contemporary strategies for peptide macrocyclization. Nature Chemistry, 3, 509-524.</a></li><li><a href="https://doi.org/10.1021/ja00191a044" target="_blank" rel="noopener nofollow">Al-Obeidi, F., Hadley, M.E., Pettitt, B.M., &amp; Hruby, V.J. (1989). Design of a new class of superpotent cyclic alpha-melanotropins. Journal of the American Chemical Society, 111(9), 3413-3416.</a></li><li><a href="https://doi.org/10.1016/s0041-0101(01)00129-5" target="_blank" rel="noopener nofollow">Craik, D.J., Daly, N.L., Mulvenna, J., Plan, M.R., &amp; Trabi, M. (2001). Plant cyclotides: circular, knotted peptide toxins. Toxicon, 39(11), 1809-1813.</a></li><li><a href="https://doi.org/10.1093/oso/9780199637256.001.0001" target="_blank" rel="noopener nofollow">Chan, W.C., &amp; White, P.D. (1999). Fmoc Solid Phase Peptide Synthesis: A Practical Approach. Oxford University Press.</a></li></ul></section>
+          <div class="article-cta"><a href="es/verify/">Verifica un número de lote</a> o mira el <a href="es/catalog/">catálogo de Codex Research</a>. Cada lote sale con su certificado de análisis.</div>
+          <p class="article-disclaimer"><b>Aviso:</b> Todos los productos que vende Codex Research son estrictamente para uso en investigación de laboratorio. No están destinados al consumo humano ni animal, ni a uso médico o terapéutico. La información de este sitio es únicamente educativa e informativa.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Artículos relacionados</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="es/article/peptide-synthesis/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Procesos de laboratorio · 22 jul 2025</span>
+                <h3>Síntesis de péptidos: cómo se fabrican en el laboratorio</h3>
+                <p>Del enlace peptídico a la purificación final: cómo se construyen y se verifican los péptidos sintéticos.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/what-is-pt-141/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 03 ago 2026</span>
+                <h3>PT-141 (bremelanotida): un péptido cíclico de melanocortina</h3>
+                <p>Dos nombres para la misma molécula, y un anillo que cambia cómo se fabrica y cómo se comprueba.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

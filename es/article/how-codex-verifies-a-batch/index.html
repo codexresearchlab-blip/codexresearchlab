@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/how-codex-verifies-a-batch.jpg" alt="Cómo se asigna un número de lote y qué prueba, y qué no, su papelería." width="1200" height="630">
-          <figcaption>Cómo se asigna un número de lote y qué prueba, y qué no, su papelería.</figcaption>
+          <a href="assets/blog/how-codex-verifies-a-batch.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen a tamaño completo">
+            <img src="assets/blog/how-codex-verifies-a-batch.jpg" alt="Cómo se asigna un número de lote y qué prueba, y qué no, su papelería." width="1200" height="630" fetchpriority="high">
+          </a>
+          <figcaption>Cómo se asigna un número de lote y qué prueba, y qué no, su papelería. · <span>Clic para verla a tamaño completo</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -139,10 +141,79 @@
           <section class="article-product"><h2>Compruébalo contra un lote real</h2>
             <p>Cada compuesto del <a href="es/catalog/">catálogo</a> lleva su fórmula, su peso molecular y su número CAS, y cada lote que enviamos tiene un certificado que puedes <a href="es/verify/">buscar por número</a>.</p>
           </section>
-          <section class="article-faq"><h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Qué formato tiene un número de lote de Codex?</h3><p>CDX-NNNN, por ejemplo CDX-1017, impreso en la etiqueta del vial bajo el nombre del compuesto. El mismo número aparece en el certificado de análisis de ese lote.</p></div><div class="faq-item"><h3>¿Quién hace los análisis de un lote de Codex?</h3><p>Un laboratorio independiente que contratamos y pagamos, que cubre pureza por HPLC e identidad por espectrometría de masas en cada lote. No analizamos nuestro propio material para luego informar sobre él.</p></div><div class="faq-item"><h3>¿Qué confirma exactamente la búsqueda de lote?</h3><p>Que el número existe en nuestros registros, a qué compuesto y presentación corresponde, y qué análisis se corrieron sobre ese lote. Es una comprobación de trazabilidad; la evidencia es el certificado en sí.</p></div><div class="faq-item"><h3>¿Puedo ver el certificado antes de encargar?</h3><p>Sí. Pídelo con un número de lote, o con el nombre del compuesto si aún no has encargado, y enviamos el documento completo.</p></div><div class="faq-item"><h3>¿Una búsqueda con éxito demuestra que mi vial es auténtico?</h3><p>Demuestra que el número pertenece a un lote real nuestro y dice cuál fue ese lote. Si el polvo que tienes delante salió de ese lote es una pregunta que solo responde un análisis de ese polvo, y eso vale para la página de verificación de cualquier proveedor.</p></div><div class="faq-item"><h3>¿Por qué publicar comprobaciones que se pueden usar contra Codex?</h3><p>Porque una afirmación de verificación hecha por un vendedor vale solo lo que un comprador pueda confirmar por su cuenta. Publicar el método es la afirmación, y fija un listón que luego tenemos que cumplir.</p></div></section>
-          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1007/s11095-009-0045-6" target="_blank" rel="noopener nofollow">Manning, M.C., Chou, D.K., Murphy, B.M., Payne, R.W., &amp;amp; Katayama, D.S. (2010). Stability of protein pharmaceuticals: an update. Pharmaceutical Research, 27(4), 544-575.</a></li><li><a href="https://doi.org/10.1002/0471973106" target="_blank" rel="noopener nofollow">Dong, M.W. (2006). Modern HPLC for Practicing Scientists. Wiley.</a></li><li><a href="https://doi.org/10.1126/science.2675315" target="_blank" rel="noopener nofollow">Fenn, J.B., Mann, M., Meng, C.K., Wong, S.F., &amp;amp; Whitehouse, C.M. (1989). Electrospray ionization for mass spectrometry of large biomolecules. Science, 246(4926), 64-71.</a></li><li><a href="https://doi.org/10.1201/b12039" target="_blank" rel="noopener nofollow">Swartz, M.E., &amp;amp; Krull, I.S. (2012). Handbook of Analytical Validation. CRC Press.</a></li></ul></section>
-          <section class="article-related"><h2>Artículos relacionados</h2><ul><li><a href="es/article/verifying-a-peptide-supplier-checklist/">Verificar a un proveedor de péptidos: la lista</a></li><li><a href="es/article/how-to-read-a-certificate-of-analysis/">Cómo leer un certificado de análisis de péptidos</a></li><li><a href="es/article/documents-that-accompany-a-peptide-batch/">Los documentos que acompañan a un lote</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Preguntas frecuentes</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Qué formato tiene un número de lote de Codex?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">CDX-NNNN, por ejemplo CDX-1017, impreso en la etiqueta del vial bajo el nombre del compuesto. El mismo número aparece en el certificado de análisis de ese lote.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Quién hace los análisis de un lote de Codex?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Un laboratorio independiente que contratamos y pagamos, que cubre pureza por HPLC e identidad por espectrometría de masas en cada lote. No analizamos nuestro propio material para luego informar sobre él.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Qué confirma exactamente la búsqueda de lote?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Que el número existe en nuestros registros, a qué compuesto y presentación corresponde, y qué análisis se corrieron sobre ese lote. Es una comprobación de trazabilidad; la evidencia es el certificado en sí.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Puedo ver el certificado antes de encargar?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Sí. Pídelo con un número de lote, o con el nombre del compuesto si aún no has encargado, y enviamos el documento completo.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Una búsqueda con éxito demuestra que mi vial es auténtico?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Demuestra que el número pertenece a un lote real nuestro y dice cuál fue ese lote. Si el polvo que tienes delante salió de ese lote es una pregunta que solo responde un análisis de ese polvo, y eso vale para la página de verificación de cualquier proveedor.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">¿Por qué publicar comprobaciones que se pueden usar contra Codex?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Porque una afirmación de verificación hecha por un vendedor vale solo lo que un comprador pueda confirmar por su cuenta. Publicar el método es la afirmación, y fija un listón que luego tenemos que cumplir.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>Referencias</h2><ul><li><a href="https://doi.org/10.1007/s11095-009-0045-6" target="_blank" rel="noopener nofollow">Manning, M.C., Chou, D.K., Murphy, B.M., Payne, R.W., &amp; Katayama, D.S. (2010). Stability of protein pharmaceuticals: an update. Pharmaceutical Research, 27(4), 544-575.</a></li><li><a href="https://doi.org/10.1002/0471973106" target="_blank" rel="noopener nofollow">Dong, M.W. (2006). Modern HPLC for Practicing Scientists. Wiley.</a></li><li><a href="https://doi.org/10.1126/science.2675315" target="_blank" rel="noopener nofollow">Fenn, J.B., Mann, M., Meng, C.K., Wong, S.F., &amp; Whitehouse, C.M. (1989). Electrospray ionization for mass spectrometry of large biomolecules. Science, 246(4926), 64-71.</a></li><li><a href="https://doi.org/10.1201/b12039" target="_blank" rel="noopener nofollow">Swartz, M.E., &amp; Krull, I.S. (2012). Handbook of Analytical Validation. CRC Press.</a></li></ul></section>
+          <div class="article-cta"><a href="es/verify/">Busca un número de lote</a>, o pide el certificado completo antes de encargar.</div>
+          <p class="article-disclaimer"><b>Aviso:</b> Todos los productos que vende Codex Research son estrictamente para uso en investigación de laboratorio. No están destinados al consumo humano ni animal, ni a uso médico o terapéutico. La información de este sitio es únicamente educativa e informativa.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Artículos relacionados</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="es/article/verifying-a-peptide-supplier-checklist/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 28 sep 2026</span>
+                <h3>Verificar a un proveedor de péptidos: la lista</h3>
+                <p>Siete cosas que se pueden comprobar antes de pagar, y qué resuelve cada una.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/how-to-read-a-certificate-of-analysis/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 03 ago 2026</span>
+                <h3>Cómo leer un certificado de análisis de péptidos</h3>
+                <p>Qué reporta un certificado de análisis, campo por campo.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/documents-that-accompany-a-peptide-batch/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 28 sep 2026</span>
+                <h3>Los documentos que acompañan a un lote</h3>
+                <p>Cinco documentos, cinco preguntas distintas. Qué resuelve cada uno y qué deja abierto.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

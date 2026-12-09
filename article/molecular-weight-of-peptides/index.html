@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/molecular-weight-of-peptides.jpg" alt="Two masses for one molecule, and why an observed value can sit beside the expected one." width="1200" height="630">
-          <figcaption>Two masses for one molecule, and why an observed value can sit beside the expected one.</figcaption>
+          <a href="assets/blog/molecular-weight-of-peptides.jpg" target="_blank" rel="noopener" aria-label="Open full-size image">
+            <img src="assets/blog/molecular-weight-of-peptides.jpg" alt="Two masses for one molecule, and why an observed value can sit beside the expected one." width="1200" height="630" fetchpriority="high">
+          </a>
+          <figcaption>Two masses for one molecule, and why an observed value can sit beside the expected one. · <span>Click to view full size</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -142,10 +144,79 @@
           <section class="article-product"><h2>Check this against a real batch</h2>
             <p>Every compound in the <a href="catalog/">catalog</a> lists its formula, molecular weight and CAS number, and every batch we ship has a certificate you can <a href="verify/">look up by number</a>.</p>
           </section>
-          <section class="article-faq"><h2>Frequently asked questions</h2><div class="faq-item"><h3>How is the molecular weight of a peptide calculated?</h3><p>Add the residue masses for the sequence and add one water for the two ends that were never joined. Residue masses are about eighteen less than the corresponding free amino acids, because condensation removes a water at every bond.</p></div><div class="faq-item"><h3>What is the difference between average and monoisotopic mass?</h3><p>Average mass uses the standard atomic weights, which are averages over natural isotope mixtures, and is the number for weighing material. Monoisotopic mass uses the lightest abundant isotope of each element and is what a mass spectrometer reports for a resolved peak.</p></div><div class="faq-item"><h3>Why do the two masses diverge as a peptide gets larger?</h3><p>A larger molecule has more atoms that can carry a heavier isotope, so the average pulls further from the all-light value. For a short peptide the difference is a fraction of a dalton; above a few thousand daltons it exceeds one.</p></div><div class="faq-item"><h3>Why might an observed mass differ from the specification?</h3><p>Usually for one of three ordinary reasons: a monoisotopic measurement compared against an average calculation, a C-terminal amide instead of a free acid, which is about a dalton lighter, or a salt form whose counterion is not in the calculated mass.</p></div><div class="faq-item"><h3>Does a mass spectrometer measure mass directly?</h3><p>No. An electrospray instrument reports mass-to-charge ratio, and a peptide picks up several protons, producing a series of peaks at different charge states that software combines into one mass.</p></div><div class="faq-item"><h3>Does molecular weight tell me how much peptide is in the vial?</h3><p>No. It describes one molecule. Counterion, absorbed water and any excipients are part of the weighed powder, which is why net peptide content is a separate figure from both molecular weight and chromatographic purity.</p></div></section>
-          <section class="article-refs"><h2>References</h2><ul><li><a href="https://doi.org/10.1351/pac200678112051" target="_blank" rel="noopener nofollow">Wieser, M.E. (2006). Atomic weights of the elements 2005 (IUPAC Technical Report). Pure and Applied Chemistry, 78(11), 2051-2066.</a></li><li><a href="https://doi.org/10.1016/1044-0305(95)00017-8" target="_blank" rel="noopener nofollow">Senko, M.W., Beu, S.C., &amp;amp; McLafferty, F.W. (1995). Determination of monoisotopic masses and ion populations for large biomolecules from resolved isotopic distributions. Journal of the American Society for Mass Spectrometry, 6(4), 229-233.</a></li><li><a href="https://doi.org/10.1042/bj2190345" target="_blank" rel="noopener nofollow">IUPAC-IUB Joint Commission on Biochemical Nomenclature (1984). Nomenclature and symbolism for amino acids and peptides. Biochemical Journal, 219(2), 345-373.</a></li><li><a href="https://doi.org/10.1038/nature01511" target="_blank" rel="noopener nofollow">Aebersold, R., &amp;amp; Mann, M. (2003). Mass spectrometry-based proteomics. Nature, 422, 198-207.</a></li></ul></section>
-          <section class="article-related"><h2>Related articles</h2><ul><li><a href="article/mass-spectrometry-peptide-research/">Mass Spectrometry in Peptide Research</a></li><li><a href="article/cas-numbers-explained/">CAS Numbers Explained</a></li><li><a href="article/cyclic-vs-linear-peptides/">Cyclic vs Linear Peptides</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">How is the molecular weight of a peptide calculated?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Add the residue masses for the sequence and add one water for the two ends that were never joined. Residue masses are about eighteen less than the corresponding free amino acids, because condensation removes a water at every bond.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">What is the difference between average and monoisotopic mass?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Average mass uses the standard atomic weights, which are averages over natural isotope mixtures, and is the number for weighing material. Monoisotopic mass uses the lightest abundant isotope of each element and is what a mass spectrometer reports for a resolved peak.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Why do the two masses diverge as a peptide gets larger?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">A larger molecule has more atoms that can carry a heavier isotope, so the average pulls further from the all-light value. For a short peptide the difference is a fraction of a dalton; above a few thousand daltons it exceeds one.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Why might an observed mass differ from the specification?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Usually for one of three ordinary reasons: a monoisotopic measurement compared against an average calculation, a C-terminal amide instead of a free acid, which is about a dalton lighter, or a salt form whose counterion is not in the calculated mass.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Does a mass spectrometer measure mass directly?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. An electrospray instrument reports mass-to-charge ratio, and a peptide picks up several protons, producing a series of peaks at different charge states that software combines into one mass.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Does molecular weight tell me how much peptide is in the vial?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. It describes one molecule. Counterion, absorbed water and any excipients are part of the weighed powder, which is why net peptide content is a separate figure from both molecular weight and chromatographic purity.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>References</h2><ul><li><a href="https://doi.org/10.1351/pac200678112051" target="_blank" rel="noopener nofollow">Wieser, M.E. (2006). Atomic weights of the elements 2005 (IUPAC Technical Report). Pure and Applied Chemistry, 78(11), 2051-2066.</a></li><li><a href="https://doi.org/10.1016/1044-0305(95)00017-8" target="_blank" rel="noopener nofollow">Senko, M.W., Beu, S.C., &amp; McLafferty, F.W. (1995). Determination of monoisotopic masses and ion populations for large biomolecules from resolved isotopic distributions. Journal of the American Society for Mass Spectrometry, 6(4), 229-233.</a></li><li><a href="https://doi.org/10.1042/bj2190345" target="_blank" rel="noopener nofollow">IUPAC-IUB Joint Commission on Biochemical Nomenclature (1984). Nomenclature and symbolism for amino acids and peptides. Biochemical Journal, 219(2), 345-373.</a></li><li><a href="https://doi.org/10.1038/nature01511" target="_blank" rel="noopener nofollow">Aebersold, R., &amp; Mann, M. (2003). Mass spectrometry-based proteomics. Nature, 422, 198-207.</a></li></ul></section>
+          <div class="article-cta">Browse the <a href="catalog/">Codex Research catalog</a>, which lists the formula and molecular weight of each compound.</div>
+          <p class="article-disclaimer"><b>Disclaimer:</b> All products sold by Codex Research are strictly for laboratory research purposes only. They are not intended for human or animal consumption, medical, or therapeutic use. The information provided on this website is for educational and informational purposes only.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Related articles</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="article/mass-spectrometry-peptide-research/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Analytical Techniques · Oct 11, 2025</span>
+                <h3>Mass Spectrometry in Peptide Research</h3>
+                <p>How this technique confirms the identity, molecular mass and purity of every compound.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/cas-numbers-explained/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Research · Aug 03, 2026</span>
+                <h3>CAS Numbers Explained</h3>
+                <p>The unique identifier next to every compound name, and how to read it.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/cyclic-vs-linear-peptides/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Research · Aug 03, 2026</span>
+                <h3>Cyclic vs Linear Peptides</h3>
+                <p>A ring or a chain, and why that single structural choice changes how a peptide behaves.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

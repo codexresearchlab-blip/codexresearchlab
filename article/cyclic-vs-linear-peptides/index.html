@@ -87,8 +87,10 @@
       </div>
       <div class="container article-cover-wrap">
         <figure class="article-figure">
-          <img src="assets/blog/cyclic-vs-linear-peptides.jpg" alt="Three ways to close a ring, the eighteen daltons it costs, and what a mass check cannot settle." width="1200" height="630">
-          <figcaption>Three ways to close a ring, the eighteen daltons it costs, and what a mass check cannot settle.</figcaption>
+          <a href="assets/blog/cyclic-vs-linear-peptides.jpg" target="_blank" rel="noopener" aria-label="Open full-size image">
+            <img src="assets/blog/cyclic-vs-linear-peptides.jpg" alt="Three ways to close a ring, the eighteen daltons it costs, and what a mass check cannot settle." width="1200" height="630" fetchpriority="high">
+          </a>
+          <figcaption>Three ways to close a ring, the eighteen daltons it costs, and what a mass check cannot settle. · <span>Click to view full size</span></figcaption>
         </figure>
       </div>
       <div class="container article-layout">
@@ -144,10 +146,72 @@
           <section class="article-product"><h2>Check this against a real batch</h2>
             <p>Every compound in the <a href="catalog/">catalog</a> lists its formula, molecular weight and CAS number, and every batch we ship has a certificate you can <a href="verify/">look up by number</a>.</p>
           </section>
-          <section class="article-faq"><h2>Frequently asked questions</h2><div class="faq-item"><h3>What makes a peptide cyclic?</h3><p>The chain is joined back to itself: amino terminus to carboxyl terminus, one side chain to another, or two cysteines oxidised into a disulfide. Each route gives a different structure and a different mass change.</p></div><div class="faq-item"><h3>How much does cyclisation change the mass?</h3><p>Joining an amine to a carboxyl releases a water, so the product is about eighteen daltons lighter than the linear precursor. A disulfide instead removes two hydrogens, about two daltons.</p></div><div class="faq-item"><h3>Can mass spectrometry confirm where a peptide cyclised?</h3><p>Not from a single mass measurement. If more than one pair of side chains could have reacted, every product has the same formula and mass. Telling them apart requires fragmenting the molecule, which tandem mass spectrometry does.</p></div><div class="faq-item"><h3>Why make a cyclic peptide at all?</h3><p>A linear chain samples many shapes and a closed one samples far fewer, so the constraint gives a defined shape. Removing free chain ends also makes the molecule more resistant to enzymes that degrade peptides from a terminus.</p></div><div class="faq-item"><h3>What goes wrong when a peptide is cyclised?</h3><p>At high concentration chains react with each other instead of closing on themselves, producing dimers and larger species. Closing on the resin or working dilute in solution reduces that, and whatever failed to cyclise remains for purification to remove.</p></div><div class="faq-item"><h3>Is a disulfide the same as a lactam bridge?</h3><p>No. A disulfide can be reduced and reopened, so the constraint does not hold under reducing conditions. A lactam is an amide bond like those in the backbone and does not come apart that way.</p></div></section>
-          <section class="article-refs"><h2>References</h2><ul><li><a href="https://doi.org/10.1038/nchem.1062" target="_blank" rel="noopener nofollow">White, C.J., &amp;amp; Yudin, A.K. (2011). Contemporary strategies for peptide macrocyclization. Nature Chemistry, 3, 509-524.</a></li><li><a href="https://doi.org/10.1021/ja00191a044" target="_blank" rel="noopener nofollow">Al-Obeidi, F., Hadley, M.E., Pettitt, B.M., &amp;amp; Hruby, V.J. (1989). Design of a new class of superpotent cyclic alpha-melanotropins. Journal of the American Chemical Society, 111(9), 3413-3416.</a></li><li><a href="https://doi.org/10.1016/s0041-0101(01)00129-5" target="_blank" rel="noopener nofollow">Craik, D.J., Daly, N.L., Mulvenna, J., Plan, M.R., &amp;amp; Trabi, M. (2001). Plant cyclotides: circular, knotted peptide toxins. Toxicon, 39(11), 1809-1813.</a></li><li><a href="https://doi.org/10.1093/oso/9780199637256.001.0001" target="_blank" rel="noopener nofollow">Chan, W.C., &amp;amp; White, P.D. (1999). Fmoc Solid Phase Peptide Synthesis: A Practical Approach. Oxford University Press.</a></li></ul></section>
-          <section class="article-related"><h2>Related articles</h2><ul><li><a href="article/peptide-synthesis/">Peptide Synthesis: How Peptides Are Made in the Lab</a></li><li><a href="article/what-is-pt-141/">What Is PT-141 (Bremelanotide)?</a></li></ul></section>
+          <section class="article-faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list" id="articleFaq">
+              <div class="faq-item">
+                <button class="faq-q" type="button">What makes a peptide cyclic?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">The chain is joined back to itself: amino terminus to carboxyl terminus, one side chain to another, or two cysteines oxidised into a disulfide. Each route gives a different structure and a different mass change.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">How much does cyclisation change the mass?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Joining an amine to a carboxyl releases a water, so the product is about eighteen daltons lighter than the linear precursor. A disulfide instead removes two hydrogens, about two daltons.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Can mass spectrometry confirm where a peptide cyclised?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">Not from a single mass measurement. If more than one pair of side chains could have reacted, every product has the same formula and mass. Telling them apart requires fragmenting the molecule, which tandem mass spectrometry does.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Why make a cyclic peptide at all?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">A linear chain samples many shapes and a closed one samples far fewer, so the constraint gives a defined shape. Removing free chain ends also makes the molecule more resistant to enzymes that degrade peptides from a terminus.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">What goes wrong when a peptide is cyclised?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">At high concentration chains react with each other instead of closing on themselves, producing dimers and larger species. Closing on the resin or working dilute in solution reduces that, and whatever failed to cyclise remains for purification to remove.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button">Is a disulfide the same as a lactam bridge?
+                  <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-a">No. A disulfide can be reduced and reopened, so the constraint does not hold under reducing conditions. A lactam is an amide bond like those in the backbone and does not come apart that way.</div>
+              </div>
+            </div>
+          </section>
+          <section class="article-refs"><h2>References</h2><ul><li><a href="https://doi.org/10.1038/nchem.1062" target="_blank" rel="noopener nofollow">White, C.J., &amp; Yudin, A.K. (2011). Contemporary strategies for peptide macrocyclization. Nature Chemistry, 3, 509-524.</a></li><li><a href="https://doi.org/10.1021/ja00191a044" target="_blank" rel="noopener nofollow">Al-Obeidi, F., Hadley, M.E., Pettitt, B.M., &amp; Hruby, V.J. (1989). Design of a new class of superpotent cyclic alpha-melanotropins. Journal of the American Chemical Society, 111(9), 3413-3416.</a></li><li><a href="https://doi.org/10.1016/s0041-0101(01)00129-5" target="_blank" rel="noopener nofollow">Craik, D.J., Daly, N.L., Mulvenna, J., Plan, M.R., &amp; Trabi, M. (2001). Plant cyclotides: circular, knotted peptide toxins. Toxicon, 39(11), 1809-1813.</a></li><li><a href="https://doi.org/10.1093/oso/9780199637256.001.0001" target="_blank" rel="noopener nofollow">Chan, W.C., &amp; White, P.D. (1999). Fmoc Solid Phase Peptide Synthesis: A Practical Approach. Oxford University Press.</a></li></ul></section>
+          <div class="article-cta">Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.</div>
+          <p class="article-disclaimer"><b>Disclaimer:</b> All products sold by Codex Research are strictly for laboratory research purposes only. They are not intended for human or animal consumption, medical, or therapeutic use. The information provided on this website is for educational and informational purposes only.</p>
         </div>
+      </div>
+      <div class="container">
+        <section class="cross-sell">
+          <div class="section-head" style="margin-bottom:1.4rem;"><h2>Related articles</h2></div>
+          <div class="blog-grid">
+            <a class="blog-card" href="article/peptide-synthesis/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Lab Processes · Jul 22, 2025</span>
+                <h3>Peptide Synthesis: How Peptides Are Made in the Lab</h3>
+                <p>From the peptide bond to final purification, how synthetic peptides are built and verified.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/what-is-pt-141/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Research · Aug 03, 2026</span>
+                <h3>What Is PT-141 (Bremelanotide)?</h3>
+                <p>A synthetic melanocortin receptor agonist, and the receptor research that surrounds it.</p>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </article>
   </main>

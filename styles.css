@@ -68,8 +68,14 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 html.js #productMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s 2.5s forwards; }
 @keyframes cdx-show { to { visibility: visible; } }
 /* La cabecera la monta layout.js: se reserva su alto (aviso 38 + barra 69)
-   para que el contenido no baje de golpe cuando aparece. */
+   para que el contenido no baje de golpe cuando aparece.
+   En teléfonos el aviso ocupa dos líneas (58 + 69). Medido el 2026-12-09 en
+   inglés y español, Panamá y EE. UU.: dos líneas en todos hasta 444 px. Entre
+   445 y ~820 px depende del idioma y del país, que el CSS no conoce antes de
+   que corra el script: ahí queda la reserva de una línea. Si cambia el texto
+   del aviso (layout.js) hay que volver a medir el corte. */
 [data-header]:empty { min-height: 107px; }
+@media (max-width: 444px) { [data-header]:empty { min-height: 127px; } }
 
 /* ---------- Utilidades ---------- */
 .mono-tag {
@@ -935,7 +941,12 @@ html.rgate-open, html.rgate-open body { overflow: hidden; }
 .blog-tag { font-family: var(--font-mono); font-size: .72rem; color: var(--accent); text-transform: uppercase; letter-spacing: .02em; }
 
 /* ---------- Detalle de producto ---------- */
-.breadcrumb { padding: 1.4rem 0 0; font-size: .85rem; color: var(--muted); display: flex; gap: .5rem; flex-wrap: wrap; }
+/* Una sola línea, con el último tramo (la página actual) cortado con puntos
+   suspensivos si no cabe. Antes saltaba a dos o tres líneas según la fuente:
+   al cargar DM Sans la miga cambiaba de alto y empujaba la página (hasta 30 px
+   en móvil). El título completo está justo debajo, en el <h1>. */
+.breadcrumb { padding: 1.4rem 0 0; font-size: .85rem; color: var(--muted); display: flex; gap: .5rem; flex-wrap: nowrap; white-space: nowrap; }
+.breadcrumb > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .breadcrumb a:hover { color: var(--accent); }
 .product-detail { padding-top: 1.6rem; }
 .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }

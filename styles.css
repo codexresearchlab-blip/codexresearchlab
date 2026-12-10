@@ -1396,6 +1396,7 @@ s.was, .pd-price-was {
 .article-figure { max-width: 840px; margin: 0 auto; }
 .article-figure a { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); transition: box-shadow .2s ease; }
 .article-figure a:hover { box-shadow: var(--shadow-pop); }
+.article-figure picture { display: block; }
 .article-figure img { display: block; width: 100%; height: auto; }
 .article-figure figcaption { margin-top: .7rem; font-size: .8rem; color: var(--muted); text-align: center; line-height: 1.5; }
 .article-figure figcaption span { color: var(--accent); }

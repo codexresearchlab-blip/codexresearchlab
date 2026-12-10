@@ -281,7 +281,7 @@
       category: 'Técnicas analíticas',
       date: '11 oct 2025',
       excerpt: 'Cómo esta técnica confirma la identidad, la masa molecular y la pureza de cada compuesto.',
-      imageAlt: 'Equipo de espectrometría de masas usado para analizar péptidos de investigación',
+      imageAlt: 'Una relación masa-carga, cómo un péptido se convierte en ion y qué no puede decirte la medición.',
       related: ['high-performance-liquid-chromatography-hplc', 'how-to-read-a-certificate-of-analysis', 'peptide-purity-hplc-explained'],
       body: `
         <p class="lead">La espectrometría de masas mide la relación masa-carga de moléculas ionizadas. En trabajo con péptidos responde una pregunta que ninguna cifra de pureza responde por sí sola: ¿es esta la molécula correcta? Un cromatograma dice cuánto hay de una cosa. Un espectro de masas dice cuánto pesa esa cosa y, por tanto, qué es probablemente.</p>
@@ -364,7 +364,7 @@
       category: 'Técnicas analíticas',
       date: '29 ago 2025',
       excerpt: 'El método estándar para verificar la pureza de un lote antes de enviarlo, explicado paso a paso.',
-      imageAlt: 'Sistema de cromatografía líquida de alta resolución HPLC separando muestras de péptidos',
+      imageAlt: 'Una bomba, una columna empacada y un detector, y por qué las condiciones son parte del resultado.',
       related: ['mass-spectrometry-peptide-research', 'peptide-purity-hplc-explained', 'how-to-read-a-certificate-of-analysis'],
       body: `
         <p class="lead">De la cromatografía líquida de alta resolución sale la cifra de pureza. Una bomba empuja la muestra por una columna empacada, los componentes viajan a velocidades distintas y un detector los registra al salir. El número de un certificado es una medición de ese registro, así que vale tanto como las condiciones que lo produjeron.</p>
@@ -535,7 +535,7 @@
       category: 'Fundamentos de péptidos',
       date: '16 ago 2025',
       excerpt: 'Una guía breve de la jerarquía de las moléculas biológicas, del residuo suelto a la proteína plegada.',
-      imageAlt: 'Diagrama que compara aminoácidos, péptidos y proteínas por tamaño y estructura',
+      imageAlt: 'Una unidad, una cadena corta y una cadena plegada, con límites que son convención.',
       related: ['peptide-synthesis', 'mass-spectrometry-peptide-research', 'what-is-bpc-157'],
       body: `
         <p class="lead">Aminoácido, péptido y proteína describen el mismo tipo de molécula a tres escalas. Un aminoácido es una unidad suelta. Un péptido es una cadena corta de ellas. Una proteína es una cadena larga que se pliega en una forma definida. Los límites entre los tres son convenciones, no leyes de la química, y conviene saberlo antes de tratar cualquiera de ellos como un corte rígido.</p>
@@ -613,7 +613,7 @@
       category: 'Procesos de laboratorio',
       date: '22 jul 2025',
       excerpt: 'Del enlace peptídico a la purificación final: cómo se construyen y se verifican los péptidos sintéticos.',
-      imageAlt: 'Síntesis de péptidos en fase sólida sobre perlas de resina en un laboratorio',
+      imageAlt: 'Un residuo a la vez sobre una bolita de resina, y por qué el polvo acaba llevando un contraión.',
       related: ['amino-acids-peptides-proteins-difference', 'high-performance-liquid-chromatography-hplc', 'mass-spectrometry-peptide-research'],
       body: `
         <p class="lead">Un péptido sintético se construye residuo a residuo, en un orden fijo, con un lavado entre cada paso. El método que lo hace práctico es la síntesis en fase sólida, y entenderlo explica varias cosas que después aparecen en un certificado de análisis: por qué el polvo lleva un contraión, por qué unas secuencias cuestan más que otras, y por qué la pureza hay que medirla en vez de suponerla.</p>
@@ -776,7 +776,7 @@
       category: 'Formulación',
       date: '06 sep 2025',
       excerpt: 'El papel de los estabilizantes, los tampones y los agentes de carga en un vial liofilizado.',
-      imageAlt: 'Excipientes comunes usados para estabilizar formulaciones de péptidos de investigación',
+      imageAlt: 'Qué más hay en un vial liofilizado, y por qué cambia cómo se lee una masa en una etiqueta.',
       related: ['lyophilization-freeze-drying', 'peptide-synthesis', 'high-performance-liquid-chromatography-hplc'],
       body: `
         <p class="lead">Abre un vial de péptido liofilizado y, en muchos casos, la mayor parte de lo que ves no es péptido. Los excipientes son los otros ingredientes: sustancias sin actividad propia, añadidas porque un péptido solo no sobrevive demasiado bien a la liofilización y al almacenamiento. Saber cuáles son cambia cómo se lee una masa en una etiqueta.</p>
@@ -852,7 +852,7 @@
       category: 'Procesos de laboratorio',
       date: '03 ago 2025',
       excerpt: 'Por qué los péptidos se liofilizan para conservar su estructura y su estabilidad durante el almacenamiento.',
-      imageAlt: 'Proceso de liofilización retirando agua de muestras de péptido congeladas',
+      imageAlt: 'Sublimación a presión reducida, la congelación que decide casi todo y lo que delata una torta mala.',
       related: ['excipients-in-peptides', 'high-performance-liquid-chromatography-hplc', 'peptide-synthesis', 'bacteriostatic-water-usp-specification'],
       body: `
         <p class="lead">La liofilización, también llamada secado por congelación, es un proceso de deshidratación que retira el agua de una muestra congelada por sublimación a presión reducida. Conserva compuestos sensibles como péptidos, proteínas y vacunas manteniendo su estructura y su estabilidad para el almacenamiento prolongado.</p>

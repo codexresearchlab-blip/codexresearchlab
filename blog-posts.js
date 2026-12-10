@@ -2651,7 +2651,7 @@
       tags: ['mass spectrometry', 'peptides', 'analytical chemistry', 'proteomics'],
       date: 'Oct 11, 2025', dateISO: '2025-10-11',
       excerpt: 'How this technique confirms the identity, molecular mass and purity of every compound.',
-      imageAlt: 'Mass spectrometry instrument used for peptide research analysis',
+      imageAlt: 'A mass-to-charge ratio, how a peptide becomes an ion, and what the measurement cannot tell you.',
       body: `
         <p class="lead">Mass spectrometry measures the mass-to-charge ratio of ionized molecules. In peptide work it answers a question that no purity number can answer on its own: is this the right molecule? A chromatogram tells you how much of one thing is present. A mass spectrum tells you what that thing weighs, and therefore what it probably is.</p>
 
@@ -2774,7 +2774,7 @@
       tags: ['HPLC', 'chromatography', 'peptides', 'purity analysis'],
       date: 'Aug 29, 2025', dateISO: '2025-08-29',
       excerpt: 'The standard for verifying a batch’s purity before it ships, explained step by step.',
-      imageAlt: 'High performance liquid chromatography HPLC system separating peptide samples',
+      imageAlt: 'A pump, a packed column and a detector, and why the conditions are part of the result.',
       body: `
         <p class="lead">High performance liquid chromatography is where a purity percentage comes from. A pump pushes the sample through a packed column, the components travel at different speeds, and a detector records them as they leave. The number on a certificate is a measurement of that recording, which means it is only as meaningful as the conditions that produced it.</p>
 
@@ -2882,7 +2882,7 @@
       pillar: true,
       date: 'Aug 16, 2025', dateISO: '2025-08-16',
       excerpt: 'A short guide to the hierarchy of biological molecules, from single residues to folded proteins.',
-      imageAlt: 'Diagram comparing amino acids, peptides, and proteins by size and structure',
+      imageAlt: 'One unit, a short chain and a folded one, with boundaries set by convention.',
       body: `
         <p class="lead">Amino acid, peptide and protein describe the same kind of molecule at three scales. An amino acid is a single unit. A peptide is a short chain of them. A protein is a long chain that folds into a defined shape. The boundaries between the three are conventions, not laws of chemistry, which is worth knowing before treating any of them as a hard cutoff.</p>
 
@@ -2989,7 +2989,7 @@
       tags: ['lyophilization', 'freeze-drying', 'peptides', 'sample preservation'],
       date: 'Aug 03, 2025', dateISO: '2025-08-03',
       excerpt: 'Why peptides are freeze-dried to preserve their structure and stability for storage.',
-      imageAlt: 'Lyophilization freeze-drying process removing water from frozen peptide samples',
+      imageAlt: 'Sublimation under reduced pressure, the freezing step that decides most of it, and what a bad cake shows.',
       body: `
         <p class="lead">Lyophilization, also called freeze-drying, is a dehydration process that removes water from a frozen sample through sublimation under reduced pressure. It preserves sensitive compounds such as peptides, proteins, and vaccines by maintaining their structure and stability for long-term storage.</p>
 
@@ -3073,7 +3073,7 @@
       tags: ['excipients', 'peptides', 'formulation', 'stabilizers'],
       date: 'Sep 06, 2025', dateISO: '2025-09-06',
       excerpt: 'The role of stabilizers, buffers and bulking agents in a lyophilized vial.',
-      imageAlt: 'Common excipients used to stabilize research peptide formulations',
+      imageAlt: 'What else is in a lyophilized vial, and why it changes how a mass on a label reads.',
       body: `
         <p class="lead">Open a vial of lyophilized peptide and, in many cases, most of what you are looking at is not peptide. Excipients are the other ingredients: substances with no activity of their own, added because a peptide alone does not survive freeze-drying and storage particularly well. Knowing what they are changes how you read a mass on a label.</p>
 
@@ -3175,7 +3175,7 @@
       tags: ['peptide synthesis', 'SPPS', 'peptides', 'chemistry'],
       date: 'Jul 22, 2025', dateISO: '2025-07-22',
       excerpt: 'From the peptide bond to final purification, how synthetic peptides are built and verified.',
-      imageAlt: 'Solid-phase peptide synthesis on resin beads in a laboratory',
+      imageAlt: 'One residue at a time on a resin bead, and why the powder ends up carrying a counterion.',
       body: `
         <p class="lead">A synthetic peptide is built one residue at a time, in a fixed order, with a wash between every step. The method that makes this practical is solid-phase peptide synthesis, and understanding it explains several things that later show up on a certificate of analysis: why the powder contains a counterion, why some sequences cost more than others, and why purity has to be measured rather than assumed.</p>
 
@@ -3294,7 +3294,7 @@
       tags: ['MOTS-c', 'mitochondrial peptide', 'metabolism', 'peptide research'],
       date: 'May 02, 2025', dateISO: '2025-05-02',
       excerpt: 'A mitochondrial-derived peptide and the areas of metabolism and aging research it appears in.',
-      imageAlt: 'MOTS-c mitochondrial-derived peptide studied in metabolism and aging research',
+      imageAlt: 'A peptide from the mitochondrial genome, and the two methionines that oxidise.',
       body: `
         <p class="lead">Almost every peptide in a research catalogue is encoded in nuclear DNA. MOTS-c is not. It comes from a short open reading frame inside the mitochondrial genome, which is unusual enough that its discovery opened a category instead of adding to one.</p>
 

@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="assets/tools/peptide-chem.js">
+  <link rel="preload" as="script" href="assets/tools/tools.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -116,6 +128,8 @@
         <p>The quickest sanity check is a compound whose formula is published. BPC-157 is GEPPPGKPADDAGLV, and the calculator returns C<sub>62</sub>H<sub>98</sub>N<sub>16</sub>O<sub>22</sub>, which is the formula on its PubChem record. If a calculator disagrees with a published formula for a sequence you trust, the calculator is what is wrong.</p>
       
         <h2>Frequently asked questions</h2><div class="faq-item"><h3>What is the difference between average and monoisotopic mass?</h3><p>Average mass uses standard atomic weights, which are weighted means over natural isotopes. Monoisotopic mass uses only the lightest isotope of each element. A mass spectrometer reports the monoisotopic value for the first peak of the isotope cluster; a catalogue usually quotes the average.</p></div><div class="faq-item"><h3>Why does the calculator reject my sequence?</h3><p>It handles only the twenty standard amino acids. Synthetic residues such as Aib, Nle or D-2-Nal have no agreed single letter, so instead of inventing a mass for them the calculator refuses the sequence.</p></div><div class="faq-item"><h3>Does this account for the salt form?</h3><p>No. The result is the mass of the free peptide. Material purified by reversed-phase chromatography is isolated as a salt, commonly trifluoroacetate, and lyophilised powder also carries absorbed water, so a vial weighs more per mole than this figure.</p></div><div class="faq-item"><h3>Can it calculate GHK-Cu?</h3><p>It calculates GHK, the tripeptide. The copper is not part of the letter sequence, so the complex has a different formula and mass that this tool cannot derive from three letters.</p></div><div class="faq-item"><h3>Does it accept three-letter code?</h3><p>Yes. Gly-His-Lys and GHK give the same result. Any non-letter character is treated as a separator.</p></div><div class="faq-item"><h3>Is anything sent to a server?</h3><p>No. The calculation runs in your browser from a script on this page. Nothing you type leaves the device.</p></div>
+        <h2>More tools</h2>
+        <ul><li><a href="tools/cas-number-check/">CAS number check digit validator</a>. Paste a CAS Registry Number and see whether its check digit adds up.</li><li><a href="tools/peptide-isoelectric-point/">Peptide isoelectric point calculator</a>. Paste a sequence and get its theoretical pI and net charge across the pH range.</li><li><a href="tools/coa-checklist/">Certificate of analysis checklist</a>. Seven checks you can make on a certificate before paying. Tick them off against the document in front of you.</li></ul>
       </div></div>
     </section>
   </main>

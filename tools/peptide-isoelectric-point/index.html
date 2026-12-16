@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="assets/tools/peptide-chem.js">
+  <link rel="preload" as="script" href="assets/tools/tools.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -116,6 +128,8 @@
         <p>This is a theoretical pI from the sequence alone. It assumes every ionisable group behaves as if it were free in solution, which is a simplification: in a folded structure a charged residue can shift its neighbour's pKa substantially. It also ignores terminal modifications. An amidated C-terminus removes a negative charge and moves the pI up noticeably, and nothing in a letter sequence shows that it is there.</p>
       
         <h2>Frequently asked questions</h2><div class="faq-item"><h3>What is the isoelectric point of a peptide?</h3><p>The pH at which it carries no net charge, because its positive and negative groups exactly cancel. Above that pH the molecule is net negative and below it net positive.</p></div><div class="faq-item"><h3>Why do different calculators give different pI values?</h3><p>Because there is no single agreed table of side-chain pKa values. Published sets disagree by a few tenths of a unit and that propagates, so the same sequence can come out at 9.7 under one set and 9.9 under another.</p></div><div class="faq-item"><h3>Which pKa set does this use?</h3><p>The EMBOSS set, named on the page. A pI quoted without naming its pKa set cannot be reproduced or compared against anything.</p></div><div class="faq-item"><h3>Why does solubility drop near the pI?</h3><p>Net charge is what keeps molecules apart. At the pI there is none, so the electrostatic repulsion that holds a peptide in solution is at its weakest and aggregation is most likely.</p></div><div class="faq-item"><h3>Does this account for C-terminal amidation?</h3><p>No. Amidation removes a negative charge and moves the pI up noticeably, and nothing in a letter sequence shows that it is present. The same applies to N-terminal acetylation.</p></div><div class="faq-item"><h3>Is a theoretical pI the same as a measured one?</h3><p>Not exactly. The calculation treats every ionisable group as if free in solution, whereas in a folded structure a charged residue can shift a neighbour pKa substantially. It is an estimate, and a useful one.</p></div>
+        <h2>More tools</h2>
+        <ul><li><a href="tools/peptide-molecular-weight/">Peptide molecular weight calculator</a>. Paste a sequence and get its empirical formula, average mass and monoisotopic mass.</li><li><a href="tools/cas-number-check/">CAS number check digit validator</a>. Paste a CAS Registry Number and see whether its check digit adds up.</li><li><a href="tools/coa-checklist/">Certificate of analysis checklist</a>. Seven checks you can make on a certificate before paying. Tick them off against the document in front of you.</li></ul>
       </div></div>
     </section>
   </main>

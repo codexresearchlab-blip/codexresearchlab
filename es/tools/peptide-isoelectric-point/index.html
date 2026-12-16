@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="assets/tools/peptide-chem.js">
+  <link rel="preload" as="script" href="assets/tools/tools.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -116,6 +128,8 @@
         <p>Es un pI teórico sacado solo de la secuencia. Da por hecho que cada grupo ionizable se comporta como si estuviera libre en disolución, lo cual es una simplificación: en una estructura plegada un residuo cargado puede desplazar bastante el pKa de su vecino. Tampoco ve las modificaciones de los extremos. Un extremo C amidado quita una carga negativa y sube el pI de forma apreciable, y nada en una secuencia de letras indica que esté ahí.</p>
       
         <h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Qué es el punto isoeléctrico de un péptido?</h3><p>El pH al que no lleva carga neta, porque sus grupos positivos y negativos se cancelan exactamente. Por encima de ese pH la molécula es neta negativa y por debajo neta positiva.</p></div><div class="faq-item"><h3>¿Por qué distintas calculadoras dan pI distintos?</h3><p>Porque no hay una tabla única acordada de pKa de cadena lateral. Los juegos publicados discrepan en unas décimas y eso se propaga, así que la misma secuencia puede salir a 9,7 con un juego y a 9,9 con otro.</p></div><div class="faq-item"><h3>¿Qué juego de pKa usa esta herramienta?</h3><p>El de EMBOSS, nombrado en la página. Un pI citado sin nombrar su juego de pKa no se puede reproducir ni comparar contra nada.</p></div><div class="faq-item"><h3>¿Por qué baja la solubilidad cerca del pI?</h3><p>La carga neta es lo que mantiene separadas a las moléculas. En el pI no queda ninguna, así que la repulsión electrostática que sostiene un péptido en disolución está en su mínimo y la agregación es más probable.</p></div><div class="faq-item"><h3>¿Tiene en cuenta la amidación del extremo C?</h3><p>No. La amidación quita una carga negativa y sube el pI de forma apreciable, y nada en una secuencia de letras indica que esté presente. Lo mismo vale para la acetilación del extremo N.</p></div><div class="faq-item"><h3>¿Un pI teórico es lo mismo que uno medido?</h3><p>No exactamente. El cálculo trata cada grupo ionizable como si estuviera libre en disolución, mientras que en una estructura plegada un residuo cargado puede desplazar bastante el pKa de un vecino. Es una estimación, y útil.</p></div>
+        <h2>Otras herramientas</h2>
+        <ul><li><a href="es/tools/peptide-molecular-weight/">Calculadora de peso molecular de péptidos</a>. Pega una secuencia y obtén su fórmula empírica, su masa media y su masa monoisotópica.</li><li><a href="es/tools/cas-number-check/">Validador del dígito de control de un número CAS</a>. Pega un número de registro CAS y comprueba si su dígito de control cuadra.</li><li><a href="es/tools/coa-checklist/">Checklist del certificado de análisis</a>. Siete comprobaciones que puedes hacer sobre un certificado antes de pagar. Márcalas contra el documento que tengas delante.</li></ul>
       </div></div>
     </section>
   </main>

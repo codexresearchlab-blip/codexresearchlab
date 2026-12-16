@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="article/endotoxins-in-research-peptides/post.js">
+  <link rel="preload" as="script" href="article.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -60,7 +72,7 @@
   src="https://www.facebook.com/tr?id=1589772189600279&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Endotoxins in Peptides: When the COA Should Report Them","description":"What bacterial endotoxins are, why they matter for cell-based laboratory work, and when a peptide certificate of analysis should report them.","image":["https://codexresearchlab.com/assets/blog/endotoxins-in-research-peptides.jpg"],"inLanguage":"en","datePublished":"2026-08-03","dateModified":"2026-10-18","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/article/endotoxins-in-research-peptides/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Endotoxins in Peptides: When the COA Should Report Them","description":"What bacterial endotoxins are, why they matter for cell-based laboratory work, and when a peptide certificate of analysis should report them.","image":["https://codexresearchlab.com/assets/blog/endotoxins-in-research-peptides.jpg"],"inLanguage":"en","datePublished":"2026-08-03","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/article/endotoxins-in-research-peptides/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://codexresearchlab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codexresearchlab.com/blog/"},{"@type":"ListItem","position":3,"name":"Endotoxins and Research Peptide Quality","item":"https://codexresearchlab.com/article/endotoxins-in-research-peptides/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are endotoxins?","acceptedAnswer":{"@type":"Answer","text":"Lipopolysaccharide molecules from the outer membrane of Gram-negative bacteria. The lipid portion carries the biological activity. They are shed by living bacteria and released when the cells die, so removing the organism does not remove them."}},{"@type":"Question","name":"Is a sterile solution endotoxin-free?","acceptedAnswer":{"@type":"Answer","text":"No. Sterility means no viable organisms are present. Endotoxin is a molecule that survives conditions which kill bacteria, so a sterile solution can still carry a significant load."}},{"@type":"Question","name":"Why does an HPLC purity result not detect endotoxin?","acceptedAnswer":{"@type":"Answer","text":"Because it is not a peptide. It does not behave like one on a reversed-phase column and has no useful absorbance at the wavelengths used for peptide detection, so it contributes nothing to the peak areas that make up the percentage."}},{"@type":"Question","name":"How is endotoxin measured?","acceptedAnswer":{"@type":"Answer","text":"By a dedicated assay based on a clotting reaction from horseshoe crab blood cells that the molecule triggers. Results are reported in endotoxin units, which are defined against a reference standard rather than as a mass."}},{"@type":"Question","name":"When does endotoxin content matter?","acceptedAnswer":{"@type":"Answer","text":"Mainly in work with cultured cells, especially immune cells, which respond to it. A contaminated reagent can produce a response that looks like an effect of the compound being studied. For cell-free or purely analytical work it is usually irrelevant."}},{"@type":"Question","name":"Where does endotoxin in a synthetic peptide come from?","acceptedAnswer":{"@type":"Answer","text":"Not from the synthesis, which has no bacterial step. It arrives from water, buffers, glassware, resins and handling, with water the most common route. Endotoxin content is therefore a property of the batch and its handling, and two batches of one compound can differ."}}]}</script>
 </head>
@@ -200,6 +212,13 @@
                 <span class="blog-tag">Peptide Research · Aug 03, 2026</span>
                 <h3>Peptide Purity: What 99% by HPLC Means</h3>
                 <p>What a purity percentage measures, and what it does not, when you read it on a COA.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/what-is-igf-1-lr3/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Research · Oct 02, 2026</span>
+                <h3>IGF-1 LR3: a Protein, Not a Peptide</h3>
+                <p>Eighty-three residues made in cells, not on a resin, and everything that follows from that.</p>
               </div>
             </a>
           </div>

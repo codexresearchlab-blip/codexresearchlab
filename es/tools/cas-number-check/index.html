@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="assets/tools/peptide-chem.js">
+  <link rel="preload" as="script" href="assets/tools/tools.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -118,6 +130,8 @@
         <p>Que el número tal como está escrito no puede ser un CAS válido. Normalmente un par de dígitos cambiados de sitio al copiar a mano una entrada de catálogo. De vez en cuando, un número inventado para que una ficha parezca documentada, que la aritmética caza porque inventar uno consistente exige hacerlo a propósito.</p>
       
         <h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Cómo se calcula el dígito de control de un CAS?</h3><p>Coges los dígitos anteriores al último guion, los numeras de derecha a izquierda empezando en uno, multiplicas cada dígito por su posición, sumas los productos y divides entre diez. El resto es el dígito de control.</p></div><div class="faq-item"><h3>¿Un dígito de control válido significa que el CAS es real?</h3><p>No. Significa que el número es aritméticamente consistente, lo que descarta casi todas las erratas y los números inventados a la ligera. Un número puede pasar y seguir sin estar asignado, porque la comprobación solo ve dígitos.</p></div><div class="faq-item"><h3>¿Puede un CAS ser válido y estar mal para ese compuesto?</h3><p>Sí, y es el caso frecuente. La comprobación nunca ve el nombre del compuesto, así que un CAS real emparejado con la sustancia equivocada pasa. Busca el número y lee qué sustancia devuelve.</p></div><div class="faq-item"><h3>¿Por qué algunos péptidos de investigación no tienen CAS?</h3><p>Un número se asigna cuando una sustancia se indexa en la literatura química. Un compuesto nuevo o con poco trabajo publicado puede no tenerlo todavía, y eso no es de por sí un problema.</p></div><div class="faq-item"><h3>¿Qué suele significar un suspenso?</h3><p>Casi siempre un dígito cambiado de sitio al copiar a mano una entrada de catálogo. A veces un número inventado para que una ficha parezca documentada, ya que producir una falsificación aritméticamente consistente exige hacerlo a propósito.</p></div><div class="faq-item"><h3>¿El número dice algo sobre la pureza?</h3><p>Nada. Un número CAS identifica una sustancia en abstracto. Qué hay en un vial concreto es asunto del certificado de análisis de ese lote.</p></div>
+        <h2>Otras herramientas</h2>
+        <ul><li><a href="es/tools/peptide-molecular-weight/">Calculadora de peso molecular de péptidos</a>. Pega una secuencia y obtén su fórmula empírica, su masa media y su masa monoisotópica.</li><li><a href="es/tools/peptide-isoelectric-point/">Calculadora del punto isoeléctrico de un péptido</a>. Pega una secuencia y obtén su pI teórico y su carga neta a lo largo del rango de pH.</li><li><a href="es/tools/coa-checklist/">Checklist del certificado de análisis</a>. Siete comprobaciones que puedes hacer sobre un certificado antes de pagar. Márcalas contra el documento que tengas delante.</li></ul>
       </div></div>
     </section>
   </main>

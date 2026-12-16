@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="assets/tools/peptide-chem.js">
+  <link rel="preload" as="script" href="assets/tools/tools.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -111,6 +123,8 @@
         <p>Every item describes a property of a document, and any supplier can satisfy all seven by producing better documents. That is the point: the checks are about what can be verified, not about who is selling.</p>
       
         <h2>Frequently asked questions</h2><div class="faq-item"><h3>What should I check on a peptide certificate of analysis?</h3><p>That the batch number matches the vial, that a method and a date sit next to every number, that a laboratory is named and the document signed, that identity is reported as well as purity, that net peptide content is separate from chromatographic purity, and that any chromatogram has readable axes.</p></div><div class="faq-item"><h3>Why is the batch number the first check?</h3><p>Because a certificate describes one batch. If the number on the document does not match the number on the label, the document describes different material and nothing else on it applies to your vial.</p></div><div class="faq-item"><h3>Is my progress saved?</h3><p>No. The checkboxes exist only while the page is open and nothing is sent anywhere. Use the print button if you want a copy to carry.</p></div><div class="faq-item"><h3>What if the certificate has no endotoxin line?</h3><p>Not automatically a problem. Endotoxin matters for work with cultured cells and is irrelevant to many chemistry experiments. What matters is that an unmeasured parameter is described as unmeasured, not implied to be absent.</p></div><div class="faq-item"><h3>What is the difference between a specification and a result?</h3><p>A specification is the threshold a batch had to meet, such as ≥ 99%. A result is the value measured for that batch on a given day. Only the result describes the material you are buying.</p></div><div class="faq-item"><h3>Does passing all seven mean the material is good?</h3><p>It means the documentation is checkable, which is a different thing. A document can be complete and honest about a batch that is merely adequate. What the checklist rules out is being unable to tell.</p></div>
+        <h2>More tools</h2>
+        <ul><li><a href="tools/peptide-molecular-weight/">Peptide molecular weight calculator</a>. Paste a sequence and get its empirical formula, average mass and monoisotopic mass.</li><li><a href="tools/cas-number-check/">CAS number check digit validator</a>. Paste a CAS Registry Number and see whether its check digit adds up.</li><li><a href="tools/peptide-isoelectric-point/">Peptide isoelectric point calculator</a>. Paste a sequence and get its theoretical pI and net charge across the pH range.</li></ul>
       </div></div>
     </section>
   </main>

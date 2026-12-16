@@ -119,7 +119,7 @@
   canon.href = url;
   }
 
-  // ---------- JSON-LD: Product + AggregateOffer + Breadcrumbs (escape < ) ----------
+  // ---------- JSON-LD: Product + Offer + Breadcrumbs (escape < ) ----------
   const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
   const prices = p.sizes.map((s) => s.price);
   const productSchema = {
@@ -128,14 +128,14 @@
     category: 'Research peptides',
     brand: { '@type': 'Brand', name: 'Codex Research' },
     additionalProperty: [
-      ...(p.cas ? [{ '@type': 'PropertyValue', name: 'CAS number', value: p.cas }] : []),
-      { '@type': 'PropertyValue', name: 'Molecular formula', value: p.formula },
-      { '@type': 'PropertyValue', name: 'Molecular weight', value: p.weight },
+      ...[['CAS number', p.cas], ['Molecular formula', p.formula], ['Molecular weight', p.weight]]
+        .filter(([, v]) => v && v !== 'N/A')
+        .map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
     ],
+    // Igual que build-seo.js: Offer con el precio del vial suelto.
     offers: {
-      '@type': 'AggregateOffer', priceCurrency: 'USD',
-      lowPrice: Math.min(...prices).toFixed(2), highPrice: Math.max(...prices).toFixed(2),
-      offerCount: p.sizes.length, url,
+      '@type': 'Offer', priceCurrency: 'USD',
+      price: Math.min(...prices).toFixed(2), url,
       availability: oos ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     },
   };
@@ -533,13 +533,25 @@
   // no duplicar aquí el mapa de producto a artículo.
   // data-article trae la ruta ya resuelta (con prefijo /es/ si el artículo está
   // traducido): la ficha no carga el bundle del blog y no puede averiguarlo.
+  // data-article2 y data-article2-title: el comparativo del compuesto, cuando
+  // lo hay (PRODUCT_COMPARE en build-seo.js). El título ya viene en el idioma de
+  // la página.
   const artHref = document.body.dataset.article;
-  if (artHref) {
+  const art2Href = document.body.dataset.article2;
+  if (artHref || art2Href) {
     const host = document.querySelector('.pd-info-main') || main.querySelector('.container') || main;
     const sec = document.createElement('section');
     sec.className = 'pd-related-reading';
-    sec.innerHTML = `<h3>${T('Related reading')}</h3>
-      <p><a href="${artHref}">${T('Read the research explainer on {name}', { name: p.alias || p.name })}</a></p>`;
+    sec.innerHTML = `<h3>${T('Related reading')}</h3>` + (artHref ? `
+      <p><a href="${artHref}">${T('Read the research explainer on {name}', { name: p.alias || p.name })}</a></p>` : '');
+    if (art2Href) {
+      const p2 = document.createElement('p');
+      const a2 = document.createElement('a');
+      a2.setAttribute('href', art2Href);
+      a2.textContent = document.body.dataset.article2Title || '';
+      p2.appendChild(a2);
+      sec.appendChild(p2);
+    }
     host.appendChild(sec);
   }
   ui.wireAddButtons(document.getElementById('pdRelated'));

@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="es/article/mass-spectrometry-peptide-research/post.js">
+  <link rel="preload" as="script" href="article.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -60,7 +72,7 @@
   src="https://www.facebook.com/tr?id=1589772189600279&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Espectrometría de masas: confirmar qué es un péptido","description":"Cómo se usa la espectrometría de masas para confirmar la identidad de un péptido, detectar modificaciones y evaluar la pureza: MALDI-TOF, ESI y LC-MS/MS.","image":["https://codexresearchlab.com/assets/blog/mass-spectrometry-peptide-research.jpg"],"inLanguage":"es","datePublished":"2025-10-11","dateModified":"2026-10-18","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/es/article/mass-spectrometry-peptide-research/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Espectrometría de masas: confirmar qué es un péptido","description":"Cómo se usa la espectrometría de masas para confirmar la identidad de un péptido, detectar modificaciones y evaluar la pureza: MALDI-TOF, ESI y LC-MS/MS.","image":["https://codexresearchlab.com/assets/blog/mass-spectrometry-peptide-research.jpg"],"inLanguage":"es","datePublished":"2025-10-11","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/es/article/mass-spectrometry-peptide-research/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://codexresearchlab.com/es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codexresearchlab.com/es/blog/"},{"@type":"ListItem","position":3,"name":"La espectrometría de masas en la investigación con péptidos","item":"https://codexresearchlab.com/es/article/mass-spectrometry-peptide-research/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué mide la espectrometría de masas en péptidos?","acceptedAnswer":{"@type":"Answer","text":"La relación masa-carga de moléculas ionizadas. De ahí se infiere la masa molecular y se compara con la calculada a partir de la secuencia pretendida, que es lo que confirma la identidad."}},{"@type":"Question","name":"¿Qué diferencia hay entre MALDI y ESI?","acceptedAnswer":{"@type":"Answer","text":"El MALDI ioniza desde una matriz sólida golpeada por láser y suele dar iones de una sola carga, así que el espectro es simple. El ESI ioniza desde disolución y da una serie de iones multicargados que el software combina en una masa. El ESI se acopla directo a cromatografía líquida; el MALDI no."}},{"@type":"Question","name":"¿Qué diferencia hay entre masa monoisotópica y promedio?","acceptedAnswer":{"@type":"Answer","text":"La monoisotópica usa el isótopo más ligero y abundante de cada elemento. La promedio pondera cada elemento por la abundancia natural de todos sus isótopos. Difieren en bastante menos de un dalton en péptidos pequeños y la brecha se abre al crecer la molécula, así que el certificado debería decir cuál reporta."}},{"@type":"Question","name":"¿Puede confirmar la secuencia de un péptido?","acceptedAnswer":{"@type":"Answer","text":"La espectrometría en tándem sí. Selecciona un ion, lo fragmenta por el esqueleto y mide los pedazos. La diferencia entre fragmentos consecutivos corresponde al residuo perdido, así que la secuencia se lee a lo largo de la serie."}},{"@type":"Question","name":"¿Qué no detecta la espectrometría de masas?","acceptedAnswer":{"@type":"Answer","text":"No distingue isómeros de igual masa, como leucina e isoleucina, y no ve la estereoquímica. La intensidad del pico tampoco se traduce en concentración, porque moléculas distintas ionizan con distinta eficiencia."}},{"@type":"Question","name":"¿Por qué la pureza sin medición de masa está incompleta?","acceptedAnswer":{"@type":"Answer","text":"La pureza cromatográfica reporta cuánto del material detectado es un componente principal, pero no establece que ese componente sea la molécula correcta. Emparejar pureza con una medición de identidad es lo que completa un certificado."}}]}</script>
 </head>
@@ -142,6 +154,9 @@
       
           <section class="article-product"><h2>Compruébalo contra un lote real</h2>
             <p>Cada compuesto del <a href="es/catalog/">catálogo</a> lleva su fórmula, su peso molecular y su número CAS, y cada lote que enviamos tiene un certificado que puedes <a href="es/verify/">buscar por número</a>.</p>
+          </section>
+          <section class="article-product"><h2>Herramienta gratuita</h2>
+            <p><a href="es/tools/peptide-molecular-weight/">Calculadora de peso molecular de péptidos</a>. Pega una secuencia y obtén su fórmula empírica, su masa media y su masa monoisotópica.</p>
           </section>
           <section class="article-faq">
             <h2>Preguntas frecuentes</h2>

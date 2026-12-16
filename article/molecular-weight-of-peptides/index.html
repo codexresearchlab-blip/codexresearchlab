@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="article/molecular-weight-of-peptides/post.js">
+  <link rel="preload" as="script" href="article.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -60,7 +72,7 @@
   src="https://www.facebook.com/tr?id=1589772189600279&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Peptide Molecular Weight: Average vs Monoisotopic Mass","description":"How peptide molecular weight is calculated, the difference between average and monoisotopic mass, and which one a mass spectrum reports.","image":["https://codexresearchlab.com/assets/blog/molecular-weight-of-peptides.jpg"],"inLanguage":"en","datePublished":"2026-08-03","dateModified":"2026-10-18","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/article/molecular-weight-of-peptides/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Peptide Molecular Weight: Average vs Monoisotopic Mass","description":"How peptide molecular weight is calculated, the difference between average and monoisotopic mass, and which one a mass spectrum reports.","image":["https://codexresearchlab.com/assets/blog/molecular-weight-of-peptides.jpg"],"inLanguage":"en","datePublished":"2026-08-03","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/article/molecular-weight-of-peptides/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://codexresearchlab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codexresearchlab.com/blog/"},{"@type":"ListItem","position":3,"name":"Molecular Weight of Peptides, Explained","item":"https://codexresearchlab.com/article/molecular-weight-of-peptides/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the molecular weight of a peptide calculated?","acceptedAnswer":{"@type":"Answer","text":"Add the residue masses for the sequence and add one water for the two ends that were never joined. Residue masses are about eighteen less than the corresponding free amino acids, because condensation removes a water at every bond."}},{"@type":"Question","name":"What is the difference between average and monoisotopic mass?","acceptedAnswer":{"@type":"Answer","text":"Average mass uses the standard atomic weights, which are averages over natural isotope mixtures, and is the number for weighing material. Monoisotopic mass uses the lightest abundant isotope of each element and is what a mass spectrometer reports for a resolved peak."}},{"@type":"Question","name":"Why do the two masses diverge as a peptide gets larger?","acceptedAnswer":{"@type":"Answer","text":"A larger molecule has more atoms that can carry a heavier isotope, so the average pulls further from the all-light value. For a short peptide the difference is a fraction of a dalton; above a few thousand daltons it exceeds one."}},{"@type":"Question","name":"Why might an observed mass differ from the specification?","acceptedAnswer":{"@type":"Answer","text":"Usually for one of three ordinary reasons: a monoisotopic measurement compared against an average calculation, a C-terminal amide instead of a free acid, which is about a dalton lighter, or a salt form whose counterion is not in the calculated mass."}},{"@type":"Question","name":"Does a mass spectrometer measure mass directly?","acceptedAnswer":{"@type":"Answer","text":"No. An electrospray instrument reports mass-to-charge ratio, and a peptide picks up several protons, producing a series of peaks at different charge states that software combines into one mass."}},{"@type":"Question","name":"Does molecular weight tell me how much peptide is in the vial?","acceptedAnswer":{"@type":"Answer","text":"No. It describes one molecule. Counterion, absorbed water and any excipients are part of the weighed powder, which is why net peptide content is a separate figure from both molecular weight and chromatographic purity."}}]}</script>
 </head>
@@ -143,6 +155,9 @@
       
           <section class="article-product"><h2>Check this against a real batch</h2>
             <p>Every compound in the <a href="catalog/">catalog</a> lists its formula, molecular weight and CAS number, and every batch we ship has a certificate you can <a href="verify/">look up by number</a>.</p>
+          </section>
+          <section class="article-product"><h2>Free tool</h2>
+            <p><a href="tools/peptide-molecular-weight/">Peptide molecular weight calculator</a>. Paste a sequence and get its empirical formula, average mass and monoisotopic mass.</p>
           </section>
           <section class="article-faq">
             <h2>Frequently asked questions</h2>

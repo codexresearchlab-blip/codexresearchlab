@@ -36,6 +36,7 @@
     'Tools': 'Herramientas',
     'Free tools': 'Herramientas gratis',
     'Blog': 'Blog',
+    'Distributors': 'Distribuidores',
     'Process': 'Proceso',
     'FAQ': 'Preguntas',
     'Shop products': 'Ver productos',

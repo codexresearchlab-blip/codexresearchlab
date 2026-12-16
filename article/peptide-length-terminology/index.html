@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="article/peptide-length-terminology/post.js">
+  <link rel="preload" as="script" href="article.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -60,7 +72,7 @@
   src="https://www.facebook.com/tr?id=1589772189600279&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Di, Tri, Oligo, Poly: How Peptide Length Is Named","description":"A clear guide to peptide length terminology: what dipeptide, tripeptide, oligopeptide, and polypeptide mean, and where the line to a protein sits.","image":["https://codexresearchlab.com/assets/blog/peptide-length-terminology.jpg"],"inLanguage":"en","datePublished":"2026-08-03","dateModified":"2026-10-18","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/article/peptide-length-terminology/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Di, Tri, Oligo, Poly: How Peptide Length Is Named","description":"A clear guide to peptide length terminology: what dipeptide, tripeptide, oligopeptide, and polypeptide mean, and where the line to a protein sits.","image":["https://codexresearchlab.com/assets/blog/peptide-length-terminology.jpg"],"inLanguage":"en","datePublished":"2026-08-03","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/article/peptide-length-terminology/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://codexresearchlab.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codexresearchlab.com/blog/"},{"@type":"ListItem","position":3,"name":"Peptide Length: Di, Tri, Oligo, and Poly","item":"https://codexresearchlab.com/article/peptide-length-terminology/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a residue and an amino acid?","acceptedAnswer":{"@type":"Answer","text":"A residue is what remains of an amino acid after the peptide bond forms, which is the free molecule minus a water. A residue therefore weighs about eighteen less, and chain lengths are counted in residues."}},{"@type":"Question","name":"What do dipeptide, oligopeptide and polypeptide mean?","acceptedAnswer":{"@type":"Answer","text":"Dipeptide and tripeptide give exact counts of two and three residues. Oligopeptide means a short chain, conventionally up to around ten or twenty, and polypeptide means a long one. The last two have no enforced boundary."}},{"@type":"Question","name":"Where is the line between a peptide and a protein?","acceptedAnswer":{"@type":"Answer","text":"Conventionally around fifty residues, though nothing chemical happens at that count. What changes across the range is whether the chain has enough internal interactions to hold a stable fold, and the convention is applied inconsistently."}},{"@type":"Question","name":"Which direction is a peptide sequence written?","acceptedAnswer":{"@type":"Answer","text":"From the amino terminus to the carboxyl terminus, with residue 1 at the N-terminal end. Reading a sequence backwards gives a different molecule that usually has the same mass, so direction is part of the identity and mass will not catch the error."}},{"@type":"Question","name":"What does a notation like 7-36 mean?","acceptedAnswer":{"@type":"Answer","text":"That the peptide is residues seven through thirty-six of a longer precursor, in the precursor numbering. A suffix often follows to mark a C-terminal amide, which changes the mass by about a dalton."}},{"@type":"Question","name":"Is cyclic a length term?","acceptedAnswer":{"@type":"Answer","text":"No. It describes shape: the chain is closed into a ring, which changes the mass by the water lost in closing it. Branched and peptidomimetic likewise describe structure rather than length."}}]}</script>
 </head>
@@ -204,6 +216,13 @@
                 <span class="blog-tag">Peptide Research · Aug 03, 2026</span>
                 <h3>Molecular Weight of Peptides, Explained</h3>
                 <p>What the g/mol figure next to a peptide means, and where it matters.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="article/what-is-tb-500/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Peptide Research · Oct 02, 2026</span>
+                <h3>TB-500: a Seven-Residue Fragment of a Larger Protein</h3>
+                <p>Seven residues sold under the name of a 43-residue protein, and why that is the first thing to check.</p>
               </div>
             </a>
           </div>

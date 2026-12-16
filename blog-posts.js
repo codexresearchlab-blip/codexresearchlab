@@ -111,7 +111,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['how-to-read-a-certificate-of-analysis', 'peptide-purity-hplc-explained'],
+      related: ['how-to-read-a-certificate-of-analysis', 'peptide-purity-hplc-explained', 'what-is-igf-1-lr3'],
     },
     {
       slug: 'peptide-length-terminology',
@@ -213,7 +213,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['amino-acids-peptides-proteins-difference', 'molecular-weight-of-peptides'],
+      related: ['amino-acids-peptides-proteins-difference', 'molecular-weight-of-peptides', 'what-is-tb-500'],
     },
     {
       slug: 'how-to-store-research-peptides',
@@ -331,7 +331,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['lyophilization-freeze-drying', 'how-to-read-a-certificate-of-analysis', 'bacteriostatic-water-usp-specification'],
+      related: ['lyophilization-freeze-drying', 'how-to-read-a-certificate-of-analysis', 'bacteriostatic-water-usp-specification', 'research-peptide-cold-chain'],
     },
     {
       slug: 'cyclic-vs-linear-peptides',
@@ -1160,7 +1160,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-ipamorelin', 'peptide-synthesis'],
+      related: ['what-is-ipamorelin', 'peptide-synthesis', 'what-is-tesamorelin', 'what-is-cjc-1295-no-dac'],
     },
     {
       slug: 'glp-1-vs-gip',
@@ -1264,7 +1264,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-are-incretins', 'what-is-tirzepatide'],
+      related: ['what-are-incretins', 'what-is-tirzepatide', 'tirzepatide-vs-retatrutide'],
     },
     {
       slug: 'what-are-incretins',
@@ -1377,7 +1377,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-tirzepatide', 'what-is-retatrutide'],
+      related: ['what-is-tirzepatide', 'what-is-retatrutide', 'tirzepatide-vs-retatrutide'],
     },
     {
       slug: 'what-are-copper-peptides',
@@ -1480,7 +1480,7 @@
         }
       ],
       cta: 'Explore <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-ghk-cu', 'what-is-ahk-cu'],
+      related: ['what-is-ghk-cu', 'what-is-ahk-cu', 'ghk-cu-vs-ahk-cu'],
     },
     {
       slug: 'what-is-ahk-cu',
@@ -1585,7 +1585,7 @@
         }
       ],
       cta: 'Explore <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-ghk-cu', 'amino-acids-peptides-proteins-difference', 'what-are-copper-peptides'],
+      related: ['what-is-ghk-cu', 'amino-acids-peptides-proteins-difference', 'what-are-copper-peptides', 'ghk-cu-vs-ahk-cu'],
     },
     {
       slug: 'bacteriostatic-water-usp-specification',
@@ -1804,7 +1804,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research compounds</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-mots-c', 'lyophilization-freeze-drying'],
+      related: ['what-is-mots-c', 'lyophilization-freeze-drying', 'nad-plus-vs-mots-c', 'what-is-ss-31'],
     },
     {
       slug: 'what-is-pt-141',
@@ -2227,7 +2227,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-tirzepatide', 'what-is-mots-c'],
+      related: ['what-is-tirzepatide', 'what-is-mots-c', 'tirzepatide-vs-retatrutide'],
     },
     {
       slug: 'what-is-tirzepatide',
@@ -2335,7 +2335,7 @@
         }
       ],
       cta: 'Browse <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['what-is-bpc-157', 'what-is-mots-c'],
+      related: ['what-is-bpc-157', 'what-is-mots-c', 'tirzepatide-vs-retatrutide'],
     },
     {
       slug: 'what-is-bpc-157',
@@ -2432,7 +2432,7 @@
         { text: 'Sikiric P, Petek M, Rucman R, Seiwerth S, et al. Journal of Physiology (Paris), 1993;87(5):313-327 (PMID 8298609). First published description of the gastric juice peptide BPC.', url: 'https://pubmed.ncbi.nlm.nih.gov/8298609/' },
       ],
       cta: 'Explore <a href="catalog/">research peptides</a> at Codex Research, each batch-verified with its certificate of analysis, or <a href="verify/">check a batch number</a>.',
-      related: ['peptide-synthesis', 'amino-acids-peptides-proteins-difference', 'peptide-length-terminology'],
+      related: ['peptide-synthesis', 'amino-acids-peptides-proteins-difference', 'peptide-length-terminology', 'bpc-157-vs-ghk-cu'],
     },
     {
       slug: 'buy-research-peptides-panama',
@@ -2561,7 +2561,7 @@
         }
       ],
       cta: 'Browse the <a href="catalog/">Codex Research catalog</a> or <a href="verify/">verify a batch number</a>. Orders in Panama are confirmed on WhatsApp before you pay.',
-      related: ['verify-research-peptide-batch-coa-panama', 'high-performance-liquid-chromatography-hplc'],
+      related: ['verify-research-peptide-batch-coa-panama', 'high-performance-liquid-chromatography-hplc', 'buy-research-peptides-usa'],
     },
     {
       slug: 'verify-research-peptide-batch-coa-panama',
@@ -2639,7 +2639,7 @@
         { text: 'ICH Q2(R2) Validation of analytical procedures, scientific guideline. European Medicines Agency.', url: 'https://www.ema.europa.eu/en/ich-q2r2-validation-analytical-procedures-scientific-guideline' },
       ],
       cta: '<a href="verify/">Verify a batch number</a> or browse the <a href="catalog/">Codex Research catalog</a>. Every batch ships with its certificate of analysis.',
-      related: ['buy-research-peptides-panama', 'mass-spectrometry-peptide-research'],
+      related: ['buy-research-peptides-panama', 'mass-spectrometry-peptide-research', 'how-codex-verifies-a-batch'],
     },
     {
       slug: 'mass-spectrometry-peptide-research',
@@ -3395,7 +3395,7 @@
         }
       ],
       cta: 'Explore our <a href="catalog/?q=mots-c">MOTS-c research peptide</a> and related mitochondrial peptides for laboratory study.',
-      related: ['amino-acids-peptides-proteins-difference', 'peptide-synthesis', 'what-is-nad-plus'],
+      related: ['amino-acids-peptides-proteins-difference', 'peptide-synthesis', 'what-is-nad-plus', 'nad-plus-vs-mots-c'],
     },
 
     {
@@ -3499,7 +3499,7 @@
         }
       ],
       cta: 'Ask for the certificate of any batch before you order, or <a href="verify/">check a batch number</a> against its paperwork.',
-      related: ["how-to-read-a-certificate-of-analysis","peptide-purity-hplc-explained","mass-spectrometry-peptide-research"],
+      related: ['how-to-read-a-certificate-of-analysis', 'peptide-purity-hplc-explained', 'mass-spectrometry-peptide-research', 'why-peptide-prices-differ'],
     },
 
     {

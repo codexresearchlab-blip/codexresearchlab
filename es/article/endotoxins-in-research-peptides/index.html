@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="es/article/endotoxins-in-research-peptides/post.js">
+  <link rel="preload" as="script" href="article.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -60,7 +72,7 @@
   src="https://www.facebook.com/tr?id=1589772189600279&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Endotoxinas en péptidos: cuándo se miden y por qué aparte","description":"Qué es una endotoxina, por qué estéril no es lo mismo que libre de endotoxina, y por qué una cifra de pureza no puede detectarla.","image":["https://codexresearchlab.com/assets/blog/endotoxins-in-research-peptides.jpg"],"inLanguage":"es","datePublished":"2026-08-03","dateModified":"2026-10-18","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/es/article/endotoxins-in-research-peptides/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Endotoxinas en péptidos: cuándo se miden y por qué aparte","description":"Qué es una endotoxina, por qué estéril no es lo mismo que libre de endotoxina, y por qué una cifra de pureza no puede detectarla.","image":["https://codexresearchlab.com/assets/blog/endotoxins-in-research-peptides.jpg"],"inLanguage":"es","datePublished":"2026-08-03","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Codex Research"},"publisher":{"@type":"Organization","name":"Codex Research","logo":{"@type":"ImageObject","url":"https://codexresearchlab.com/assets/logo-horizontal-dark.png"}},"mainEntityOfPage":"https://codexresearchlab.com/es/article/endotoxins-in-research-peptides/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://codexresearchlab.com/es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://codexresearchlab.com/es/blog/"},{"@type":"ListItem","position":3,"name":"Endotoxinas: cuándo debe reportarlas el certificado","item":"https://codexresearchlab.com/es/article/endotoxins-in-research-peptides/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué son las endotoxinas?","acceptedAnswer":{"@type":"Answer","text":"Moléculas de lipopolisacárido de la membrana externa de bacterias gramnegativas. La porción lipídica lleva la actividad biológica. Las sueltan las bacterias vivas y se liberan al morir, así que retirar el organismo no las retira."}},{"@type":"Question","name":"¿Una disolución estéril está libre de endotoxina?","acceptedAnswer":{"@type":"Answer","text":"No. Estéril significa que no hay organismos viables. La endotoxina es una molécula que sobrevive a condiciones que matan bacterias, así que una disolución estéril puede llevar una carga significativa."}},{"@type":"Question","name":"¿Por qué un resultado de pureza por HPLC no detecta endotoxina?","acceptedAnswer":{"@type":"Answer","text":"Porque no es un péptido. No se comporta como tal en una columna de fase reversa y no tiene absorbancia útil a las longitudes de onda usadas para detectar péptidos, así que no aporta nada a las áreas de pico que forman el porcentaje."}},{"@type":"Question","name":"¿Cómo se mide la endotoxina?","acceptedAnswer":{"@type":"Answer","text":"Con un ensayo dedicado basado en una reacción de coagulación de células sanguíneas de cangrejo herradura que la molécula dispara. Los resultados se reportan en unidades de endotoxina, definidas contra un patrón de referencia y no como una masa."}},{"@type":"Question","name":"¿Cuándo importa el contenido de endotoxina?","acceptedAnswer":{"@type":"Answer","text":"Sobre todo en trabajo con células cultivadas, especialmente inmunitarias, que responden a ella. Un reactivo contaminado puede producir una respuesta que parece un efecto del compuesto estudiado. Para trabajo sin células o puramente analítico suele ser irrelevante."}},{"@type":"Question","name":"¿De dónde viene la endotoxina de un péptido sintético?","acceptedAnswer":{"@type":"Answer","text":"No de la síntesis, que no tiene paso bacteriano. Llega del agua, los tampones, el material de vidrio, las resinas y la manipulación, con el agua como vía más común. Es por tanto una propiedad del lote y su manejo, no de la secuencia."}}]}</script>
 </head>
@@ -199,6 +211,13 @@
                 <span class="blog-tag">Investigación con péptidos · 03 ago 2026</span>
                 <h3>Pureza de péptidos: qué significa 99% por HPLC</h3>
                 <p>Qué mide un porcentaje de pureza, y qué no, cuando lo lees en un COA.</p>
+              </div>
+            </a>
+            <a class="blog-card" href="es/article/what-is-igf-1-lr3/">
+              <div class="blog-card-body">
+                <span class="blog-tag">Investigación con péptidos · 02 oct 2026</span>
+                <h3>IGF-1 LR3: una proteína, no un péptido</h3>
+                <p>Ochenta y tres residuos hechos en células, no en una resina, y todo lo que se sigue de eso.</p>
               </div>
             </a>
           </div>

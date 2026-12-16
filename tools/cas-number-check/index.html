@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://hooks.codexresearchlab.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.googletagmanager.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'none'">
+  <!-- PRELOAD:START -->
+  <link rel="preload" as="script" href="data.js">
+  <link rel="preload" as="script" href="country.js">
+  <link rel="preload" as="script" href="cart.js">
+  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="account.js">
+  <link rel="preload" as="script" href="layout.js">
+  <link rel="preload" as="script" href="app.js">
+  <link rel="preload" as="script" href="assets/tools/peptide-chem.js">
+  <link rel="preload" as="script" href="assets/tools/tools.js">
+  <link rel="preload" as="script" href="motion.js">
+  <!-- PRELOAD:END -->
   <script>document.documentElement.classList.add('js')</script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -118,6 +130,8 @@
         <p>That the number as written cannot be a valid CAS number at all. Usually a transposed pair of digits in a catalogue entry copied by hand. Occasionally a number invented to make a listing look documented, which the arithmetic catches because inventing a consistent one takes deliberate effort.</p>
       
         <h2>Frequently asked questions</h2><div class="faq-item"><h3>How is a CAS check digit calculated?</h3><p>Take the digits before the final hyphen, number them from right to left starting at one, multiply each digit by its position, sum the products and divide by ten. The remainder is the check digit.</p></div><div class="faq-item"><h3>Does a valid check digit mean the CAS number is real?</h3><p>No. It means the number is arithmetically consistent, which rules out most typos and casually invented numbers. A number can pass and still be unassigned, because the checksum only sees digits.</p></div><div class="faq-item"><h3>Can a CAS number be valid but wrong for the compound?</h3><p>Yes, and this is the common case. The check never sees the compound name, so a real CAS number paired with the wrong substance passes. Look the number up and read back which substance it returns.</p></div><div class="faq-item"><h3>Why do some research peptides have no CAS number?</h3><p>A number is assigned when a substance is indexed in the chemical literature. A compound that is new or has had little published work on it may not have one yet, which is not in itself a problem.</p></div><div class="faq-item"><h3>What does a failed check usually mean?</h3><p>Most often a digit transposed while copying a catalogue entry by hand. Sometimes a number invented to make a listing look documented, since producing an arithmetically consistent fake takes deliberate effort.</p></div><div class="faq-item"><h3>Does the number tell me anything about purity?</h3><p>Nothing at all. A CAS number identifies a substance in the abstract. What is in a particular vial is a question for that batch certificate of analysis.</p></div>
+        <h2>More tools</h2>
+        <ul><li><a href="tools/peptide-molecular-weight/">Peptide molecular weight calculator</a>. Paste a sequence and get its empirical formula, average mass and monoisotopic mass.</li><li><a href="tools/peptide-isoelectric-point/">Peptide isoelectric point calculator</a>. Paste a sequence and get its theoretical pI and net charge across the pH range.</li><li><a href="tools/coa-checklist/">Certificate of analysis checklist</a>. Seven checks you can make on a certificate before paying. Tick them off against the document in front of you.</li></ul>
       </div></div>
     </section>
   </main>

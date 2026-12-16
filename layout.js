@@ -144,6 +144,7 @@
               <a href="${HOME}#proceso">${T('Our process')}</a>
               <a href="${HOME}#faq">${T('FAQ')}</a>
               <a href="${U('blog/')}">${T('Blog')}</a>
+              <a href="https://distribuidores.codexresearchlab.com/">${T('Distributors')}</a>
             </div>
             <div class="footer-col">
               <h4>${T('Legal')}</h4>

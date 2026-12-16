@@ -3358,7 +3358,7 @@
     'buy-research-peptides-usa': {
       title: 'Comprar péptidos de investigación en Estados Unidos',
       metaTitle: 'Comprar péptidos de investigación en EE. UU.: stock y COA',
-      metaDescription: 'Stock y envío dentro de EE. UU., pago con cripto o Zelle, y cómo comprobar el certificado del lote antes de pagar.',
+      metaDescription: 'Stock y envío dentro de Estados Unidos, pago con cripto o Zelle, y cómo comprobar el certificado de análisis del lote antes de pagar.',
       category: 'Guía de compra',
       date: '02 oct 2026',
       excerpt: 'Stock doméstico, pago con cripto o Zelle y qué comprobar antes de pagar.',

@@ -123,8 +123,15 @@
     const freeByCoupon = !!(c && c.type === 'freeship');
     const freeShip = subtotal > 0 && (freeByThreshold || freeByCoupon);
     const shipping = subtotal === 0 ? 0 : (freeShip ? 0 : ship.flat);
-    const total = Math.max(0, subtotal - discount + shipping);
-    return { lines, subtotal, discount, shipping, freeShip, total, coupon: c, packsExcluded, hasSingles: lines.some((l) => !isPack(l)) };
+    const net = Math.max(0, subtotal - discount + shipping);
+    // Recargo del método de pago (tarjeta: `fee` en COUNTRIES[].payments). Sólo
+    // cuenta en la vista de pago, que es donde el método se ve y se elige: en la
+    // vista de carrito el total no depende de un método que aún no se muestra.
+    const method = country().payments.find((p) => p.id === currentPayment()) || {};
+    const fee = checkoutMode && method.fee && net > 0 ? Math.round(net * method.fee * 100) / 100 : 0;
+    const total = net + fee;
+    return { lines, subtotal, discount, shipping, freeShip, fee, feePct: fee ? Math.round(method.fee * 100) : 0,
+      total, coupon: c, packsExcluded, hasSingles: lines.some((l) => !isPack(l)) };
   }
 
   // ---------- Sub-vistas ----------
@@ -205,7 +212,9 @@
   // 2026-10-17 (Stripe bloqueó la cuenta).
   // ACH Express y efectivo contra entrega (PA) se suman el 2026-12-03: mismo
   // camino manual. El nombre va en inglés a order.php, como el resto del pedido.
-  const MANUAL = { zelle: 'Zelle', yappy: 'Yappy', ach: 'ACH Express', cash: 'Cash on delivery' };
+  // Tarjeta (2026-12-20): también manual. El sitio no cobra: el dueño manda el
+  // enlace de pago por correo y el total lleva el recargo de `fee`.
+  const MANUAL = { zelle: 'Zelle', yappy: 'Yappy', ach: 'ACH Express', cash: 'Cash on delivery', card: 'Credit card' };
   const isManual = (payId) => Object.prototype.hasOwnProperty.call(MANUAL, payId);
   const manualName = (payId) => MANUAL[payId];
   // Nombres cortos de los métodos del país, para decir cómo se paga ANTES del
@@ -235,6 +244,11 @@
     if (payId === 'cash') {
       return { btn: T('Order and pay cash on delivery'), icon: '',
         note: T('No charge happens here. You pay the courier in cash when the order arrives. Panama City only.') };
+    }
+    if (payId === 'card') {
+      const m = cfg.payments.find((p) => p.id === 'card') || {};
+      return { btn: T('Order and pay by card'), icon: '',
+        note: T('No charge happens here. We email you a secure payment link for the total, which includes the {n}% card fee. Your order ships once the payment is confirmed.', { n: Math.round((m.fee || 0) * 100) }) };
     }
     const pay = MANUAL_PAY[payId] || {};
     return { btn: pay.to ? T('Place order') : getDetails, icon: '',
@@ -356,6 +370,12 @@
     const cfg = country();
     const payId = currentPayment();
     const c = checkoutLabel(cfg, payId);
+    // El total depende del método (la tarjeta lleva recargo): se repintan los
+    // importes sin tocar el formulario.
+    const s = compute();
+    const rows = document.getElementById('sumRows');
+    if (rows) rows.innerHTML = sumRows(s, cfg);
+    document.querySelectorAll('[data-total]').forEach((el) => { el.textContent = money(s.total); });
     btn.innerHTML = c.icon + c.btn;
     const stickyBtn = document.getElementById('cartStickySubmit');
     if (stickyBtn) stickyBtn.innerHTML = c.icon + c.btn;
@@ -408,6 +428,22 @@
         <a class="btn" href="${U('catalog/')}">${T('Continue shopping')}</a>
       </div>`;
     }
+    // Tarjeta: el enlace de pago llega por correo. En Panamá se ofrece además
+    // el WhatsApp de siempre; en EE. UU., el correo de contacto.
+    if (c.method === 'card') {
+      return `
+      <div class="order-success">
+        <div class="order-success-mark" aria-hidden="true">✓</div>
+        <h2>${T('Order received')}</h2>
+        <p>${T('Thanks! Your order')} <b>${esc(c.id)}</b> ${T('is registered. It ships once the payment is confirmed.')}</p>
+        <p>${T('We’ll email you at {email} a secure link to pay {total} by card. The total includes the {n}% card fee.', { email: '<b>' + esc(c.email) + '</b>', total: '<b>' + esc(c.total) + '</b>', n: c.feePct })}</p>
+        ${c.country === 'PA'
+          ? `<a class="btn btn-primary" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(c.waText)}" target="_blank" rel="noopener">${WA_ICON}${T('Message us on WhatsApp')}</a>`
+          : ''}
+        <p class="order-success-sub">${T('Didn’t get the email? Check your spam folder or write to')} <a href="mailto:${US_EMAIL}">${US_EMAIL}</a>.</p>
+        <a class="btn${c.country === 'PA' ? '' : ' btn-primary'}" href="${U('catalog/')}">${T('Continue shopping')}</a>
+      </div>`;
+    }
     // Zelle sin datos publicados: el dueño escribe por correo. Sin botón de
     // WhatsApp, que es el número de Panamá.
     if (c.method === 'zelle' && !pay.to) {
@@ -437,6 +473,18 @@
       </div>`;
   }
 
+  // Importes del resumen. Aparte de summary() porque al cambiar de método de
+  // pago se repintan solos (updateCheckoutButton), sin rehacer el formulario.
+  function sumRows(s, cfg) {
+    return `
+            <div class="sum-row"><span>${T('Subtotal')}</span><span>${money(s.subtotal)}</span></div>
+            ${s.discount > 0 ? `<div class="sum-row disc"><span>${T('Discount')}</span><span>−${money(s.discount)}</span></div>` : ''}
+            <div class="sum-row"><span>${T('Shipping')}</span><span>${s.shipping === 0 ? `<b class="free">${T('Free')}</b>` : money(s.shipping)}</span></div>
+            ${s.fee > 0 ? `<div class="sum-row"><span>${T('Card fee ({n}%)', { n: s.feePct })}</span><span>${money(s.fee)}</span></div>` : ''}
+            <p class="sum-eta">${T(cfg.eta)}</p>
+            <div class="sum-row total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>`;
+  }
+
   function summary(s) {
     const cfg = country();
     const payId = currentPayment();
@@ -457,13 +505,7 @@
           ${couponMsg}
           ${!SALE.active && s.hasSingles && !(coupon && validCoupon(coupon)) ? `<button type="button" class="coupon-hint" data-apply-welcome>${T('First order? Tap to apply')} <b>WELCOME10</b> ${T('for 10% off')}</button>` : ''}
 
-          <div class="sum-rows">
-            <div class="sum-row"><span>${T('Subtotal')}</span><span>${money(s.subtotal)}</span></div>
-            ${s.discount > 0 ? `<div class="sum-row disc"><span>${T('Discount')}</span><span>−${money(s.discount)}</span></div>` : ''}
-            <div class="sum-row"><span>${T('Shipping')}</span><span>${s.shipping === 0 ? `<b class="free">${T('Free')}</b>` : money(s.shipping)}</span></div>
-            <p class="sum-eta">${T(cfg.eta)}</p>
-            <div class="sum-row total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>
-          </div>`;
+          <div class="sum-rows" id="sumRows">${sumRows(s, cfg)}</div>`;
 
     // Vista de pago: el pedido queda en una línea («Tu pedido · 2 productos ·
     // $198.00») que se despliega. En escritorio va abierto, a la derecha.
@@ -474,7 +516,7 @@
         <details class="summary-card co-order" id="coOrder" ${orderOpen || isWide() ? 'open' : ''}>
           <summary>
             <span>${T('Your order')} · ${n === 1 ? T('1 item') : T('{n} items', { n })}</span>
-            <b>${money(s.total)}</b>
+            <b data-total>${money(s.total)}</b>
           </summary>
           <ul class="co-lines">
             ${s.lines.map((l) => `<li><span>${esc(l.name)} <em>${esc(T(l.size))} × ${l.qty}</em></span><span>${money(l.subtotal)}</span></li>`).join('')}
@@ -490,7 +532,7 @@
         <div class="summary-card">
           <h3>${T('Order summary')}</h3>
           ${body}
-          <p class="sum-pay">${T('You pay with')} <b>${payList(cfg)}</b>. ${T('No card needed.')}</p>
+          <p class="sum-pay">${T('You pay with')} <b>${payList(cfg)}</b>.${cfg.payments.some((p) => p.id === 'card') ? '' : ' ' + T('No card needed.')}</p>
           <button type="button" class="btn btn-primary sum-checkout" id="goCheckout">${T('Complete order')}</button>
         </div>
       </aside>`;
@@ -596,7 +638,7 @@
         </div>
         <div class="cart-sticky is-submit" id="cartSticky" hidden>
           <p class="cart-sticky-msg" id="coStickyMsg" role="alert" hidden></p>
-          <div class="cart-sticky-total"><span>${T('Total')}</span><b>${money(s.total)}</b></div>
+          <div class="cart-sticky-total"><span>${T('Total')}</span><b data-total>${money(s.total)}</b></div>
           <button type="submit" form="checkoutForm" class="btn btn-primary" id="cartStickySubmit">${c.icon}${c.btn}</button>
         </div>`;
     } else {
@@ -994,15 +1036,19 @@
         `\n\nSubtotal: ${money(s.subtotal)}` +
         (s.discount > 0 ? `\nDiscount (${clean(coupon)}): -${money(s.discount)}` : '') +
         `\nShipping: ${s.shipping === 0 ? 'Free' : money(s.shipping)}` +
+        (s.fee > 0 ? `\nCard fee (${s.feePct}%): ${money(s.fee)}` : '') +
         `\nTotal: ${money(s.total)}`;
 
       fireLead(s);
       trackCoupon(s, id, cfg, methodName);
       stageForCapi(s, id, cfg);
-      saveOrder(s, id, cfg, methodName, 'pending');
+      // El recargo no tiene columna propia en el pedido: va dentro del total y
+      // se deja escrito en las notas para que el panel diga de dónde sale.
+      saveOrder(s, id, cfg, methodName, 'pending',
+        s.fee > 0 ? `Recargo por tarjeta ${s.feePct}%: ${money(s.fee)} (incluido en el total) · enviar enlace de pago por correo` : '');
       trackOrder(s, id, methodName);
       confirmation = {
-        manual: true, method: payId, methodName, id,
+        manual: true, method: payId, methodName, id, country: cfg.code, feePct: s.feePct,
         email: clean(buyer.email), total: money(s.total), waText,
       };
       resetBuyer();

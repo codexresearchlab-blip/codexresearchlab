@@ -364,7 +364,7 @@ const FAQS = [
   { q: 'Are these products for human consumption?', a: 'No. All products are sold strictly for research and development purposes and are not intended for human or animal consumption.' },
   { q: 'Who can buy from Codex Research?', a: 'Adults 21 or older buying for laboratory research. At checkout you confirm that the order is for research use only and not for human or animal consumption. We do not sell for personal use, and we cancel any order that refers to human use, dosing or administration.' },
   { q: 'Do you ship internationally?', a: 'Message us on WhatsApp with your destination country and we’ll confirm coverage, timing and cost before you pay.' },
-  { q: 'What payment methods do you accept?', a: 'Panamá: Yappy, ACH Express, cash on delivery (Panama City only) or crypto (USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout from your wallet. With Yappy, ACH Express or Zelle you place the order on the site and we send you the payment details (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery you pay the courier when the order arrives.' },
+  { q: 'What payment methods do you accept?', a: 'Panamá: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto (USDC or USDT on Ethereum). United States: Zelle, credit card or crypto. Crypto is paid on our own checkout from your wallet. With a credit card you place the order on the site and we email you a secure payment link; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle you place the order on the site and we send you the payment details (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery you pay the courier when the order arrives.' },
   { q: 'How should I store the products?', a: 'Lyophilized vials are stored cool and protected from light, and kept refrigerated (2-8 °C) once in solution. Every vial label shows its storage conditions.' },
 ];
 
@@ -376,7 +376,7 @@ const FAQS_ES = [
   { q: '¿Estos productos son para consumo humano?', a: 'No. Todos los productos se venden estrictamente para fines de investigación y desarrollo, y no están destinados al consumo humano ni animal.' },
   { q: '¿Quién puede comprar en Codex Research?', a: 'Mayores de 21 años que compran para investigación de laboratorio. Al finalizar la compra confirmas que el pedido es solo para uso en investigación y no para consumo humano ni animal. No vendemos para uso personal y cancelamos cualquier pedido que hable de uso humano, dosis o administración.' },
   { q: '¿Hacen envíos internacionales?', a: 'Escríbenos por WhatsApp con tu país de destino y te confirmamos cobertura, tiempo y costo antes de que pagues.' },
-  { q: '¿Qué métodos de pago aceptan?', a: 'Panamá: Yappy, ACH Express, efectivo contra entrega (solo en Ciudad de Panamá) o cripto (USDC o USDT en Ethereum). Estados Unidos: Zelle o cripto. La cripto se paga en nuestro propio checkout desde tu wallet. Con Yappy, ACH Express o Zelle haces el pedido en el sitio y te mandamos los datos de pago (Yappy y ACH Express por WhatsApp, Zelle por correo); el pedido sale en cuanto se confirma el pago. Con efectivo contra entrega le pagas al mensajero cuando recibes el pedido.' },
+  { q: '¿Qué métodos de pago aceptan?', a: 'Panamá: Yappy, ACH Express, efectivo contra entrega (solo en Ciudad de Panamá), tarjeta de crédito o cripto (USDC o USDT en Ethereum). Estados Unidos: Zelle, tarjeta de crédito o cripto. La cripto se paga en nuestro propio checkout desde tu wallet. Con tarjeta de crédito haces el pedido en el sitio y te enviamos por correo un enlace de pago seguro; se suma un cargo del 3% al total. Con Yappy, ACH Express o Zelle haces el pedido en el sitio y te mandamos los datos de pago (Yappy y ACH Express por WhatsApp, Zelle por correo); el pedido sale en cuanto se confirma el pago. Con efectivo contra entrega le pagas al mensajero cuando recibes el pedido.' },
   { q: '¿Cómo debo almacenar los productos?', a: 'Los viales liofilizados se guardan en un lugar fresco y protegidos de la luz, y refrigerados (2-8 °C) una vez en disolución. La etiqueta de cada vial indica sus condiciones de almacenamiento.' },
 ];
 
@@ -485,6 +485,11 @@ const COUNTRIES = {
     etaFigure: '48-72 h', etaFigureLabel: 'Delivery in the U.S.',
     payments: [
       { id: 'zelle', label: 'Zelle', sub: 'Details by email' },
+      // Tarjeta (2026-12-20): no se cobra en el sitio. El pedido se registra y
+      // el dueño manda por correo el enlace de pago. `fee` es el recargo que se
+      // suma al total (0.03 = 3%); lo aplica compute() en cart-page.js.
+      { id: 'card', label: 'Credit card', short: 'Card', sub: 'Link by email · +3%', fee: 0.03,
+        hint: 'We email you a secure payment link. A 3% card fee is added to the total.' },
       { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto', sub: 'USDC · USDT' },
     ],
   },
@@ -505,6 +510,8 @@ const COUNTRIES = {
         hint: 'Bank transfer from your online banking. We send you the account details on WhatsApp.' },
       { id: 'cash', label: 'Cash on delivery', short: 'Cash', sub: 'On delivery',
         hint: 'You pay the courier when the order arrives. Panama City only.' },
+      { id: 'card', label: 'Credit card', short: 'Card', sub: 'Link by email · +3%', fee: 0.03,
+        hint: 'We email you a secure payment link. A 3% card fee is added to the total.' },
       { id: 'crypto', label: 'Crypto · USDC or USDT (Ethereum)', short: 'Crypto', sub: 'USDC · USDT' },
     ],
   },
@@ -514,8 +521,9 @@ const COUNTRIES = {
    manuales: el pedido se registra en el sitio y se confirma a mano al ver el
    dinero. Si se rellenan, la confirmación del pedido los enseña; vacíos, dice
    que se mandan por WhatsApp (Yappy, ACH Express) o por correo (Zelle). El
-   efectivo contra entrega no lleva datos: se paga al recibir. No hay procesador de tarjeta desde el 2026-10-17 (Stripe bloqueó la
-   cuenta). */
+   efectivo contra entrega no lleva datos: se paga al recibir. La tarjeta
+   tampoco: el sitio no la cobra (sin procesador propio desde el 2026-10-17);
+   el pedido se registra y el enlace de pago se manda por correo. */
 const MANUAL_PAY = {
   zelle: { to: '', name: '' },   // correo o teléfono de Zelle, y a nombre de quién
   yappy: { to: '', name: '' },   // número de Yappy (o @directorio), y a nombre de quién
@@ -1354,9 +1362,10 @@ const SHIPPING_LINE_PA = 'Panama City: same-day delivery in 1-2 hours, $4 flat. 
   '(David, Chitre, Colon and more): next business day via Fergunson transport. Free shipping over $100. ' +
   'Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.';
 const shippingLineFor = (p) => (noUsShipping(p) ? SHIPPING_LINE_PA : SHIPPING_LINE);
-const PAYMENT_LINE = 'Panama: Yappy, ACH Express, cash on delivery (Panama City only) or crypto ' +
-  '(USDC or USDT on Ethereum). United States: Zelle or crypto. Crypto is paid on our own checkout ' +
-  'from your wallet. With Yappy, ACH Express or Zelle the order is placed on the site and the ' +
+const PAYMENT_LINE = 'Panama: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto ' +
+  '(USDC or USDT on Ethereum). United States: Zelle, credit card or crypto. Crypto is paid on our own checkout ' +
+  'from your wallet. With a credit card the order is placed on the site and a secure payment link ' +
+  'is sent by email; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle the order is placed on the site and the ' +
   'payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the ' +
   'order ships once the payment is confirmed. With cash on delivery the courier is paid when the ' +
   'order arrives.';

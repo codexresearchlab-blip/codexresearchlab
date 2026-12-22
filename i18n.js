@@ -283,6 +283,18 @@
     '{methods}: after you place the order we send you the payment details on WhatsApp.': '{methods}: al hacer el pedido te mandamos por WhatsApp los datos para pagar.',
     'Cash on delivery: you pay the courier when the order arrives (Panama City only).': 'Efectivo contra entrega: le pagas al mensajero cuando recibes (solo en Ciudad de Panamá).',
     '{a} or {b}': '{a} o {b}',
+    // --- Tarjeta con enlace de pago por correo y recargo (2026-12-20) ---
+    'Credit card': 'Tarjeta de crédito',
+    'Card': 'Tarjeta',
+    'credit card': 'tarjeta de crédito',
+    'Link by email · +3%': 'Enlace por correo · +3%',
+    'We email you a secure payment link. A 3% card fee is added to the total.': 'Te enviamos por correo un enlace de pago seguro. Con tarjeta se suma un cargo del 3% al total.',
+    'Order and pay by card': 'Pedir y pagar con tarjeta',
+    'No charge happens here. We email you a secure payment link for the total, which includes the {n}% card fee. Your order ships once the payment is confirmed.': 'Aquí no se cobra nada. Te enviamos por correo un enlace de pago seguro por el total, que incluye el cargo del {n}% por tarjeta. Tu pedido sale en cuanto se confirma el pago.',
+    'Card fee ({n}%)': 'Cargo por tarjeta ({n}%)',
+    'We’ll email you at {email} a secure link to pay {total} by card. The total includes the {n}% card fee.': 'Te enviaremos a {email} un enlace seguro para pagar {total} con tarjeta. El total incluye el cargo del {n}% por tarjeta.',
+    'Didn’t get the email? Check your spam folder or write to': '¿No te llegó el correo? Revisa la carpeta de spam o escribe a',
+    'Credit card: after you place the order we email you a secure payment link ({n}% card fee).': 'Tarjeta de crédito: al hacer el pedido te enviamos por correo un enlace de pago seguro (cargo del {n}% por tarjeta).',
     // --- Carrito y pago en dos vistas (cart-page.js, 2026-12-03) ---
     'Mobile payment': 'Pago móvil',
     'Bank transfer': 'Transferencia',

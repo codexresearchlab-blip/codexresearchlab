@@ -455,6 +455,10 @@
     if (id === 'yappy' && pay.to) return T('Yappy: the order confirmation shows where to send the payment.');
     if (id === 'ach' && pay.to) return T('ACH Express: the order confirmation shows where to send the payment.');
     if (id === 'cash') return T('Cash on delivery: you pay the courier when the order arrives (Panama City only).');
+    if (id === 'card') {
+      const m = window.REACountry.config().payments.find((x) => x.id === 'card') || {};
+      return T('Credit card: after you place the order we email you a secure payment link ({n}% card fee).', { n: Math.round((m.fee || 0) * 100) });
+    }
     return '';
   };
   // «Yappy o ACH Express» / «Yappy, ACH Express o Zelle»
@@ -467,13 +471,13 @@
     // Yappy y ACH Express sin datos publicados se explican igual: una sola frase.
     const byWa = cfg.payments.filter((m) => (m.id === 'yappy' || m.id === 'ach') && !(MP[m.id] || {}).to);
     // Se paga antes del envío con todo lo manual menos el efectivo.
-    const prepaid = cfg.payments.filter((m) => m.id === 'zelle' || m.id === 'yappy' || m.id === 'ach');
+    const prepaid = cfg.payments.filter((m) => m.id === 'zelle' || m.id === 'yappy' || m.id === 'ach' || m.id === 'card');
     const lines = [];
     if (byWa.length) lines.push(T('{methods}: after you place the order we send you the payment details on WhatsApp.',
       { methods: orList(byWa.map((m) => m.label)) }));
     cfg.payments.forEach((m) => { if (byWa.indexOf(m) < 0) lines.push(payLine(m.id)); });
     if (prepaid.length) lines.push(T('With {method}, the order ships once the payment is confirmed.',
-      { method: orList(prepaid.map((m) => m.label)) }));
+      { method: orList(prepaid.map((m) => (m.id === 'card' ? T('credit card') : m.label))) }));
     document.getElementById('pdPayText').textContent = lines.filter(Boolean).join(' ');
   }
   setEta();

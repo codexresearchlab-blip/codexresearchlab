@@ -220,6 +220,7 @@
           <p class="pd-ship-hint" id="pdShipHint" aria-live="polite"></p>
 
           <button class="btn btn-primary pd-add" id="pdAdd"${oos ? ' disabled' : ''}>${oos ? T('Out of stock') : T('Add to cart')}</button>
+          <p class="pd-oos-alt" id="pdOosAlt">${window.REA.oosAltHtml(p, esPage)}</p>
 
           <!-- Las tres dudas de compra (¿es real?, ¿llega?, ¿cómo pago?) se
                responden aquí, pegadas al botón, y no más abajo en el FAQ
@@ -271,6 +272,7 @@
           ${esPage && window.REA.fichaExtraEs(p) ? `<div class="pd-panama pd-extra">${window.REA.fichaExtraEs(p)}</div>` : ''}
           ${!esPage && window.REA.fichaExtraEn(p) ? `<div class="pd-panama pd-extra">${window.REA.fichaExtraEn(p)}</div>` : ''}
           ${window.REA.siblingsLine(p, esPage)}
+          ${window.REA.labBlock(p, esPage)}
         </div>
         <aside class="pd-info-side">
           <h4>${T('Structure')}</h4>
@@ -503,6 +505,8 @@
       b.disabled = oos;
       b.textContent = oos ? T('Out of stock') : T(label);
     });
+    const alt = document.getElementById('pdOosAlt');
+    if (alt) alt.innerHTML = window.REA.oosAltHtml(p, esPage);
     const tope = Math.min(qty, maxQty());
     if (tope !== qty) { qty = tope; qtyValEl.textContent = qty; refreshPrice(); }
     else refreshShipHint();

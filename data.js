@@ -622,12 +622,37 @@ const nameEnFull = (p) => (altNamesEn(p).length ? `${p.name} (${altNamesEn(p)[0]
 /* Fichas que llevan la presentación junto al nombre en el H1, el título y la pregunta
    de precio. Las tres de retatrutide compartían «Retatrutide en Panamá» / «GLP3-R» y
    Search Console repartía la misma demanda entre ellas (auditoría 16-dic-2026, M2).
-   GHK-Cu, tesamorelina y el agua tienen el mismo caso: para extenderlo basta con
-   añadirlos aquí. Lo usan build-seo.js y product.js: un solo H1 para los dos. */
-const PRES_IN_NAME = /^retatrutide/;
+   Tesamorelina entró el 22-dic-2026. GHK-Cu y el agua tienen el mismo caso: para
+   extenderlo basta con añadirlos aquí. Lo usan build-seo.js y product.js: un solo
+   H1 para los dos. */
+const PRES_IN_NAME = /^(retatrutide|tesamorelin)/;
 const presInName = (p) => PRES_IN_NAME.test(p.slug);
 const h1Es = (p) => (presInName(p) ? `${nameEs(p)} ${p.mg} en Panamá` : `${nameEs(p)} en Panamá`);
 const h1En = (p) => (presInName(p) ? `${nameEnFull(p)} ${p.mg}` : nameEnFull(p));
+/* Presentación agotada con una hermana en stock: el botón dice «Agotado» y esto dice
+   cuál sí hay. Tesamorelina 10 mg salía primera en «tesamorelina precio panama» y
+   dejaba al visitante sin salida. Solo en el navegador (product.js): depende del país. */
+function oosAltHtml(p, es) {
+  if (!p.outOfStock) return '';
+  const sib = PRODUCTS.filter((x) => x.name === p.name && x.slug !== p.slug && !x.outOfStock);
+  if (!sib.length) return '';
+  const link = (x) => (es ? `<a href="es/product/${x.slug}/">${nameEs(x)} ${x.mg}</a>`
+    : `<a href="product/${x.slug}/">${x.name} ${x.mg}</a>`);
+  return `${es ? 'Disponible ahora' : 'Available now'}: ${sib.map(link).join(es ? ' y ' : ' and ')}`;
+}
+/* Resultado de laboratorio en una variante que no lleva ficha técnica (tesamorelina
+   20 mg tiene análisis y la ficha larga vive en la de 10 mg). */
+function labBlock(p, es) {
+  if (!presInName(p) || (es ? FICHA_ES : FICHA_EN)[p.slug]) return '';
+  const note = es ? labNoteEs(p) : labNoteEn(p);
+  if (!note) return '';
+  const main = PRODUCTS.find((x) => x.name === p.name && (es ? FICHA_ES : FICHA_EN)[x.slug]);
+  const more = !main ? '' : (es
+    ? `<p>La secuencia, la masa esperada y qué revisar en el certificado están en la <a href="es/product/${main.slug}/">ficha técnica de ${nameEs(main)}</a>.</p>`
+    : `<p>The sequence, the expected mass and what to check on the certificate are on the <a href="product/${main.slug}/">${nameEnFull(main)} technical data page</a>.</p>`);
+  return `<div class="pd-panama pd-extra"><h2>${es ? `Análisis independiente de ${nameEs(p)} ${p.mg}` : `Independent lab test of ${nameEnFull(p)} ${p.mg}`}</h2>${note}
+${more}</div>`;
+}
 /* Enlace a las otras presentaciones, en las fichas que no llevan tabla de precios
    (la tabla ya las enlaza): cada variante apunta a la principal con su nombre. */
 function siblingsLine(p, es) {
@@ -790,6 +815,8 @@ const FICHA_ES = {
       'en la tirosina 1. Esa modificación la hace resistente a la enzima dipeptidil peptidasa IV y frenó su ' +
       'degradación en plasma in vitro frente a la GHRH natural. El mismo trabajo la caracterizó en rata, ' +
       'perro y cerdo.',
+    // «tesamorelina precio panama» es su consulta principal (puesto 1 el 22-dic-2026).
+    priceTable: true,
     refs: [
       ['Ferdinandi ES, Brazeau P, High K, et al. Non-clinical pharmacology and safety evaluation of TH9507, a human growth hormone-releasing factor analogue. Basic Clin Pharmacol Toxicol. 2007;100(1):49-58.', 'https://doi.org/10.1111/j.1742-7843.2007.00008.x'],
     ],
@@ -1400,6 +1427,20 @@ function labNoteEs(p) {
   return `
 <p>El lote vigente de ${nameEs(p)} ${p.mg}, ${b.code}, lo analizó ${b.lab}, un laboratorio independiente, el ${fechaEs(b.date)}: ${b.purity} de pureza${b.content ? ` y ${b.content} de contenido medido en el vial` : ''}. El resultado se confirma en <a href="${LAB_VERIFY}" rel="noopener" target="_blank">el sitio del laboratorio</a> con la clave ${b.labKey}, y el <a href="${b.coa}">certificado completo</a> está publicado.</p>`;
 }
+/* Respuesta del FAQ «¿tiene análisis?» cuando el lote vigente tiene resultado publicado:
+   la cifra del certificado, no la especificación genérica del 99 % (tesamorelina 20 mg
+   midió 97.851 % y el FAQ seguía diciendo 99 %). Solo en las fichas de presInName. */
+function labFaq(p, es) {
+  const b = presInName(p) && batchFor(p.slug, p.mg);
+  if (!b || !b.lab || !b.purity) return '';
+  return es
+    ? `Sí. El lote vigente, ${b.code}, lo analizó ${b.lab}, un laboratorio independiente, el ${fechaEs(b.date)}: ` +
+      `${b.purity} de pureza${b.content ? ` y ${b.content} de contenido medido en el vial` : ''}. El certificado está ` +
+      'publicado en esta ficha y el número de lote de cualquier vial se puede comprobar en https://codexresearchlab.com/verify/.'
+    : `Yes. The current batch, ${b.code}, was tested by ${b.lab}, an independent laboratory, on ${b.date}: ` +
+      `${b.purity} purity${b.content ? ` and ${b.content} measured content per vial` : ''}. The certificate is ` +
+      'published on this page and any vial\'s batch number can be checked at https://codexresearchlab.com/verify/.';
+}
 function labNoteEn(p) {
   const b = batchFor(p.slug, p.mg);
   if (!b || !b.lab || !b.purity) return '';
@@ -1440,6 +1481,38 @@ const FICHA_EN = {
         a: 'Only the amount per vial. It is the same compound, with the same formula and the same analysis per batch.' },
     ],
   },
+  'tesamorelin': {
+    rows: [
+      ['Sequence', 'Hexenoyl-YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2'],
+      ['Length', '44 amino acids (human GHRH 1-44), amidated C-terminus'],
+      ['Modification', 'trans-3-Hexenoyl group attached to tyrosine 1'],
+      ['Monoisotopic mass', '5132.72'],
+      ['Development code', 'TH9507'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'Tesamorelin has a molecular weight above 5,000 g/mol, so mass spectrometry does not give a single ' +
+      'ion: it gives multiply charged ions that are converted into a deconvoluted mass, near 5,133 ' +
+      '(monoisotopic) or 5,136 (average). The certificate should say which of the two it reports. In a peptide ' +
+      'of 44 amino acids the usual impurities are sequences one amino acid short, which weigh only slightly ' +
+      'less, so HPLC purity has to be read alongside the mass.',
+    lit: 'Tesamorelin was developed at Theratechnologies under the code TH9507. Its reference non-clinical ' +
+      'study, published in 2007, describes it as human GHRH 1-44 with a trans-3-hexenoyl group on tyrosine 1. ' +
+      'That modification makes it resistant to the enzyme dipeptidyl peptidase IV and slowed its degradation ' +
+      'in plasma in vitro compared with natural GHRH. The same work characterized it in rat, dog and pig.',
+    refs: [
+      ['Ferdinandi ES, Brazeau P, High K, et al. Non-clinical pharmacology and safety evaluation of TH9507, a human growth hormone-releasing factor analogue. Basic Clin Pharmacol Toxicol. 2007;100(1):49-58.', 'https://doi.org/10.1111/j.1742-7843.2007.00008.x'],
+    ],
+    priceTable: true,
+    faq: [
+      { q: 'How does tesamorelin differ from natural GHRH?',
+        a: 'The sequence is the same, the 44 amino acids of human GHRH. Tesamorelin adds a trans-3-hexenoyl ' +
+           'group on tyrosine 1, which in the reference study made it resistant to dipeptidyl peptidase IV.' },
+      { q: 'Are tesamorelin and CJC-1295 without DAC the same?',
+        a: 'No. Both are GHRH analogs, but tesamorelin keeps all 44 amino acids and adds a group on tyrosine 1, ' +
+           'while CJC-1295 without DAC uses only the first 29 with four substitutions. Each has its own page ' +
+           'in the catalog.' },
+    ],
+  },
 };
 
 function priceTableEn(p) {
@@ -1461,16 +1534,18 @@ the ${packEn(lo.z)} of ${lo.x.mg}, at ${usd(lo.mg)} per mg.</p>
 <thead><tr><th>Presentation</th>${labels.map((l) => `<th>${l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
 </table></div>
-<p>Packs are discounted from the single-vial price: ${saves.join(', ')}. Prices are in U.S. dollars. Shipping
+<p>Packs are discounted from the single-vial price: ${saves.join(', ')}. Prices are in U.S. dollars. ${noUsShipping(p)
+    ? `Shipping is $${pa.flat} in Panama and free on orders over $${pa.freeThreshold}.`
+    : `Shipping
 is $${us.flat} in the United States (free on orders over $${us.freeThreshold}) and $${pa.flat} in Panama (free
-over $${pa.freeThreshold}).${out.length ? ` ${out.join(' and ')} is out of stock for now.` : ''}</p>`;
+over $${pa.freeThreshold}).`}${out.length ? ` ${out.join(' and ')} is out of stock for now.` : ''}</p>`;
 }
 
 function fichaExtraEn(p) {
   const f = FICHA_EN[p.slug];
   if (!f) return '';
   const n = nameEnFull(p);
-  const compound = altNamesEn(p)[0] ? altNamesEn(p)[0].toLowerCase() : p.name;
+  const compound = altNamesEn(p)[0] ? altNamesEn(p)[0].toLowerCase() : (/^[A-Z][a-z]+$/.test(p.name) ? p.name.toLowerCase() : p.name);
   const row = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const rows = [...(altNamesEn(p).length ? [['Also known as', altNamesEn(p).join(', ')]] : []), ...f.rows];
   const batch = batchFor(p.slug, p.mg);
@@ -1484,7 +1559,10 @@ function fichaExtraEn(p) {
 <li>HPLC purity is reported as the percentage of the main peak. Our purchase specification is 99% or higher.</li>
 </ol>
 <p>The full list of what a certificate should carry is in the <a href="tools/coa-checklist/">COA checklist</a>.</p>
-${f.priceTable ? priceTableEn(p) : ''}`;
+${f.priceTable ? priceTableEn(p) : ''}
+${f.lit ? `<h2>${p.name === nameEnFull(p) ? p.name : altNamesEn(p)[0]} in the scientific literature</h2>
+<p>${f.lit}</p>
+<ol class="pd-refs">${f.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">View publication</a></li>`).join('')}</ol>` : ''}`;
 }
 
 /* Envío y pagos: un solo origen para el FAQ de producto, pricing.md y llms-full.txt. */
@@ -1545,7 +1623,7 @@ function productFaq(p) {
              `${vialsOf(p.sizes[p.sizes.length - 1])}-vial pack to ${usd(perMg(p, p.sizes[p.sizes.length - 1]))}.`
            : '') },
     { q: `Is ${p.name} tested, and do you provide a certificate of analysis?`,
-      a: 'Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of ' +
+      a: labFaq(p, false) || 'Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of ' +
          'analysis is available on request, before you order if you want to see it first, and any ' +
          'vial\'s batch number can be checked at https://codexresearchlab.com/verify/.' },
     { q: `How is ${p.name} shipped and how long does delivery take?`, a: shippingLineFor(p) },
@@ -1617,7 +1695,7 @@ function productFaqEs(p) {
            : '') },
     where,
     { q: `¿${name} tiene análisis de laboratorio? ¿Entregan certificado?`,
-      a: 'Sí. Cada lote se analiza al 99% de pureza por HPLC y espectrometría de masas. El certificado de ' +
+      a: labFaq(p, true) || 'Sí. Cada lote se analiza al 99% de pureza por HPLC y espectrometría de masas. El certificado de ' +
          'análisis está disponible si lo pides, también antes de comprar, y el número de lote de cualquier ' +
          'vial se puede comprobar en https://codexresearchlab.com/verify/.' },
     { q: `¿Cómo se envía ${name} y cuánto tarda la entrega?`, a: SHIPPING_LINE_ES },
@@ -1673,5 +1751,5 @@ const AREAS = [
 
 window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE,
   STOCK_BY_COUNTRY, applyStock, setStock,
-  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
+  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
   faqs, overview };

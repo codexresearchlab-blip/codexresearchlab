@@ -63,7 +63,7 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 
 **How much does GLP3-R 10 mg cost?** Single vial: $150.00 USD. Pack · 3 vials: $414.00 USD. Pack · 5 vials: $637.50 USD. Pack · 10 vials: $1125.00 USD. Prices are in USD. Per milligram, the single vial comes to $15.00 and the 10-vial pack to $11.25.
 
-**Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+**Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Oct 2, 2026: 99.777% purity and 10.33 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
 ## GLP3-R (retatrutide)
 
@@ -294,7 +294,7 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 
 **What is Tesamorelin?** Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44) carrying an N-terminal trans-3-hexenoyl group. It is studied in models of GHRH receptor signaling and growth hormone regulation. It is supplied as a lyophilized 10 mg vial for laboratory research use only.
 
-**How much does Tesamorelin cost?** Single vial: $164.00 USD. Pack · 3 vials: $452.64 USD. Pack · 5 vials: $697.00 USD. Pack · 10 vials: $1230.00 USD. Prices are in USD. This presentation is currently out of stock.
+**How much does Tesamorelin 10 mg cost?** Single vial: $164.00 USD. Pack · 3 vials: $452.64 USD. Pack · 5 vials: $697.00 USD. Pack · 10 vials: $1230.00 USD. Prices are in USD. This presentation is currently out of stock. Per milligram, the single vial comes to $16.40 and the 10-vial pack to $12.30.
 
 **Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
@@ -317,9 +317,9 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 
 **What is Tesamorelin?** Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44) carrying an N-terminal trans-3-hexenoyl group. It is studied in models of GHRH receptor signaling and growth hormone regulation. It is supplied as a lyophilized 20 mg vial for laboratory research use only.
 
-**How much does Tesamorelin cost?** Single vial: $279.00 USD. Pack · 3 vials: $770.04 USD. Pack · 5 vials: $1185.75 USD. Pack · 10 vials: $2092.50 USD. Prices are in USD.
+**How much does Tesamorelin 20 mg cost?** Single vial: $279.00 USD. Pack · 3 vials: $770.04 USD. Pack · 5 vials: $1185.75 USD. Pack · 10 vials: $2092.50 USD. Prices are in USD.
 
-**Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+**Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 97.851% purity and 20.15 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
 ## CJC-1295 no DAC
 

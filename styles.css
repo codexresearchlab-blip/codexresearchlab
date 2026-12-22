@@ -118,7 +118,8 @@ html.js #productMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s
   padding: .55rem 0;
   text-align: center;
 }
-.announce a { color: #c9ccd2; font-weight: 600; }
+/* nowrap: en tablet el teléfono se partía («+507 6774-» / «9282»). */
+.announce a { color: #c9ccd2; font-weight: 600; white-space: nowrap; }
 
 /* ---------- Header ---------- */
 .header {
@@ -735,7 +736,10 @@ html.rgate-open, html.rgate-open body { overflow: hidden; }
 .page-head.catalog-hero { padding: 1.2rem 0 1.4rem; border-bottom: 0; background: none; }
 .catalog-hero-card { position: relative; overflow: hidden; width: min(1360px, calc(100% - 2 * clamp(16px, 3vw, 40px)));
   margin-inline: auto; border-radius: 28px; background: #dfdedd;
-  height: clamp(440px, 66vh, 620px); display: flex; align-items: center; }
+  /* El alto no pasa de 40vw: con la tarjeta más alta que eso el video (2:1) se
+     recorta por la izquierda y los viales se corren debajo del texto (pasaba
+     en tablet y en ventanas estrechas y altas). */
+  height: clamp(300px, min(66vh, 40vw), 620px); display: flex; align-items: center; }
 .catalog-hero-video { position: absolute; top: 0; right: 0; width: 84%; height: 100%; object-fit: cover; object-position: right center;
   /* el borde izquierdo se funde con el fondo de la tarjeta (mismo gris que el render) */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
@@ -745,6 +749,13 @@ html.rgate-open, html.rgate-open body { overflow: hidden; }
 .catalog-hero-text { position: relative; z-index: 1; max-width: 500px; padding-inline: clamp(1.6rem, 5vw, 4.5rem); }
 .catalog-hero-text h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.02; margin-top: 0; }
 .catalog-hero-text p { color: #4b4f57; }
+/* Entre móvil y escritorio el primer vial empieza al 41% de la tarjeta: el texto
+   se queda en el 38% y baja un punto de cuerpo para caber sin tocarlo. */
+@media (min-width: 721px) and (max-width: 1200px) {
+  .catalog-hero-text { max-width: 38%; padding-inline: clamp(1.6rem, 4vw, 3rem) 0; }
+  .catalog-hero-text h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+  .catalog-hero-text p { font-size: .92rem; }
+}
 @media (max-width: 720px) {
   .catalog-hero-card { display: block; height: auto; border-radius: 20px; }
   .catalog-hero-video { position: static; display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-position: right center; -webkit-mask-image: none; mask-image: none; }
@@ -1412,6 +1423,7 @@ s.was, .pd-price-was {
 .article-body a:hover { color: var(--ink); }
 .article-body .cite { font-size: .82rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .article-body .cite:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 640px) { .article-body .cite { white-space: normal; overflow-wrap: anywhere; } }
 
 .article-faq { margin-top: 2.6rem; }
 .article-faq h2, .article-refs h2 { font-size: 1.4rem; letter-spacing: -.02em; margin-bottom: 1.1rem; }
@@ -1522,7 +1534,11 @@ s.was, .pd-price-was {
   .blog-grid { grid-template-columns: 1fr; }
   /* Dos tarjetas por fila: a una columna la portada medía 13.000 px. */
   .products-grid, .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
-  .product-info { padding: .85rem .75rem 1rem; }
+  /* La tarjeta ya no tiene caja (2026-10-18): el texto va alineado con la foto,
+     como en escritorio. Con el margen lateral de antes el botón quedaba tan
+     estrecho que «Agregar al carrito» se partía en dos líneas. */
+  .product-info { padding: .85rem .1rem 1rem; }
+  .add-btn { padding-left: .5rem; padding-right: .5rem; }
   /* El CAS no se trunca ni se parte: es un dato, no un adorno. */
   .product-info .mono-tag { letter-spacing: 0; }
   .product-cta { gap: .3rem; }
@@ -1690,6 +1706,32 @@ s.was, .pd-price-was {
 .legal-doc ul { margin: 0 0 1.2rem 1.1rem; padding: 0; }
 .legal-doc li { line-height: 1.7; margin-bottom: .35rem; color: var(--muted); }
 .legal-doc a { color: var(--accent); text-decoration: underline; }
+
+
+/* ---------- Texto corrido fuera del blog (.prose) ----------
+   /verify/, el texto del catálogo y la landing de Panamá llevan párrafos,
+   listas y subtítulos sueltos dentro de un .container, y el reset global los
+   dejaba pegados unos a otros (margen 0) y con las viñetas fuera de la caja.
+   Mismo ritmo que .article-body para que se lea como el resto del sitio. */
+.prose > * { max-width: 760px; }
+.prose > .lab-results, .prose > .products-grid { max-width: none; }
+.prose h2 { font-size: 1.5rem; letter-spacing: -.02em; margin: 2.4rem 0 .8rem; }
+.prose h3 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
+.prose > :first-child { margin-top: 0; }
+.prose p { color: #3a3f48; line-height: 1.75; margin-bottom: 1.1rem; }
+.prose ul, .prose ol { margin: 0 0 1.2rem 1.2rem; color: #3a3f48; line-height: 1.7; }
+.prose li { margin-bottom: .45rem; padding-left: .2rem; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose a:hover { color: var(--ink); }
+.prose > :last-child { margin-bottom: 0; }
+.prose .faq-item { padding: 1.1rem 1.4rem; }
+.prose .faq-item h3 { font-size: .98rem; margin: 0 0 .35rem; }
+.prose .faq-item p { color: var(--muted); font-size: .92rem; line-height: 1.6; margin: 0; }
+/* Página hecha sólo de bloques de texto: cada <section> traía 5,5rem arriba y
+   abajo y entre dos párrafos quedaban 11rem de aire. */
+.prose-page .section { padding: 0 0 3rem; }
+.prose-page .page-head + .section { padding-top: 3rem; }
+.prose-page .section:last-child { padding-bottom: 5rem; }
 
 
 /* ---------- Foco de teclado visible (WCAG 2.4.11) ----------
@@ -2003,6 +2045,9 @@ a, button, input, select, textarea, label, summary,
 @media (min-width: 720px) {
   .article-body table, .lab-results table, .pd-pricetable table { display: table; white-space: normal; }
 }
+/* Con siete columnas la tabla de /verify/ pide más ancho que su columna de
+   760 px (más aún en español): se desliza dentro de su caja, no la página. */
+.lab-results { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* ---------- Herramientas (/tools/) ----------
    Reutilizan la caja de .verify-form: es el mismo gesto (escribir algo y

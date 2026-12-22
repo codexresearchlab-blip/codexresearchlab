@@ -21,7 +21,7 @@ const PRODUCTS = [
     research: ['GIP signaling', 'GLP-1 signaling', 'Glucose regulation', 'Metabolism'],
   },
   {
-    slug: 'retatrutide', name: 'GLP3-R', alias: 'retatrutide', nameEs: 'Retatrutide', altEs: ['Retatrutida', 'GLP3-R'], cas: '', tag: 'Research use only',
+    slug: 'retatrutide', name: 'GLP3-R', alias: 'retatrutide', nameEs: 'Retatrutide', altEs: ['Retatrutida', 'GLP3-R'], altEn: ['Retatrutide'], cas: '', tag: 'Research use only',
     mg: '10 mg', from: 150, formula: 'C221H342N46O68', weight: '4731.4 g/mol', pubchem: 'N/A',
     photo: 'assets/products/retatrutide.jpg',
     photo2: 'assets/products/retatrutide-2.jpg',
@@ -37,7 +37,7 @@ const PRODUCTS = [
     research: ['GIP signaling', 'GLP-1 signaling', 'Glucagon signaling', 'Metabolism'],
   },
   {
-    slug: 'retatrutide-20mg', name: 'GLP3-R', alias: 'retatrutide', nameEs: 'Retatrutide', altEs: ['Retatrutida', 'GLP3-R'], cas: '', tag: 'Research use only',
+    slug: 'retatrutide-20mg', name: 'GLP3-R', alias: 'retatrutide', nameEs: 'Retatrutide', altEs: ['Retatrutida', 'GLP3-R'], altEn: ['Retatrutide'], cas: '', tag: 'Research use only',
     mg: '20 mg', from: 194, formula: 'C221H342N46O68', weight: '4731.4 g/mol', pubchem: 'N/A',
     photo: 'assets/products/retatrutide-20mg.jpg', outOfStock: true,
     photo2: 'assets/products/retatrutide-20mg-2.jpg',
@@ -53,7 +53,7 @@ const PRODUCTS = [
     research: ['GIP signaling', 'GLP-1 signaling', 'Glucagon signaling', 'Metabolism'],
   },
   {
-    slug: 'retatrutide-30mg', name: 'GLP3-R', alias: 'retatrutide', nameEs: 'Retatrutide', altEs: ['Retatrutida', 'GLP3-R'], cas: '', tag: 'Research use only',
+    slug: 'retatrutide-30mg', name: 'GLP3-R', alias: 'retatrutide', nameEs: 'Retatrutide', altEs: ['Retatrutida', 'GLP3-R'], altEn: ['Retatrutide'], cas: '', tag: 'Research use only',
     mg: '30 mg', from: 214, formula: 'C221H342N46O68', weight: '4731.4 g/mol', pubchem: 'N/A',
     photo: 'assets/products/retatrutide-30mg.jpg',
     photo2: 'assets/products/retatrutide-30mg-2.jpg',
@@ -613,6 +613,34 @@ const nameEs = (p) => p.nameEs || p.name;
 // Panamá por el compuesto («tirzepatida», «retatrutide») y la tienda los vende como
 // GLP2-T / GLP3-R; nombrarlos en la ficha ES lo decidió el dueño el 2026-10-18.
 const altNamesEs = (p) => p.altEs || (p.nameEs && p.nameEs !== p.name && !/^bac-water/.test(p.slug) ? [p.name] : []);
+/* El compuesto también en la ficha en inglés (decisión del dueño, 2026-12-22): en
+   EE. UU. se busca «retatrutide 10mg» y todo lo que sale en «glp3-r 10mg» lleva las dos
+   palabras. `altEn` lo fija por producto; el carrito, el catálogo y los pedidos siguen
+   con `p.name`. */
+const altNamesEn = (p) => p.altEn || [];
+const nameEnFull = (p) => (altNamesEn(p).length ? `${p.name} (${altNamesEn(p)[0]})` : p.name);
+/* Fichas que llevan la presentación junto al nombre en el H1, el título y la pregunta
+   de precio. Las tres de retatrutide compartían «Retatrutide en Panamá» / «GLP3-R» y
+   Search Console repartía la misma demanda entre ellas (auditoría 16-dic-2026, M2).
+   GHK-Cu, tesamorelina y el agua tienen el mismo caso: para extenderlo basta con
+   añadirlos aquí. Lo usan build-seo.js y product.js: un solo H1 para los dos. */
+const PRES_IN_NAME = /^retatrutide/;
+const presInName = (p) => PRES_IN_NAME.test(p.slug);
+const h1Es = (p) => (presInName(p) ? `${nameEs(p)} ${p.mg} en Panamá` : `${nameEs(p)} en Panamá`);
+const h1En = (p) => (presInName(p) ? `${nameEnFull(p)} ${p.mg}` : nameEnFull(p));
+/* Enlace a las otras presentaciones, en las fichas que no llevan tabla de precios
+   (la tabla ya las enlaza): cada variante apunta a la principal con su nombre. */
+function siblingsLine(p, es) {
+  if (!presInName(p)) return '';
+  const F = es ? FICHA_ES : FICHA_EN;
+  if (F[p.slug] && F[p.slug].priceTable) return '';
+  const sib = PRODUCTS.filter((x) => x.name === p.name && x.slug !== p.slug);
+  if (!sib.length) return '';
+  const link = (x) => (es
+    ? `<a href="es/product/${x.slug}/">${nameEs(x)} ${x.mg}</a>${x.outOfStock ? ' (agotado)' : ''}`
+    : `<a href="product/${x.slug}/">${nameEnFull(x)} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}`);
+  return `<p class="pd-siblings">${es ? 'Otras presentaciones' : 'Other presentations'}: ${sib.map(link).join(es ? ' y ' : ' and ')}.</p>`;
+}
 function panamaBlockEs(p) {
   const n = nameEs(p);
   const from = Math.min(...p.sizes.map((z) => z.price)).toFixed(2);
@@ -830,6 +858,13 @@ const FICHA_ES = {
     // Tabla de precio por presentación, pack y mg en vez de la lista de presentaciones:
     // «retatrutide precio» es su consulta con volumen en Panamá (posición 16, 18-nov-2026).
     priceTable: true,
+    // La calculadora del sitio solo admite los 20 aminoácidos estándar y rechaza Aib:
+    // el paso genérico («calcúlala desde la secuencia») mandaba a una herramienta que
+    // no puede con este compuesto.
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: cerca de 4.728,5 ' +
+      '(monoisotópica) o 4.731,4 (promedio). Retatrutide lleva tres aminoácidos no estándar y una cadena ' +
+      'lipídica, así que una calculadora de los 20 aminoácidos habituales no reproduce esa masa: se compara ' +
+      'con la de esta ficha.',
     // Sin `lit` ni `refs` a propósito: la única referencia verificada (Coskun 2022) lleva
     // «weight loss» en el título, y en una ficha que vende GLP3-R eso insinúa uso humano.
     lit: '',
@@ -1339,7 +1374,7 @@ function fichaExtraEs(p) {
   return `<h2>Ficha técnica de ${n}</h2>
 <dl class="pd-specs pd-tech">${rows.map(row).join('')}</dl>
 <h2>Qué revisar en el certificado de ${n}</h2>
-<p>${f.coa}</p>
+<p>${f.coa}</p>${labNoteEs(p)}
 <ol>
 <li>El número de lote del certificado es el mismo que trae impreso el vial${batch ? ` (el vigente es ${batch.code})` : ''}. Se comprueba en la <a href="es/verify/">página de verificación</a>.</li>
 <li>${f.massStep || 'La identidad por espectrometría de masas coincide con la masa esperada. Puedes calcularla desde la secuencia con la <a href="es/tools/peptide-molecular-weight/">calculadora de peso molecular</a>.'}</li>
@@ -1351,6 +1386,105 @@ ${f.priceTable ? priceTableEs(p, n) : `<h2>Presentaciones de ${n} en Panamá</h2
 ${f.lit ? `<h2>${n} en la literatura científica</h2>
 <p>${f.lit}</p>
 <ol class="pd-refs">${f.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">Ver publicación</a></li>`).join('')}</ol>` : ''}`;
+}
+
+/* Resultado del laboratorio independiente del lote vigente, contado en la sección del
+   certificado. Solo cifras copiadas del certificado (BATCHES); sin él no pinta nada. */
+const LAB_VERIFY = 'https://janoshik.com/verify/';
+const MES_ES = { Jan: 'enero', Feb: 'febrero', Mar: 'marzo', Apr: 'abril', May: 'mayo', Jun: 'junio',
+  Jul: 'julio', Aug: 'agosto', Sep: 'septiembre', Oct: 'octubre', Nov: 'noviembre', Dec: 'diciembre' };
+const fechaEs = (d) => { const m = /^(\w{3}) (\d+), (\d{4})$/.exec(d); return m && MES_ES[m[1]] ? `${+m[2]} de ${MES_ES[m[1]]} de ${m[3]}` : d; };
+function labNoteEs(p) {
+  const b = presInName(p) && batchFor(p.slug, p.mg);
+  if (!b || !b.lab || !b.purity) return '';
+  return `
+<p>El lote vigente de ${nameEs(p)} ${p.mg}, ${b.code}, lo analizó ${b.lab}, un laboratorio independiente, el ${fechaEs(b.date)}: ${b.purity} de pureza${b.content ? ` y ${b.content} de contenido medido en el vial` : ''}. El resultado se confirma en <a href="${LAB_VERIFY}" rel="noopener" target="_blank">el sitio del laboratorio</a> con la clave ${b.labKey}, y el <a href="${b.coa}">certificado completo</a> está publicado.</p>`;
+}
+function labNoteEn(p) {
+  const b = batchFor(p.slug, p.mg);
+  if (!b || !b.lab || !b.purity) return '';
+  return `
+<p>The current batch of ${p.name} ${p.mg}, ${b.code}, was tested by ${b.lab}, an independent laboratory, on ${b.date}: ${b.purity} purity${b.content ? ` and ${b.content} measured content per vial` : ''}. The result can be confirmed on <a href="${LAB_VERIFY}" rel="noopener" target="_blank">the laboratory's site</a> with the key ${b.labKey}, and the <a href="${b.coa}">full certificate</a> is published.</p>`;
+}
+
+/* Ficha EN ampliada (SEO EE. UU., 2026-12-22). Mismo criterio que FICHA_ES y los mismos
+   datos, ya verificados allí: nada de efectos, usos ni dosis. Solo la ficha principal. */
+const FICHA_EN = {
+  'retatrutide': {
+    rows: [
+      ['Sequence', 'Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)'],
+      ['Length', '39 amino acids, amidated C-terminus'],
+      ['Modifications', 'Aib at positions 2 and 20, α-methyl-L-leucine at 13; Lys17 linked to eicosanedioic acid (C20) through γ-Glu and one AEEA unit'],
+      ['Monoisotopic mass', '4728.47'],
+      ['Development code', 'LY3437943'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'Retatrutide weighs about 4,731 g/mol. Mass spectrometry shows multiply charged ions ' +
+      '(for example [M+3H]3+ near 1,578 and [M+4H]4+ near 1,184) and a deconvoluted mass near 4,728.5 ' +
+      '(monoisotopic) or 4,731.4 (average). A certificate that reports a mass near 4,813 is describing ' +
+      'tirzepatide, not retatrutide. The usual impurities are sequences one amino acid short and the peptide ' +
+      'without its lipid chain, which weighs about 598 less, so HPLC purity matters as much as the mass.',
+    massStep: 'Identity by mass spectrometry matches the expected mass: near 4,728.5 (monoisotopic) or 4,731.4 ' +
+      '(average). Retatrutide carries three non-standard amino acids and a lipid chain, so a calculator built on ' +
+      'the 20 standard amino acids does not reproduce that mass. Compare it with the figure on this page.',
+    priceTable: true,
+    faq: [
+      { q: 'Are GLP3-R and retatrutide the same?',
+        a: 'Yes. GLP3-R is the name this catalog uses for retatrutide (development code LY3437943). ' +
+           'Its formula is C221H342N46O68 and its molecular weight is about 4,731 g/mol.' },
+      { q: 'What is the sequence of retatrutide?',
+        a: 'Y-Aib-QGTFTSDYSI-αMeL-LDKKAQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2: 39 amino acids, three of them ' +
+           'non-standard (two Aib and one α-methyl-leucine), with lysine 17 linked to a C20 fatty acid and an ' +
+           'amidated C-terminus.' },
+      { q: 'What is the difference between GLP3-R 10 mg, 20 mg and 30 mg?',
+        a: 'Only the amount per vial. It is the same compound, with the same formula and the same analysis per batch.' },
+    ],
+  },
+};
+
+function priceTableEn(p) {
+  const n = nameEnFull(p);
+  const pres = PRODUCTS.filter((x) => x.name === p.name);
+  const labels = pres[0].sizes.map((z) => z.label);
+  const cells = pres.flatMap((x) => x.sizes.map((z) => ({ x, z, mg: perMg(x, z) })));
+  const lo = cells.reduce((a, b) => (b.mg < a.mg ? b : a));
+  const single = cells.find((c) => c.x.slug === p.slug && vialsOf(c.z) === 1);
+  const packEn = (z) => `${vialsOf(z)}-vial pack`;
+  const saves = pres[0].sizes.filter((z) => z.save).map((z) => `${z.save} on the ${packEn(z)}`);
+  const out = pres.filter((x) => x.outOfStock).map((x) => `${p.name} ${x.mg}`);
+  const us = COUNTRIES.US.shipping; const pa = COUNTRIES.PA.shipping;
+  return `<h2>${n} price per vial and per milligram</h2>
+<p>The price of ${p.name} depends on the amount per vial and on how many vials are ordered together. A single
+${p.mg} vial is ${usd(single.z.price)}, or ${usd(single.mg)} per milligram. The lowest price per milligram is
+the ${packEn(lo.z)} of ${lo.x.mg}, at ${usd(lo.mg)} per mg.</p>
+<div class="pd-pricetable"><table>
+<thead><tr><th>Presentation</th>${labels.map((l) => `<th>${l}</th>`).join('')}</tr></thead>
+<tbody>${pres.map((x) => `<tr><td><a href="product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
+</table></div>
+<p>Packs are discounted from the single-vial price: ${saves.join(', ')}. Prices are in U.S. dollars. Shipping
+is $${us.flat} in the United States (free on orders over $${us.freeThreshold}) and $${pa.flat} in Panama (free
+over $${pa.freeThreshold}).${out.length ? ` ${out.join(' and ')} is out of stock for now.` : ''}</p>`;
+}
+
+function fichaExtraEn(p) {
+  const f = FICHA_EN[p.slug];
+  if (!f) return '';
+  const n = nameEnFull(p);
+  const compound = altNamesEn(p)[0] ? altNamesEn(p)[0].toLowerCase() : p.name;
+  const row = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const rows = [...(altNamesEn(p).length ? [['Also known as', altNamesEn(p).join(', ')]] : []), ...f.rows];
+  const batch = batchFor(p.slug, p.mg);
+  return `<h2>${n} technical data</h2>
+<dl class="pd-specs pd-tech">${rows.map(row).join('')}</dl>
+<h2>What to check on a ${compound} certificate of analysis</h2>
+<p>${f.coa}</p>${labNoteEn(p)}
+<ol>
+<li>The batch number on the certificate is the one printed on the vial${batch ? ` (the current one is ${batch.code})` : ''}. You can look it up on the <a href="verify/">verification page</a>.</li>
+<li>${f.massStep || 'Identity by mass spectrometry matches the expected mass. You can calculate it from the sequence with the <a href="tools/peptide-molecular-weight/">molecular weight calculator</a>.'}</li>
+<li>HPLC purity is reported as the percentage of the main peak. Our purchase specification is 99% or higher.</li>
+</ol>
+<p>The full list of what a certificate should carry is in the <a href="tools/coa-checklist/">COA checklist</a>.</p>
+${f.priceTable ? priceTableEn(p) : ''}`;
 }
 
 /* Envío y pagos: un solo origen para el FAQ de producto, pricing.md y llms-full.txt. */
@@ -1402,9 +1536,14 @@ function productFaq(p) {
   }
   return [
     { q: `What is ${p.name}?`,
-      a: `${p.overview} It is supplied as a lyophilized ${p.mg} vial for laboratory research use only.` },
-    { q: `How much does ${p.name} cost?`,
-      a: `${list}. Prices are in USD${p.outOfStock ? '. This presentation is currently out of stock' : ''}.` },
+      a: `${p.overview} It is supplied as a lyophilized ${p.mg} vial for laboratory research use only.` +
+         (altNamesEn(p).length ? ` Also known as ${altNamesEn(p).join(' or ')}.` : '') },
+    { q: `How much does ${p.name}${presInName(p) ? ` ${p.mg}` : ''} cost?`,
+      a: `${list}. Prices are in USD${p.outOfStock ? '. This presentation is currently out of stock' : ''}.` +
+         (FICHA_EN[p.slug] && FICHA_EN[p.slug].priceTable
+           ? ` Per milligram, the single vial comes to ${usd(perMg(p, p.sizes[0]))} and the ` +
+             `${vialsOf(p.sizes[p.sizes.length - 1])}-vial pack to ${usd(perMg(p, p.sizes[p.sizes.length - 1]))}.`
+           : '') },
     { q: `Is ${p.name} tested, and do you provide a certificate of analysis?`,
       a: 'Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of ' +
          'analysis is available on request, before you order if you want to see it first, and any ' +
@@ -1416,6 +1555,8 @@ function productFaq(p) {
     { q: `Is ${p.name} intended for human use?`,
       a: `No. ${p.name} is sold strictly for laboratory research and development. It is not for human ` +
          'or animal consumption and is not intended to diagnose, treat, cure or prevent any disease.' },
+    // Preguntas propias del compuesto (FICHA_EN): van en el HTML, al hidratar y en el FAQPage.
+    ...((FICHA_EN[p.slug] && FICHA_EN[p.slug].faq) || []),
     who,
   ];
 }
@@ -1467,7 +1608,7 @@ function productFaqEs(p) {
     { q: `¿Qué es ${name}?`,
       a: `${p.overviewEs || p.overview} Se suministra como vial liofilizado de ${p.mg}, solo para uso en investigación de laboratorio.` +
          (alt.length ? ` También se escribe ${alt.join(' o ')}.` : '') },
-    { q: `¿Cuánto cuesta ${name} en Panamá?`,
+    { q: `¿Cuánto cuesta ${name}${presInName(p) ? ` ${p.mg}` : ''} en Panamá?`,
       a: `${list}. Precios en dólares${p.outOfStock ? '. Esta presentación está agotada por ahora' : ''}.` +
          (FICHA_ES[p.slug] && FICHA_ES[p.slug].priceTable
            ? ` Por miligramo, el vial individual sale a ${usd(perMg(p, p.sizes[0]))} y el ` +
@@ -1532,5 +1673,5 @@ const AREAS = [
 
 window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE,
   STOCK_BY_COUNTRY, applyStock, setStock,
-  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, panamaBlockEs, fichaExtraEs, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
+  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
   faqs, overview };

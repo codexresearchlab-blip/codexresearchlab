@@ -1976,6 +1976,7 @@ a, button, input, select, textarea, label, summary,
 .pd-panama p + p { margin-top: .7rem; }
 /* Ficha ES ampliada: ficha técnica, certificado, presentaciones y literatura. */
 .pd-extra h2 { margin-top: 2rem; }
+.pd-siblings { margin-top: 1.4rem; }
 .pd-extra ol, .pd-extra ul { margin: .7rem 0 0 1.2rem; display: grid; gap: .4rem; }
 .pd-extra ol + p, .pd-extra ul + p { margin-top: .7rem; }
 .pd-tech { margin-top: .4rem; }

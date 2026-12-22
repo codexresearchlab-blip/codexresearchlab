@@ -184,7 +184,7 @@
         <!-- Buy -->
         <div class="pd-buy">
           <span class="mono-tag">${T(p.tag)}</span>
-          <h1>${esPage ? `${pName} en Panamá` : p.name}</h1>
+          <h1>${esPage ? window.REA.h1Es(p) : window.REA.h1En(p)}</h1>
           <p class="pd-strength">${p.mg} ${T('per vial')}${esPage && window.REA.altNamesEs(p).length ? ` · también como ${window.REA.altNamesEs(p).join(', ')}` : ''}</p>
 
           <div class="pd-field">
@@ -269,6 +269,8 @@
           ${esPage ? `<div class="pd-panama">${window.REA.panamaBlockEs(p)}</div>` : ''}
           ${!esPage && window.REA.usBlockEn && window.REA.usBlockEn(p) ? `<div class="pd-panama pd-us">${window.REA.usBlockEn(p)}</div>` : ''}
           ${esPage && window.REA.fichaExtraEs(p) ? `<div class="pd-panama pd-extra">${window.REA.fichaExtraEs(p)}</div>` : ''}
+          ${!esPage && window.REA.fichaExtraEn(p) ? `<div class="pd-panama pd-extra">${window.REA.fichaExtraEn(p)}</div>` : ''}
+          ${window.REA.siblingsLine(p, esPage)}
         </div>
         <aside class="pd-info-side">
           <h4>${T('Structure')}</h4>

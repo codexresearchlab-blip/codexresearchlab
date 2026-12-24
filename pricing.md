@@ -1,6 +1,6 @@
 # Pricing · Codex Research (codexresearchlab.com)
 
-All prices in USD. Last updated: 2026-12-22.
+All prices in USD. Last updated: 2026-12-24.
 Research peptides sold strictly for laboratory research and development, not for
 human or animal consumption.
 
@@ -207,7 +207,7 @@ Panama: Yappy, ACH Express, cash on delivery (Panama City only), credit card or 
 - URL: https://codexresearchlab.com/product/ss-31/
 - CAS number: 736992-21-5
 - Purity: 99% (HPLC), certificate of analysis per batch
-- Availability: Out of stock
+- Availability: In stock
 - Single vial: $99.00 USD
 - Pack · 3 vials: $273.24 USD (8% off)
 - Pack · 5 vials: $420.75 USD (15% off)

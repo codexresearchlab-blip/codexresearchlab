@@ -7,7 +7,7 @@
 > Zelle (United States), or Yappy, ACH Express or cash on delivery (Panama); Zelle, Yappy and ACH
 > Express are confirmed by hand before shipping, and cash is paid to the courier on delivery.
 
-Last updated: 2026-12-22. Machine-readable pricing: https://codexresearchlab.com/pricing.md
+Last updated: 2026-12-24. Machine-readable pricing: https://codexresearchlab.com/pricing.md
 
 All products are sold strictly for laboratory research and development. They are not for
 human or animal consumption and are not intended to diagnose, treat, cure or prevent any
@@ -400,7 +400,7 @@ SS-31 (elamipretide) is a mitochondria-targeted tetrapeptide that associates wit
 
 **What is SS-31?** SS-31 (elamipretide) is a mitochondria-targeted tetrapeptide that associates with cardiolipin in the inner mitochondrial membrane. It is studied in models of mitochondrial function and oxidative stress. It is supplied as a lyophilized 10 mg vial for laboratory research use only.
 
-**How much does SS-31 cost?** Single vial: $99.00 USD. Pack · 3 vials: $273.24 USD. Pack · 5 vials: $420.75 USD. Pack · 10 vials: $742.50 USD. Prices are in USD. This presentation is currently out of stock.
+**How much does SS-31 10 mg cost?** Single vial: $99.00 USD. Pack · 3 vials: $273.24 USD. Pack · 5 vials: $420.75 USD. Pack · 10 vials: $742.50 USD. Prices are in USD. Per milligram, the single vial comes to $9.90 and the 10-vial pack to $7.42.
 
 **Is SS-31 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 

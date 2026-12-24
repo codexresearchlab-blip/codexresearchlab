@@ -224,7 +224,7 @@
       "nameEs": "SS-31",
       "mg": "10 mg",
       "photo": "assets/products/ss-31.jpg",
-      "outOfStock": true,
+      "outOfStock": false,
       "sizes": {
         "Single vial": 99,
         "Pack · 3 vials": 273.24,

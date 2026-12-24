@@ -279,8 +279,10 @@ const PRODUCTS = [
   },
   {
     slug: 'ss-31', name: 'SS-31', cas: '736992-21-5', tag: 'CAS # 736992-21-5',
+    // Los que salen primero en «ss-31 panama» y en «ss-31 10mg» llevan las dos palabras.
+    altEs: ['Elamipretida'], altEn: ['Elamipretide'],
     mg: '10 mg', from: 99, formula: 'C32H49N9O5', weight: '639.8 g/mol', pubchem: 'N/A',
-    photo: 'assets/products/ss-31.jpg', outOfStock: true,
+    photo: 'assets/products/ss-31.jpg',
     photo2: 'assets/products/ss-31-2.jpg',
     video: 'assets/products/ss-31.mp4', videoPoster: 'assets/products/ss-31-video.jpg',
     sizes: [
@@ -392,7 +394,7 @@ const FAQS_ES = [
 // Con menos de 10 se muestra "Only N left" y la cantidad no puede pasar de
 // ahí. Con cero, el producto queda agotado para ese país.
 const STOCK_BY_COUNTRY = {
-  PA: { 'ahk-cu': 1, 'bac-water': 5, 'bac-water-10ml': 59, 'bpc-157': 0, 'ghk-cu': 21, 'ipamorelin': 11, 'mots-c': 13, 'nad-plus': 9, 'pt-141': 19, 'retatrutide': 5, 'tb-500': 17, 'tirzepatide': 0 },
+  PA: { 'ahk-cu': 1, 'bac-water': 5, 'bac-water-10ml': 59, 'bpc-157': 0, 'ghk-cu': 21, 'ipamorelin': 11, 'mots-c': 13, 'nad-plus': 9, 'pt-141': 19, 'retatrutide': 5, 'ss-31': 19, 'tb-500': 17, 'tirzepatide': 0 },
   US: { 'ahk-cu': 0, 'bac-water': 140, 'bac-water-10ml': 0, 'bpc-157': 20, 'ghk-cu': 30, 'ipamorelin': 0, 'mots-c': 30, 'nad-plus': 0, 'pt-141': 0, 'retatrutide': 80, 'tb-500': 0, 'tirzepatide': 0 },
 };
 
@@ -622,10 +624,10 @@ const nameEnFull = (p) => (altNamesEn(p).length ? `${p.name} (${altNamesEn(p)[0]
 /* Fichas que llevan la presentación junto al nombre en el H1, el título y la pregunta
    de precio. Las tres de retatrutide compartían «Retatrutide en Panamá» / «GLP3-R» y
    Search Console repartía la misma demanda entre ellas (auditoría 16-dic-2026, M2).
-   Tesamorelina entró el 22-dic-2026. GHK-Cu y el agua tienen el mismo caso: para
-   extenderlo basta con añadirlos aquí. Lo usan build-seo.js y product.js: un solo
-   H1 para los dos. */
-const PRES_IN_NAME = /^(retatrutide|tesamorelin)/;
+   Tesamorelina entró el 22-dic-2026 y SS-31 el 24. GHK-Cu y el agua tienen el mismo
+   caso: para extenderlo basta con añadirlos aquí. Lo usan build-seo.js y product.js:
+   un solo H1 para los dos. */
+const PRES_IN_NAME = /^(retatrutide|tesamorelin|ss-31)/;
 const presInName = (p) => PRES_IN_NAME.test(p.slug);
 const h1Es = (p) => (presInName(p) ? `${nameEs(p)} ${p.mg} en Panamá` : `${nameEs(p)} en Panamá`);
 const h1En = (p) => (presInName(p) ? `${nameEnFull(p)} ${p.mg}` : nameEnFull(p));
@@ -1183,6 +1185,10 @@ const FICHA_ES = {
       'la posición 1 hace que la pureza por HPLC pese más de lo normal: la versión con L-arginina tiene ' +
       'exactamente la misma masa y solo la separa la cromatografía. El certificado también debe indicar ' +
       'la sal (acetato o trifluoroacetato), porque cambia el peso por vial.',
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: el ion [M+H]+ cerca ' +
+      'de 640,4. La Dmt y la D-arginina no son aminoácidos estándar, así que esa masa no sale de una ' +
+      'calculadora de secuencias: se toma de la fórmula, C32H49N9O5.',
+    priceTable: true,
     lit: 'La serie SS, de Szeto-Schiller, salió del trabajo conjunto de Hazel Szeto, en el Weill Medical ' +
       'College de Cornell, y Peter Schiller, en Montreal: tetrapéptidos que alternan residuos aromáticos y ' +
       'básicos. En 2004 Zhao y colaboradores los describieron como antioxidantes que atraviesan la membrana ' +
@@ -1359,9 +1365,13 @@ function priceTableEs(p, n) {
     .map((z) => `${z.save} en el ${packEs(z)}`);
   const agotadas = pres.filter((x) => x.outOfStock).map((x) => `${n} ${x.mg}`);
   return `<h2>Precio de ${n} en Panamá</h2>
-<p>El precio de ${n} depende de la concentración del vial y de cuántos viales se piden juntos. El vial
+<p>${pres.length > 1
+    ? `El precio de ${n} depende de la concentración del vial y de cuántos viales se piden juntos. El vial
 individual de ${p.mg} cuesta ${usd(single.z.price)}, ${usd(single.mg)} por miligramo. Lo más barato por
-miligramo es el ${packEs(lo.z)} de ${lo.x.mg}, a ${usd(lo.mg)} por mg.</p>
+miligramo es el ${packEs(lo.z)} de ${lo.x.mg}, a ${usd(lo.mg)} por mg.`
+    : `${n} se vende en vial de ${p.mg} y el precio depende de cuántos viales se piden juntos. El vial
+individual cuesta ${usd(single.z.price)}, ${usd(single.mg)} por miligramo, y en el ${packEs(lo.z)} baja a
+${usd(lo.mg)} por mg.`}</p>
 <div class="pd-pricetable"><table>
 <thead><tr><th>Presentación</th>${labels.map((l) => `<th>${SIZE_ES[l] || l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="es/product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (agotado)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
@@ -1391,7 +1401,7 @@ function fichaExtraEs(p) {
   }
   const row = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const rows = [
-    ...(altNamesEs(p).length ? [['También como', altNamesEs(p).join(', ')]] : []),
+    ...(altNamesEs(p).length && !f.rows.some(([k, v]) => k === 'Otros nombres' && v.includes(altNamesEs(p)[0])) ? [['También como', altNamesEs(p).join(', ')]] : []),
     ...f.rows,
   ];
   // Todas las concentraciones del compuesto, con su estado: la ficha principal es
@@ -1513,6 +1523,51 @@ const FICHA_EN = {
            'in the catalog.' },
     ],
   },
+  'ss-31': {
+    compound: 'SS-31',
+    rows: [
+      ['Sequence', 'D-Arg-Dmt-Lys-Phe-NH2'],
+      ['Length', 'Tetrapeptide, amidated C-terminus'],
+      ['Non-standard amino acids', 'D-arginine at position 1 and Dmt (2′,6′-dimethyl-L-tyrosine) at position 2'],
+      ['Monoisotopic mass', '639.39'],
+      ['Other names', 'Elamipretide, MTP-131, Bendavia (PubChem CID 11764719)'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For SS-31, mass spectrometry should show the [M+H]+ ion near 640.4 and, because the molecule carries ' +
+      'three positive charges, often the [M+2H]2+ ion near 320.7 as well. The D-arginine at position 1 makes ' +
+      'HPLC purity matter more than usual: the version with L-arginine has exactly the same mass and only ' +
+      'chromatography separates the two. The certificate should also state the salt (acetate or ' +
+      'trifluoroacetate), because it changes the weight per vial.',
+    massStep: 'Identity by mass spectrometry matches the expected mass: the [M+H]+ ion near 640.4. Dmt and ' +
+      'D-arginine are not standard amino acids, so that mass does not come out of a sequence calculator: it ' +
+      'is taken from the formula, C32H49N9O5.',
+    priceTable: true,
+    lit: 'The SS series, for Szeto-Schiller, came out of joint work by Hazel Szeto, at Weill Medical College of ' +
+      'Cornell, and Peter Schiller, in Montreal: tetrapeptides that alternate aromatic and basic residues. In ' +
+      '2004 Zhao and colleagues described them as antioxidants that cross the cell membrane and concentrate ' +
+      'about 1,000-fold in the inner mitochondrial membrane. The dimethyltyrosine was the part that scavenged ' +
+      'reactive oxygen species, and analogs without it did not. That work used N2A neuronal cells, isolated ' +
+      'mitochondria and isolated heart. In 2013 Birk and colleagues, from the same group, showed with a ' +
+      'fluorescent analog that SS-31 binds cardiolipin with high affinity, and studied it in a rat model of ' +
+      'renal ischemia.',
+    refs: [
+      ['Zhao K, Zhao GM, Wu D, Soong Y, Birk AV, Schiller PW, Szeto HH. Cell-permeable Peptide Antioxidants Targeted to Inner Mitochondrial Membrane inhibit Mitochondrial Swelling, Oxidative Cell Death, and Reperfusion Injury. J Biol Chem. 2004;279(33):34682-90.', 'https://doi.org/10.1074/jbc.M402999200'],
+      ['Birk AV, Liu S, Soong Y, et al. The Mitochondrial-Targeted Compound SS-31 Re-Energizes Ischemic Mitochondria by Interacting with Cardiolipin. J Am Soc Nephrol. 2013;24(8):1250-61.', 'https://doi.org/10.1681/ASN.2012121216'],
+    ],
+    faq: [
+      { q: 'Are SS-31 and elamipretide the same thing?',
+        a: 'Yes. It is the same molecule, D-Arg-Dmt-Lys-Phe-NH2, with the formula C32H49N9O5. SS-31 is the ' +
+           'name from the laboratory series; elamipretide is its nonproprietary name, and MTP-131 and ' +
+           'Bendavia are codes and names it carried during development.' },
+      { q: 'What does "SS" stand for in SS-31?',
+        a: 'Szeto-Schiller, for Hazel Szeto and Peter Schiller, who designed the series of tetrapeptides it ' +
+           'comes from. The number tells the compounds in the series apart.' },
+      { q: 'What is the Dmt in the sequence?',
+        a: '2′,6′-Dimethyl-L-tyrosine: a tyrosine with two methyl groups on the ring. It is not one of the 20 ' +
+           'standard amino acids, so the formula of SS-31 does not come out of an ordinary sequence ' +
+           'calculator.' },
+    ],
+  },
 };
 
 function priceTableEn(p) {
@@ -1527,9 +1582,13 @@ function priceTableEn(p) {
   const out = pres.filter((x) => x.outOfStock).map((x) => `${p.name} ${x.mg}`);
   const us = COUNTRIES.US.shipping; const pa = COUNTRIES.PA.shipping;
   return `<h2>${n} price per vial and per milligram</h2>
-<p>The price of ${p.name} depends on the amount per vial and on how many vials are ordered together. A single
+<p>${pres.length > 1
+    ? `The price of ${p.name} depends on the amount per vial and on how many vials are ordered together. A single
 ${p.mg} vial is ${usd(single.z.price)}, or ${usd(single.mg)} per milligram. The lowest price per milligram is
-the ${packEn(lo.z)} of ${lo.x.mg}, at ${usd(lo.mg)} per mg.</p>
+the ${packEn(lo.z)} of ${lo.x.mg}, at ${usd(lo.mg)} per mg.`
+    : `${p.name} is sold in a ${p.mg} vial and the price depends on how many vials are ordered together. A
+single vial is ${usd(single.z.price)}, or ${usd(single.mg)} per milligram, and the ${packEn(lo.z)} brings it
+down to ${usd(lo.mg)} per mg.`}</p>
 <div class="pd-pricetable"><table>
 <thead><tr><th>Presentation</th>${labels.map((l) => `<th>${l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
@@ -1545,13 +1604,14 @@ function fichaExtraEn(p) {
   const f = FICHA_EN[p.slug];
   if (!f) return '';
   const n = nameEnFull(p);
-  const compound = altNamesEn(p)[0] ? altNamesEn(p)[0].toLowerCase() : (/^[A-Z][a-z]+$/.test(p.name) ? p.name.toLowerCase() : p.name);
+  const compound = f.compound || (altNamesEn(p)[0] ? altNamesEn(p)[0].toLowerCase() : (/^[A-Z][a-z]+$/.test(p.name) ? p.name.toLowerCase() : p.name));
+  const art = /^(SS-|[aeio])/i.test(compound) ? 'an' : 'a';
   const row = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  const rows = [...(altNamesEn(p).length ? [['Also known as', altNamesEn(p).join(', ')]] : []), ...f.rows];
+  const rows = [...(altNamesEn(p).length && !f.rows.some(([k, v]) => k === 'Other names' && v.includes(altNamesEn(p)[0])) ? [['Also known as', altNamesEn(p).join(', ')]] : []), ...f.rows];
   const batch = batchFor(p.slug, p.mg);
   return `<h2>${n} technical data</h2>
 <dl class="pd-specs pd-tech">${rows.map(row).join('')}</dl>
-<h2>What to check on a ${compound} certificate of analysis</h2>
+<h2>What to check on ${art} ${compound} certificate of analysis</h2>
 <p>${f.coa}</p>${labNoteEn(p)}
 <ol>
 <li>The batch number on the certificate is the one printed on the vial${batch ? ` (the current one is ${batch.code})` : ''}. You can look it up on the <a href="verify/">verification page</a>.</li>
@@ -1560,7 +1620,7 @@ function fichaExtraEn(p) {
 </ol>
 <p>The full list of what a certificate should carry is in the <a href="tools/coa-checklist/">COA checklist</a>.</p>
 ${f.priceTable ? priceTableEn(p) : ''}
-${f.lit ? `<h2>${p.name === nameEnFull(p) ? p.name : altNamesEn(p)[0]} in the scientific literature</h2>
+${f.lit ? `<h2>${f.compound || (p.name === nameEnFull(p) ? p.name : altNamesEn(p)[0])} in the scientific literature</h2>
 <p>${f.lit}</p>
 <ol class="pd-refs">${f.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">View publication</a></li>`).join('')}</ol>` : ''}`;
 }
@@ -1615,7 +1675,7 @@ function productFaq(p) {
   return [
     { q: `What is ${p.name}?`,
       a: `${p.overview} It is supplied as a lyophilized ${p.mg} vial for laboratory research use only.` +
-         (altNamesEn(p).length ? ` Also known as ${altNamesEn(p).join(' or ')}.` : '') },
+         (altNamesEn(p).length && !p.overview.toLowerCase().includes(altNamesEn(p)[0].toLowerCase()) ? ` Also known as ${altNamesEn(p).join(' or ')}.` : '') },
     { q: `How much does ${p.name}${presInName(p) ? ` ${p.mg}` : ''} cost?`,
       a: `${list}. Prices are in USD${p.outOfStock ? '. This presentation is currently out of stock' : ''}.` +
          (FICHA_EN[p.slug] && FICHA_EN[p.slug].priceTable
@@ -1685,7 +1745,7 @@ function productFaqEs(p) {
   return [
     { q: `¿Qué es ${name}?`,
       a: `${p.overviewEs || p.overview} Se suministra como vial liofilizado de ${p.mg}, solo para uso en investigación de laboratorio.` +
-         (alt.length ? ` También se escribe ${alt.join(' o ')}.` : '') },
+         (alt.length && !(p.altEs && (p.overviewEs || '').toLowerCase().includes(alt[0].toLowerCase())) ? ` También se escribe ${alt.join(' o ')}.` : '') },
     { q: `¿Cuánto cuesta ${name}${presInName(p) ? ` ${p.mg}` : ''} en Panamá?`,
       a: `${list}. Precios en dólares${p.outOfStock ? '. Esta presentación está agotada por ahora' : ''}.` +
          (FICHA_ES[p.slug] && FICHA_ES[p.slug].priceTable

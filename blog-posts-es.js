@@ -440,8 +440,10 @@
 
     'bacteriostatic-water-usp-specification': {
       title: 'Agua bacteriostática: qué especifica la etiqueta',
-      metaTitle: 'Agua bacteriostática: alcohol bencílico, pH y la norma USP',
-      metaDescription: 'Qué contiene el agua bacteriostática: 0,9 % de alcohol bencílico, pH 5,7, estéril y apirógena, y por qué el conservante no es un ingrediente inerte.',
+      metaTitle: "Qué es el agua bacteriostática: qué contiene y norma USP",
+      metaDescription: "Qué contiene el agua bacteriostática: 0,9 % de alcohol bencílico, pH 5,7, estéril y apirógena, y por qué el conservante no es un ingrediente inerte.",
+      briefHead: "El agua bacteriostática en breve",
+      brief: "El agua bacteriostática es agua estéril y apirógena con alcohol bencílico al 0,9 % (9 mg/mL) como conservante, según la especificación USP. El conservante frena el crecimiento bacteriano y no esteriliza, y el envase está rotulado para uso múltiple. Se suministra como diluyente general de laboratorio; la etiqueta indica su composición, pH y condiciones de almacenamiento.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Qué la separa del agua estéril común, y qué le hace el conservante a las moléculas disueltas en ella.',
@@ -917,8 +919,10 @@
 
     'what-is-bpc-157': {
       title: '¿Qué es BPC-157?',
-      metaTitle: 'BPC-157: secuencia, peso molecular y fórmula',
-      metaDescription: 'Secuencia de BPC-157 (GEPPPGKPADDAGLV), fórmula molecular C62H98N16O22, peso molecular, número CAS y cómo se sintetiza el pentadecapéptido.',
+      metaTitle: "Qué es el BPC-157: péptido, secuencia, fórmula y peso",
+      metaDescription: "El BPC-157 es un péptido de 15 aminoácidos (GEPPPGKPADDAGLV). Su secuencia, la fórmula C62H98N16O22, el peso molecular, el número CAS y cómo se sintetiza.",
+      briefHead: "El BPC-157 en breve",
+      brief: "El BPC-157 es un pentadecapéptido, de 15 aminoácidos, derivado de una proteína protectora presente en el jugo gástrico. Su secuencia es GEPPPGKPADDAGLV, su fórmula es C62H98N16O22 y su peso molecular medio es de 1.419,5 g/mol. También figura como PL 14736, PLD-116 y bepecina.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Un péptido sintético de 15 aminoácidos con una secuencia tomada de una proteína gástrica, y la investigación a su alrededor.',
@@ -1085,8 +1089,10 @@
 
     'what-is-tirzepatide': {
       title: 'Tirzepatida: el agonista dual de GIP y GLP-1',
-      metaTitle: 'Tirzepatida: agonista dual GIP y GLP-1, y su verificación',
-      metaDescription: 'Tirzepatida: fórmula, CAS y peso molecular, por qué lleva una cadena de ácido graso y qué tiene que probar el certificado de cada lote.',
+      metaTitle: "Qué es la tirzepatida: péptido dual GIP/GLP-1, qué contiene",
+      metaDescription: "La tirzepatida es un péptido de 39 aminoácidos, agonista dual de GIP y GLP-1. Fórmula, CAS y peso molecular, y qué tiene que probar su certificado.",
+      briefHead: "La tirzepatida en breve",
+      brief: "La tirzepatida (código de desarrollo LY3298176) es un péptido de 39 aminoácidos y un agonista dual de los receptores GIP y GLP-1. Lleva un diácido graso C20 en la lisina 20; su fórmula es C225H348N48O68 y su peso molecular medio es de 4.813,5 g/mol. Se estudia en modelos de señalización metabólica, regulación de la glucosa y balance energético. En el catálogo de Codex Research figura como GLP2-T.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Un péptido acilado de casi 4.800 daltons, y lo que hace difícil fabricarlo y verificarlo.',
@@ -1166,8 +1172,10 @@
 
     'what-is-retatrutide': {
       title: 'Retatrutida: el agonista triple de GIP, GLP-1 y glucagón',
-      metaTitle: 'Retatrutida: agonista triple y qué se puede verificar',
-      metaDescription: 'Retatrutida: qué identificadores públicos existen, por qué tres receptores complican la interpretación y qué debe establecer el certificado del lote.',
+      metaTitle: "Qué es la retatrutida: péptido agonista triple, qué contiene",
+      metaDescription: "La retatrutida es un péptido de 39 aminoácidos, agonista triple de GIP, GLP-1 y glucagón. Sus identificadores públicos y qué debe probar el certificado.",
+      briefHead: "La retatrutida en breve",
+      brief: "La retatrutida (código de desarrollo LY3437943) es un péptido de 39 aminoácidos y un agonista triple de los receptores GIP, GLP-1 y glucagón. Lleva un diácido graso C20 en la lisina 17; su fórmula es C221H342N46O68 y su peso molecular medio es de 4.731,4 g/mol. Se estudia en modelos de señalización metabólica, regulación de la glucosa y balance energético. En el catálogo de Codex Research figura como GLP3-R.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Un péptido con tres dianas, y un registro químico público más delgado de lo habitual.',
@@ -1241,8 +1249,10 @@
 
     'what-is-ipamorelin': {
       title: 'Ipamorelina: un pentapéptido selectivo del receptor de grelina',
-      metaTitle: 'Ipamorelina: secuencia, selectividad y verificación de lote',
-      metaDescription: 'Ipamorelina: los cinco residuos y por qué tres no son estándar, qué significa selectivo aquí, y por qué la masa sola no basta para confirmar un lote.',
+      metaTitle: "Qué es la ipamorelina: péptido, secuencia y selectividad",
+      metaDescription: "La ipamorelina es un péptido selectivo del receptor de grelina, de cinco residuos. Su secuencia, por qué tres no son estándar y cómo se verifica un lote.",
+      briefHead: "La ipamorelina en breve",
+      brief: "La ipamorelina es un pentapéptido, Aib-His-D-2-Nal-D-Phe-Lys-NH2, y un secretagogo selectivo de hormona de crecimiento que actúa sobre el receptor de grelina. Su fórmula es C38H49N9O5 y su peso molecular medio es de 711,86 g/mol. Se estudia en modelos de regulación de la hormona de crecimiento.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Cinco residuos, tres de ellos inusuales, y por qué eso complica verificarla.',
@@ -1319,8 +1329,10 @@
 
     'what-is-ghk-cu': {
       title: 'GHK-Cu: el tripéptido de cobre, estructura y pureza',
-      metaTitle: 'GHK-Cu: complejo de cobre, fórmula y cómo se verifica',
-      metaDescription: 'GHK-Cu es un complejo de coordinación, no un péptido corriente: por qué su fórmula varía entre fuentes y qué huella deja el cobre en el espectro de masas.',
+      metaTitle: "Qué es el GHK-Cu: péptido de cobre, qué contiene y fórmula",
+      metaDescription: "El GHK-Cu es el complejo de cobre(II) del tripéptido Gli-His-Lis. Qué contiene, por qué su fórmula varía entre fuentes y cómo se verifica su pureza.",
+      briefHead: "El GHK-Cu en breve",
+      brief: "El GHK-Cu (tripéptido de cobre-1) es el complejo de cobre(II) del tripéptido Gli-His-Lis, un péptido natural con afinidad por el cobre. El tripéptido sin cobre es C14H24N6O4, 340,38 g/mol, y el complejo es un polvo azul. Se estudia en modelos de remodelación de tejidos, síntesis de colágeno y reparación de heridas.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Tres residuos sujetando un ion de cobre, y por qué eso cambia lo que un certificado tiene que probar.',
@@ -1397,8 +1409,10 @@
 
     'what-is-ahk-cu': {
       title: 'AHK-Cu: un tripéptido de cobre y en qué se diferencia',
-      metaTitle: 'AHK-Cu: identidad, un residuo de diferencia y verificación',
-      metaDescription: 'AHK-Cu: fórmula del péptido libre y del complejo, qué cambia el metilo que lo separa del GHK-Cu, y cómo se distinguen analíticamente.',
+      metaTitle: "Qué es el AHK-Cu: péptido de cobre y diferencia con GHK-Cu",
+      metaDescription: "El AHK-Cu es el complejo de cobre del tripéptido Ala-His-Lis. Su fórmula, el metilo que lo separa del GHK-Cu y cómo se distinguen los dos en el análisis.",
+      briefHead: "El AHK-Cu en breve",
+      brief: "El AHK-Cu (tripéptido de cobre-3) es el complejo de cobre(II) del tripéptido Ala-His-Lis. Se diferencia del GHK-Cu en un aminoácido, alanina en lugar de glicina, que suma 14,02 a todas las masas; el tripéptido sin cobre es C15H26N6O4, 354,41 g/mol. Se estudia en modelos de proliferación de células dérmicas, depósito de colágeno y biología del folículo piloso.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Un grupo metilo de diferencia con su pariente conocido, y por qué eso basta para compararlos.',
@@ -1478,8 +1492,10 @@
 
     'what-is-pt-141': {
       title: 'PT-141 (bremelanotida): un péptido cíclico de melanocortina',
-      metaTitle: 'PT-141 (bremelanotida): péptido cíclico y su verificación',
-      metaDescription: 'PT-141: fórmula, CAS y peso molecular, qué hace la ciclación a la molécula, y por qué una masa coincidente no dice dónde se cerró el anillo.',
+      metaTitle: "Qué es el PT-141 (bremelanotida): péptido cíclico y masa",
+      metaDescription: "El PT-141 (bremelanotida) es un péptido cíclico de los receptores de melanocortina. Fórmula, CAS y peso molecular, y qué hace la ciclación a la molécula.",
+      briefHead: "El PT-141 en breve",
+      brief: "El PT-141, también llamado bremelanotida, es un heptapéptido cíclico y un agonista de los receptores de melanocortina: Ac-Nle-ciclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH, cerrado por un puente lactama entre Asp y Lys. Su fórmula es C50H68N14O10 y su peso molecular medio es de 1.025,2 g/mol. Se estudia en modelos de señalización de receptores y vías neuroconductuales.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Dos nombres para la misma molécula, y un anillo que cambia cómo se fabrica y cómo se comprueba.',
@@ -1565,8 +1581,10 @@
 
     'what-is-nad-plus': {
       title: 'NAD+: el cofactor, y por qué no es un péptido',
-      metaTitle: 'NAD+: fórmula, el signo más y qué debe traer su certificado',
-      metaDescription: 'NAD+ no es un péptido: fórmula y peso, qué distingue NAD+ de NADH y de NADP+, y por qué sus preguntas analíticas son distintas a las de una secuencia.',
+      metaTitle: "Qué es el NAD+: qué contiene y por qué no es un péptido",
+      metaDescription: "El NAD+ (nicotinamida adenina dinucleótido) es una coenzima, no un péptido. Su fórmula, qué significa el signo más y qué debe traer su certificado.",
+      briefHead: "El NAD+ en breve",
+      brief: "El NAD+ (nicotinamida adenina dinucleótido) es una coenzima. Es un dinucleótido y no un péptido: nicotinamida mononucleótido y adenosina monofosfato unidos por un puente pirofosfato. Su fórmula es C21H27N7O14P2 y su peso molecular es de 663,4 g/mol. Se estudia en modelos de metabolismo celular, función mitocondrial y señalización de sirtuinas.",
       category: 'Investigación con péptidos',
       date: '03 ago 2026',
       excerpt: 'Un cofactor pequeño entre péptidos, y por qué sus preguntas analíticas son otras.',
@@ -1660,8 +1678,10 @@
 
     'what-is-mots-c': {
       title: 'MOTS-c: el péptido codificado en la mitocondria',
-      metaTitle: 'MOTS-c: origen mitocondrial, identidad y verificación',
-      metaDescription: 'MOTS-c: fórmula y peso, por qué su origen en el genoma mitocondrial fue inesperado, y por qué sus dos metioninas son el punto de atención al conservarlo.',
+      metaTitle: "Qué es el MOTS-c: péptido mitocondrial, secuencia y masa",
+      metaDescription: "El MOTS-c es un péptido de 16 aminoácidos codificado en el ADN mitocondrial. Su secuencia, fórmula y masa, y por qué importan sus dos metioninas.",
+      briefHead: "El MOTS-c en breve",
+      brief: "El MOTS-c es un péptido de 16 aminoácidos codificado por un marco de lectura corto dentro del gen del ARNr 12S del ADN mitocondrial. Su secuencia es MRWQEMGYIFYPRKLR, su fórmula es C101H152N28O22S2 y su peso molecular medio es de 2.174,6 g/mol. Se estudia en modelos de homeostasis metabólica y señalización celular.",
       category: 'Investigación con péptidos',
       date: '02 may 2025',
       excerpt: 'Codificado donde no se esperaba encontrar péptidos, y con dos metioninas que vigilar.',
@@ -3509,8 +3529,10 @@
 
     'what-is-tesamorelin': {
       title: 'Tesamorelina: un análogo de GHRH con un ácido graso al final',
-      metaTitle: 'Qué es la tesamorelina: estructura, masa y verificación',
-      metaDescription: 'La tesamorelina es un análogo de GHRH de 44 residuos con un grupo trans-3-hexenoilo. Su fórmula, masa, número CAS y qué debe mostrar su certificado.',
+      metaTitle: "Qué es la tesamorelina: péptido, estructura, masa y COA",
+      metaDescription: "La tesamorelina es un análogo de GHRH de 44 residuos con un grupo trans-3-hexenoilo. Su fórmula, masa, número CAS y qué debe mostrar su certificado.",
+      briefHead: "La tesamorelina en breve",
+      brief: "La tesamorelina es un análogo sintético de la hormona liberadora de hormona de crecimiento: los 44 aminoácidos de la GHRH humana con un grupo trans-3-hexenoilo en la tirosina del extremo N y el extremo C amidado. Su fórmula es C221H366N72O67S y su peso molecular medio es de 5.135,9 g/mol. Se estudia en modelos de señalización del receptor de GHRH y regulación de la hormona de crecimiento.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'Cuarenta y cuatro residuos más un ácido graso corto, y por qué esa última parte es todo el diseño.',
@@ -3586,8 +3608,10 @@
 
     'what-is-cjc-1295-no-dac': {
       title: 'CJC-1295 sin DAC: qué es la parte que falta',
-      metaTitle: 'CJC-1295 sin DAC: qué significa DAC y por qué no está',
-      metaDescription: 'Fragmento de GHRH de 29 residuos con cuatro sustituciones. Qué es el enlazador DAC, por qué la forma sin DAC es otra molécula y qué exige su certificado.',
+      metaTitle: "Qué es el CJC-1295 sin DAC: el péptido y qué significa DAC",
+      metaDescription: "El CJC-1295 sin DAC (Mod GRF 1-29) es un fragmento de GHRH de 29 residuos con cuatro sustituciones. Qué es el enlazador DAC y qué exige su certificado.",
+      briefHead: "El CJC-1295 sin DAC en breve",
+      brief: "El CJC-1295 sin DAC, también llamado Mod GRF 1-29, es un análogo con cuatro sustituciones de los primeros 29 aminoácidos de la hormona liberadora de hormona de crecimiento, con el extremo C amidado. Su fórmula es C152H252N44O42 y su peso molecular medio es de 3.367,9 g/mol. DAC es el grupo que une albúmina en el CJC-1295 completo, y esta forma no lo lleva. Se estudia en modelos de señalización del receptor de GHRH y regulación de la hormona de crecimiento.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'Un producto que lleva en el nombre algo que no contiene, y por qué eso importa en un certificado.',
@@ -3664,8 +3688,10 @@
 
     'what-is-igf-1-lr3': {
       title: 'IGF-1 LR3: una proteína, no un péptido',
-      metaTitle: 'Qué es el IGF-1 LR3 y por qué se documenta distinto',
-      metaDescription: 'El IGF-1 LR3 es un análogo recombinante de 83 residuos. Por qué exige otros análisis que un péptido sintético y por qué su CAS no resiste una búsqueda.',
+      metaTitle: "Qué es el IGF-1 LR3: proteína de 83 residuos, no un péptido",
+      metaDescription: "El IGF-1 LR3 es un análogo recombinante de 83 residuos. Por qué exige otros análisis que un péptido sintético y por qué su CAS no resiste una búsqueda.",
+      briefHead: "El IGF-1 LR3 en breve",
+      brief: "El IGF-1 LR3 es un análogo recombinante del factor de crecimiento similar a la insulina tipo 1: los 70 aminoácidos del IGF-1 humano con una arginina en la posición 3 y una extensión N-terminal de 13 aminoácidos, 83 en total y unos 9.111 g/mol. Los cambios reducen su afinidad por las proteínas de unión a IGF. Se estudia en cultivo celular y en modelos de señalización del receptor de IGF-1.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'Ochenta y tres residuos hechos en células, no en una resina, y todo lo que se sigue de eso.',
@@ -3737,8 +3763,10 @@
 
     'what-is-tb-500': {
       title: 'TB-500: un fragmento de siete residuos de una proteína mayor',
-      metaTitle: 'Qué es el TB-500: el fragmento de la timosina beta-4',
-      metaDescription: 'El TB-500 es un fragmento corto de la timosina beta-4, no la proteína. Qué es el fragmento, por qué se confunden y qué tiene que declarar su certificado.',
+      metaTitle: "Qué es el TB-500: péptido fragmento de la timosina beta-4",
+      metaDescription: "El TB-500 es un fragmento corto de la timosina beta-4, no la proteína. Qué es el fragmento, por qué se confunden y qué tiene que declarar su certificado.",
+      briefHead: "El TB-500 en breve",
+      brief: "El TB-500 es un péptido sintético derivado de la timosina beta-4, una proteína que secuestra actina. El fragmento es el heptapéptido acetilado Ac-LKKTETQ, los residuos 17-23 de la timosina β4, con una masa monoisotópica de 888,49. Se estudia en modelos de regulación de la actina, migración celular y reparación de tejidos.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'Siete residuos vendidos bajo el nombre de una proteína de 43, y por qué eso es lo primero que hay que comprobar.',
@@ -3814,8 +3842,10 @@
 
     'what-is-ss-31': {
       title: 'SS-31: cuatro residuos, dos de ellos no estándar',
-      metaTitle: 'Qué es el SS-31 (elamipretida): estructura y verificación',
-      metaDescription: 'El SS-31 (elamipretida) tiene cuatro residuos, uno es un aminoácido D, y una tirosina modificada. Fórmula, masa, CAS y qué debe mostrar su certificado.',
+      metaTitle: "Qué es el SS-31 (elamipretida): péptido, estructura y masa",
+      metaDescription: "El SS-31 (elamipretida) tiene cuatro residuos, uno es un aminoácido D, y una tirosina modificada. Fórmula, masa, CAS y qué debe mostrar su certificado.",
+      briefHead: "El SS-31 en breve",
+      brief: "El SS-31, también llamado elamipretida, es un tetrapéptido dirigido a la mitocondria con la secuencia D-Arg-Dmt-Lys-Phe-NH2. Lleva un aminoácido D y una tirosina modificada (Dmt); su fórmula es C32H49N9O5 y su peso molecular medio es de 639,8 g/mol. Se asocia a la cardiolipina de la membrana mitocondrial interna y se estudia en modelos de función mitocondrial y estrés oxidativo.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'Un tetrapéptido donde la mitad de los residuos está fuera de los veinte estándar.',
@@ -3892,8 +3922,10 @@
 
     'what-is-epithalon': {
       title: 'Epitalón: cuatro residuos y una literatura delgada',
-      metaTitle: 'Qué es el epitalón: estructura, masa y qué está documentado',
-      metaDescription: 'El epitalón es el tetrapéptido Ala-Glu-Asp-Gly. Su fórmula y su masa cuadran por dos vías independientes. Qué respalda el registro publicado y qué no.',
+      metaTitle: "Qué es el epitalón (epitalon): péptido, estructura y masa",
+      metaDescription: "El epitalón (epitalon) es el tetrapéptido Ala-Glu-Asp-Gly. Su fórmula y su masa cuadran por dos vías independientes, y qué respalda lo publicado.",
+      briefHead: "El epitalón en breve",
+      brief: "El epitalón, que también se escribe epitalon o epithalon, es un tetrapéptido sintético con la secuencia Ala-Glu-Asp-Gly (AEDG), basado en la epitalamina, un extracto de la glándula pineal. Su fórmula es C14H22N4O9 y su peso molecular es de 390,35 g/mol. Se estudia en modelos de actividad de la telomerasa y envejecimiento celular.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'La química es fácil de verificar. La literatura es la parte con la que hay que tener cuidado.',
@@ -3970,8 +4002,10 @@
 
     'what-is-kisspeptin-10': {
       title: 'Kisspeptina-10: nombrada por un gen supresor de tumores',
-      metaTitle: 'Qué es la kisspeptina-10: origen, estructura y verificación',
-      metaDescription: 'La kisspeptina-10 es un decapéptido amidado del gen KiSS-1 y ligando de GPR54. Su fórmula, su masa y por qué una calculadora no ve la amidación.',
+      metaTitle: "Qué es la kisspeptina-10: péptido, origen y estructura",
+      metaDescription: "La kisspeptina-10 es un decapéptido amidado del gen KiSS-1 y ligando de GPR54. Su fórmula, su masa y por qué una calculadora no ve la amidación.",
+      briefHead: "La kisspeptina-10 en breve",
+      brief: "La kisspeptina-10 es el decapéptido C-terminal de la kisspeptina, los residuos 45-54 de la kisspeptina-54 humana, con la secuencia YNWNSFGLRF-NH2 y el extremo C amidado. Es agonista del receptor KISS1 (GPR54); su fórmula es C63H83N17O14 y su peso molecular medio es de 1.302,4 g/mol. Se estudia en modelos de señalización del eje hipotálamo-hipófisis-gónadas.",
       category: 'Investigación con péptidos',
       date: '02 oct 2026',
       excerpt: 'Un péptido del eje reproductivo que llegó desde la investigación del cáncer, y una modificación que no se ve.',

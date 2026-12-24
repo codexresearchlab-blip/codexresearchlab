@@ -5,7 +5,7 @@
 
 const PRODUCTS = [
   {
-    slug: 'tirzepatide', name: 'GLP2-T', alias: 'tirzepatide', nameEs: 'Tirzepatida', altEs: ['Tirzepatide', 'GLP2-T'], cas: '2023788-19-2', tag: 'CAS # 2023788-19-2',
+    slug: 'tirzepatide', name: 'GLP2-T', alias: 'tirzepatide', nameEs: 'Tirzepatida', altEs: ['Tirzepatide', 'GLP2-T'], altEn: ['Tirzepatide'], cas: '2023788-19-2', tag: 'CAS # 2023788-19-2',
     mg: '20 mg', from: 149, formula: 'C225H348N48O68', weight: '4813.45 g/mol', pubchem: '156588324',
     photo: 'assets/products/tirzepatide.jpg',
     photo2: 'assets/products/tirzepatide-2.jpg',
@@ -150,7 +150,7 @@ const PRODUCTS = [
     research: ['Tissue remodeling', 'Collagen synthesis', 'Wound repair', 'Skin biology'],
   },
   {
-    slug: 'pt-141', name: 'PT-141', cas: '189691-06-3', tag: 'CAS # 189691-06-3',
+    slug: 'pt-141', name: 'PT-141', altEn: ['Bremelanotide'], altEs: ['Bremelanotida'], cas: '189691-06-3', tag: 'CAS # 189691-06-3',
     mg: '10 mg', from: 85, formula: 'C50H68N14O10', weight: '1025.16 g/mol', pubchem: '9941379',
     photo: 'assets/products/pt-141.jpg',
     photo2: 'assets/products/pt-141-2.jpg',
@@ -226,7 +226,7 @@ const PRODUCTS = [
     research: ['GHRH receptor', 'GH regulation', 'Endocrine regulation'],
   },
   {
-    slug: 'cjc-1295-no-dac', name: 'CJC-1295 no DAC', nameEs: 'CJC-1295 sin DAC', cas: '863288-34-0', tag: 'CAS # 863288-34-0',
+    slug: 'cjc-1295-no-dac', name: 'CJC-1295 no DAC', nameEs: 'CJC-1295 sin DAC', altEn: ['Mod GRF 1-29'], cas: '863288-34-0', tag: 'CAS # 863288-34-0',
     mg: '10 mg', from: 129, formula: 'C152H252N44O42', weight: '3367.9 g/mol', pubchem: 'N/A',
     photo: 'assets/products/cjc-1295-no-dac.jpg', outOfStock: true,
     photo2: 'assets/products/cjc-1295-no-dac-2.jpg',
@@ -296,7 +296,7 @@ const PRODUCTS = [
     research: ['Mitochondrial function', 'Cardiolipin', 'Oxidative stress'],
   },
   {
-    slug: 'epithalon', name: 'Epithalon', nameEs: 'Epitalón', cas: '307297-39-8', tag: 'CAS # 307297-39-8',
+    slug: 'epithalon', name: 'Epithalon', nameEs: 'Epitalón', altEn: ['Epitalon'], cas: '307297-39-8', tag: 'CAS # 307297-39-8',
     mg: '10 mg', from: 74, formula: 'C14H22N4O9', weight: '390.35 g/mol', pubchem: 'N/A',
     photo: 'assets/products/epithalon.jpg', outOfStock: true,
     photo2: 'assets/products/epithalon-2.jpg',
@@ -433,8 +433,11 @@ function applyStock(code) {
    La de arriba es una foto del día en que se publicó el sitio; esta es la de
    ahora. Solo entra si trae las dos bodegas: media tabla haría desaparecer
    productos que sí hay. El país lo vuelve a aplicar quien llama. */
+let STOCK_LIVE = false;
+function stockIsLive() { return STOCK_LIVE; }
 function setStock(tabla) {
   if (!tabla || !tabla.PA || !tabla.US) return false;
+  STOCK_LIVE = true;
   STOCK_BY_COUNTRY.PA = tabla.PA;
   STOCK_BY_COUNTRY.US = tabla.US;
   STOCK_BY_COUNTRY.ANY = PRODUCTS.reduce((acc, p) => {
@@ -627,7 +630,7 @@ const nameEnFull = (p) => (altNamesEn(p).length ? `${p.name} (${altNamesEn(p)[0]
    Tesamorelina entró el 22-dic-2026 y SS-31 el 24. GHK-Cu y el agua tienen el mismo
    caso: para extenderlo basta con añadirlos aquí. Lo usan build-seo.js y product.js:
    un solo H1 para los dos. */
-const PRES_IN_NAME = /^(retatrutide|tesamorelin|ss-31)/;
+const PRES_IN_NAME = /^(retatrutide|tesamorelin|ss-31|bpc-157|tirzepatide|ghk-cu|tb-500|mots-c|nad-plus|ipamorelin|pt-141|kisspeptin|ahk-cu|cjc-1295-no-dac|igf-1-lr3|epithalon)/;
 const presInName = (p) => PRES_IN_NAME.test(p.slug);
 const h1Es = (p) => (presInName(p) ? `${nameEs(p)} ${p.mg} en Panamá` : `${nameEs(p)} en Panamá`);
 const h1En = (p) => (presInName(p) ? `${nameEnFull(p)} ${p.mg}` : nameEnFull(p));
@@ -667,6 +670,50 @@ function siblingsLine(p, es) {
     ? `<a href="es/product/${x.slug}/">${nameEs(x)} ${x.mg}</a>${x.outOfStock ? ' (agotado)' : ''}`
     : `<a href="product/${x.slug}/">${nameEnFull(x)} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}`);
   return `<p class="pd-siblings">${es ? 'Otras presentaciones' : 'Other presentations'}: ${sib.map(link).join(es ? ' y ' : ' and ')}.</p>`;
+}
+/* Enlaces a los otros compuestos de la misma área de investigación. Una ficha no
+   enlazaba a ninguna otra: el buscador sólo llegaba a cada una desde el catálogo.
+   De cada compuesto va una presentación, la que lleva la ficha completa en ese
+   idioma. El área sólo nombra el campo de estudio (ver AREAS). */
+const AREA_ES = { metabolic: 'Metabólico', tissue: 'Modelos de tejido', copper: 'Péptidos de cobre',
+  'gh-axis': 'Eje GH', mitochondrial: 'Mitocondrial', neuroendocrine: 'Neuroendocrino',
+  supplies: 'Insumos de laboratorio' };
+function areaLine(p, es) {
+  const area = AREAS.find((a) => a.slugs.includes(p.slug));
+  if (!area) return '';
+  const F = es ? FICHA_ES : FICHA_EN;
+  const seen = {};
+  area.slugs.forEach((slug) => {
+    const x = PRODUCTS.find((y) => y.slug === slug);
+    if (!x || x.name === p.name) return;
+    if (!seen[x.name] || (F[x.slug] && !F[seen[x.name].slug])) seen[x.name] = x;
+  });
+  const others = Object.keys(seen).map((k) => seen[k]);
+  if (!others.length) return '';
+  const link = (x) => (es
+    ? `<a href="es/product/${x.slug}/">${nameEs(x)} ${x.mg}</a>`
+    : `<a href="product/${x.slug}/">${nameEnFull(x)} ${x.mg}</a>`);
+  const list = (arr, y) => (arr.length < 2 ? arr.join('')
+    : `${arr.slice(0, -1).join(', ')} ${y} ${arr[arr.length - 1]}`);
+  return es
+    ? `<p class="pd-area">Misma área de investigación (${AREA_ES[area.key]}): ${list(others.map(link), /^(i|hi)/i.test(nameEs(others[others.length - 1])) ? 'e' : 'y')}.</p>`
+    : `<p class="pd-area">Other compounds in the ${area.label} area: ${list(others.map(link), 'and')}.</p>`;
+}
+/* Filas de la ficha técnica para el bloque «en breve» de la guía del compuesto
+   (build-seo.js). La fila de la forma física no va: describe el vial, no la molécula. */
+function fichaRows(p, es) {
+  const f = (es ? FICHA_ES : FICHA_EN)[p.slug];
+  return f ? f.rows.filter((r) => !/^(Form|Forma)$/.test(r[0])) : [];
+}
+/* Estado de una presentación en la guía del compuesto. Mira las dos bodegas, no el
+   país del visitante: el artículo en inglés habla de la de EE. UU. y el de español de
+   la de Panamá. Lo hornea build-seo.js y article.js lo repinta con el stock en vivo. */
+function guideState(p, es) {
+  const pa = (STOCK_BY_COUNTRY.PA || {})[p.slug];
+  const inPa = !p.catalogOut && (pa == null || pa > 0);
+  if (es) return inPa ? 'entrega en 1-2 h en Ciudad de Panamá' : 'agotado por ahora en Panamá';
+  if (!p.catalogOut && usShipping(p) === 'us') return 'ships from U.S. stock in 48-72 h';
+  return inPa ? 'in stock in Panama City' : 'out of stock for now';
 }
 function panamaBlockEs(p) {
   const n = nameEs(p);
@@ -733,6 +780,10 @@ to buy research peptides in the U.S.</a></p>`;
    citada (verificado el 2026-10-26); masas en g/mol. Nada de efectos, usos ni dosis. */
 const FICHA_ES = {
   'ghk-cu': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada. La ' +
+      '<a href="es/tools/peptide-molecular-weight/">calculadora de peso molecular</a> da la del tripéptido ' +
+      'sin cobre (GHK: 340,19 monoisotópica); el complejo con cobre pesa más, como se explica arriba.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Gli-His-Lis (GHK) con cobre(II)'],
       ['Longitud', 'Tripéptido, 3 aminoácidos'],
@@ -768,6 +819,10 @@ const FICHA_ES = {
     ],
   },
   'ipamorelin': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: el ion [M+H]+ cerca ' +
+      'de 712,4. Aib y la D-2-naftilalanina no son aminoácidos estándar, así que esa masa no sale de una ' +
+      'calculadora de secuencias: se toma de la fórmula, C38H49N9O5.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Aib-His-D-2-Nal-D-Phe-Lys-NH2'],
       ['Longitud', 'Pentapéptido, C-terminal amidado'],
@@ -796,6 +851,10 @@ const FICHA_ES = {
         a: 'No. Las dos actúan sobre el receptor de grelina, pero la ipamorelina es un pentapéptido que salió ' +
            'de una serie derivada de GHRP-1, y GHRP-6 es un hexapéptido. En la publicación original se ' +
            'distinguen por su selectividad en los modelos estudiados.' },
+      { q: '¿Qué es el Aib de la secuencia?',
+        a: 'El ácido α-aminoisobutírico: un aminoácido con dos grupos metilo en el carbono α, que por eso no ' +
+           'tiene forma D ni L. No es uno de los 20 aminoácidos estándar, así que la fórmula de la ipamorelina ' +
+           'no sale de una calculadora de secuencias normal.' },
     ],
   },
   'tesamorelin': {
@@ -819,6 +878,10 @@ const FICHA_ES = {
       'perro y cerdo.',
     // «tesamorelina precio panama» es su consulta principal (puesto 1 el 22-dic-2026).
     priceTable: true,
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: cerca de 5.133 ' +
+      '(monoisotópica) o 5.136 (promedio). La <a href="es/tools/peptide-molecular-weight/">calculadora de peso ' +
+      'molecular</a> da 5.037,64 para los 44 aminoácidos con los extremos libres; el grupo hexenoilo y la amida ' +
+      'del extremo C suman 95,07.',
     refs: [
       ['Ferdinandi ES, Brazeau P, High K, et al. Non-clinical pharmacology and safety evaluation of TH9507, a human growth hormone-releasing factor analogue. Basic Clin Pharmacol Toxicol. 2007;100(1):49-58.', 'https://doi.org/10.1111/j.1742-7843.2007.00008.x'],
     ],
@@ -836,6 +899,12 @@ const FICHA_ES = {
   // Los 13 compuestos restantes (2026-11-01). Fórmulas y masas de PubChem o calculadas desde la
   // secuencia; referencias comprobadas en Crossref/PubMed. Fuera las de título con promesa clínica.
   'tirzepatide': {
+    // La calculadora del sitio no admite Aib ni la cadena lipídica: igual que en retatrutide.
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: cerca de 4.810,5 ' +
+      '(monoisotópica) o 4.813,5 (promedio). Tirzepatida lleva dos aminoácidos no estándar y una cadena ' +
+      'lipídica, así que una calculadora de los 20 aminoácidos habituales no reproduce esa masa: se compara ' +
+      'con la de esta ficha.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Y-Aib-EGTFTSDYSI-Aib-LDKIAQ-K*-AFVQWLIAGGPSSGAPPPS-NH2 (K* = Lys20 acilada)'],
       ['Longitud', '39 aminoácidos, C-terminal amidado'],
@@ -911,6 +980,10 @@ const FICHA_ES = {
     ],
   },
   'cjc-1295-no-dac': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada, 3.365,89 (monoisotópica). ' +
+      'La <a href="es/tools/peptide-molecular-weight/">calculadora de peso molecular</a> da 3.366,87 para los 29 ' +
+      'aminoácidos con el extremo C en ácido libre; la amida pesa 0,98 menos.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Y-D-Ala-DAIFTQSYRKVLAQLSARKLLQDILSR-NH2'],
       ['Longitud', '29 aminoácidos (GRF humano 1-29), C-terminal amidado'],
@@ -944,6 +1017,11 @@ const FICHA_ES = {
     ],
   },
   'igf-1-lr3': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada, cerca de 9.111,5 en ' +
+      'promedio (9.105,35 monoisotópica). La <a href="es/tools/peptide-molecular-weight/">calculadora de peso ' +
+      'molecular</a> da la cadena con las seis cisteínas libres, 6,05 más; los tres puentes disulfuro explican ' +
+      'la diferencia.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'MFPAMPLSSLFVN-GPRTLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA'],
       ['Longitud', '83 aminoácidos: extensión N-terminal de 13 más los 70 de la IGF-1 humana'],
@@ -990,6 +1068,7 @@ const FICHA_ES = {
       'impureza típica de ese tramo es la secuencia con una prolina de menos, unos 97 de masa por debajo. ' +
       'Si el vial se vende como sal (acetato o arginato), el certificado debe decirlo, porque el contraión ' +
       'cambia el peso del polvo pero no la masa del péptido que mide el espectrómetro.',
+    priceTable: true,
     lit: 'BPC-157 lo describió en 1993 el grupo de Predrag Sikirić, del Departamento de Farmacología de la ' +
       'Facultad de Medicina de la Universidad de Zagreb. Partieron de una proteína del jugo gástrico de unos ' +
       '40.000 de masa a la que llamaron BPC, y caracterizaron un fragmento de 15 aminoácidos de esa ' +
@@ -1009,6 +1088,10 @@ const FICHA_ES = {
     ],
   },
   'tb-500': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada, 888,49 (monoisotópica). ' +
+      'La <a href="es/tools/peptide-molecular-weight/">calculadora de peso molecular</a> da 846,48 para LKKTETQ ' +
+      'con los extremos libres; el grupo acetilo suma 42,01.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Ac-Leu-Lis-Lis-Thr-Glu-Thr-Gln-OH (Ac-LKKTETQ), N-terminal acetilado'],
       ['Longitud', 'Heptapéptido, residuos 17-23 de la timosina β4'],
@@ -1043,6 +1126,10 @@ const FICHA_ES = {
     ],
   },
   'pt-141': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: el ion [M+H]+ cerca ' +
+      'de 1025,5. La norleucina y el anillo lactama quedan fuera de lo que maneja una calculadora de ' +
+      'secuencias, así que esa masa se toma de la fórmula, C50H68N14O10.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Ac-Nle-ciclo[Asp-His-D-Phe-Arg-Trp-Lis]-OH'],
       ['Longitud', 'Heptapéptido cíclico, C-terminal en ácido libre'],
@@ -1075,6 +1162,10 @@ const FICHA_ES = {
     ],
   },
   'kisspeptin': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada, 1301,63 (monoisotópica). ' +
+      'La <a href="es/tools/peptide-molecular-weight/">calculadora de peso molecular</a> da 1302,61 para ' +
+      'YNWNSFGLRF con el extremo C en ácido libre; la amida pesa 0,98 menos.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Tyr-Asn-Trp-Asn-Ser-Phe-Gli-Leu-Arg-Phe-NH2 (YNWNSFGLRF-NH2)'],
       ['Longitud', 'Decapéptido, C-terminal amidado'],
@@ -1110,6 +1201,7 @@ const FICHA_ES = {
     ],
   },
   'epithalon': {
+    priceTable: true,
     rows: [
       ['Secuencia', 'Ala-Glu-Asp-Gli (AEDG), extremos libres'],
       ['Longitud', 'Tetrapéptido, 4 aminoácidos'],
@@ -1140,6 +1232,7 @@ const FICHA_ES = {
     ],
   },
   'mots-c': {
+    priceTable: true,
     rows: [
       ['Secuencia', 'MRWQEMGYIFYPRKLR (Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg)'],
       ['Longitud', '16 aminoácidos, extremos libres (H-…-OH)'],
@@ -1216,6 +1309,7 @@ const FICHA_ES = {
     ],
   },
   'nad-plus': {
+    priceTable: true,
     rows: [
       ['Tipo de molécula', 'Dinucleótido, no es un péptido'],
       ['Estructura', 'Nicotinamida mononucleótido y adenosina monofosfato unidos por un puente pirofosfato'],
@@ -1253,6 +1347,10 @@ const FICHA_ES = {
     ],
   },
   'ahk-cu': {
+    massStep: 'La identidad por espectrometría de masas coincide con la masa esperada. La ' +
+      '<a href="es/tools/peptide-molecular-weight/">calculadora de peso molecular</a> da la del tripéptido ' +
+      'sin cobre (AHK: 354,20 monoisotópica); el complejo con cobre pesa más, como se explica arriba.',
+    priceTable: true,
     rows: [
       ['Secuencia', 'Ala-His-Lis (AHK) con cobre(II)'],
       ['Longitud', 'Tripéptido, 3 aminoácidos'],
@@ -1284,6 +1382,9 @@ const FICHA_ES = {
         a: 'La albúmina humana empieza por Asp-Ala-His-Lys (DAHK), y AHK son sus posiciones 2 a 4. En DAHK la ' +
            'histidina queda en la posición 3, que es el motivo clásico de unión de cobre de la albúmina; en ' +
            'AHK, como en GHK, queda en la 2. No son el mismo sitio de unión.' },
+      { q: '¿De qué color es el AHK-Cu?',
+        a: 'Azul, igual que GHK-Cu. El color viene del cobre unido al tripéptido, así que no sirve para ' +
+           'distinguir un compuesto del otro: los separa la masa, 14 unidades mayor en AHK-Cu.' },
     ],
   },
   // El agua no es un péptido: no lleva COA de pureza, así que en vez de «qué revisar
@@ -1369,6 +1470,9 @@ function priceTableEs(p, n) {
     ? `El precio de ${n} depende de la concentración del vial y de cuántos viales se piden juntos. El vial
 individual de ${p.mg} cuesta ${usd(single.z.price)}, ${usd(single.mg)} por miligramo. Lo más barato por
 miligramo es el ${packEs(lo.z)} de ${lo.x.mg}, a ${usd(lo.mg)} por mg.`
+    : labels.length === 1
+    ? `${n} se vende en vial de ${p.mg}, solo por unidad: ${usd(single.z.price)} por vial, ${usd(single.mg)} por
+miligramo.`
     : `${n} se vende en vial de ${p.mg} y el precio depende de cuántos viales se piden juntos. El vial
 individual cuesta ${usd(single.z.price)}, ${usd(single.mg)} por miligramo, y en el ${packEs(lo.z)} baja a
 ${usd(lo.mg)} por mg.`}</p>
@@ -1376,7 +1480,7 @@ ${usd(lo.mg)} por mg.`}</p>
 <thead><tr><th>Presentación</th>${labels.map((l) => `<th>${SIZE_ES[l] || l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="es/product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (agotado)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
 </table></div>
-<p>Los packs llevan descuento sobre el precio del vial: ${saves.join(', ')}. Los precios están en
+<p>${saves.length ? `Los packs llevan descuento sobre el precio del vial: ${saves.join(', ')}. ` : ''}Los precios están en
 dólares y son los mismos en todo Panamá; el envío cuesta $4 y es gratis en pedidos sobre $100.${agotadas.length ? ` ${agotadas.join(' y ')} está agotado por ahora.` : ''}</p>`;
 }
 
@@ -1509,6 +1613,9 @@ const FICHA_EN = {
       'study, published in 2007, describes it as human GHRH 1-44 with a trans-3-hexenoyl group on tyrosine 1. ' +
       'That modification makes it resistant to the enzyme dipeptidyl peptidase IV and slowed its degradation ' +
       'in plasma in vitro compared with natural GHRH. The same work characterized it in rat, dog and pig.',
+    massStep: 'Identity by mass spectrometry matches the expected mass: near 5,133 (monoisotopic) or 5,136 ' +
+      '(average). The <a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns ' +
+      '5,037.64 for the 44 amino acids with free termini; the hexenoyl group and the C-terminal amide add 95.07.',
     refs: [
       ['Ferdinandi ES, Brazeau P, High K, et al. Non-clinical pharmacology and safety evaluation of TH9507, a human growth hormone-releasing factor analogue. Basic Clin Pharmacol Toxicol. 2007;100(1):49-58.', 'https://doi.org/10.1111/j.1742-7843.2007.00008.x'],
     ],
@@ -1568,6 +1675,542 @@ const FICHA_EN = {
            'calculator.' },
     ],
   },
+  // Las catorce fichas restantes (2026-12-24): traducción de FICHA_ES, sin datos nuevos.
+  'bpc-157': {
+    rows: [
+      ['Sequence', 'Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val (GEPPPGKPADDAGLV), free termini'],
+      ['Length', 'Pentadecapeptide, 15 amino acids'],
+      ['Formula', 'C62H98N16O22, 1419.5 g/mol (PubChem CID 9941957)'],
+      ['Monoisotopic mass', '1418.70'],
+      ['Development code / other names', 'PL 14736, PLD-116, bepecin'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For BPC-157, mass spectrometry should show the [M+H]+ ion near 1419.7, or the doubly charged ' +
+      '[M+2H]2+ ion near 710.4. The sequence has three prolines in a row, and the usual synthesis impurity ' +
+      'from that stretch is the sequence one proline short, about 97 lower in mass. If the vial is sold as a ' +
+      'salt (acetate or arginate), the certificate should say so, because the counterion changes the weight ' +
+      'of the powder but not the mass of the peptide the spectrometer measures.',
+    priceTable: true,
+    lit: 'BPC-157 was described in 1993 by the group of Predrag Sikirić, at the Department of Pharmacology of ' +
+      'the University of Zagreb School of Medicine. They started from a gastric juice protein of about 40,000 ' +
+      'in mass that they named BPC, and characterized a 15-amino-acid fragment of that protein, BPC 157. That ' +
+      'work and the studies that followed from the same group were done in animal models of tissue injury, in ' +
+      'several species, with the rat as the most used model.',
+    refs: [
+      ['Sikirić P, Petek M, Rucman R, Seiwerth S, Grabarević Z, Rotkvić I, et al. A new gastric juice peptide, BPC. An overview of the stomach-stress-organoprotection hypothesis and beneficial effects of BPC. J Physiol Paris. 1993;87(5):313-27.', 'https://doi.org/10.1016/0928-4257(93)90038-u'],
+      ['Sikiric P, Rucman R, Turkovic B, Sever M, Klicek R, Radic B, et al. Novel Cytoprotective Mediator, Stable Gastric Pentadecapeptide BPC 157. Vascular Recruitment and Gastrointestinal Tract Healing. Curr Pharm Des. 2018;24(18):1990-2001.', 'https://doi.org/10.2174/1381612824666180608101119'],
+    ],
+    faq: [
+      { q: 'What is the sequence of BPC-157?',
+        a: 'GEPPPGKPADDAGLV: fifteen standard amino acids, all in the L form, with free termini. Its formula ' +
+           'is C62H98N16O22 and its molecular weight is 1419.5 g/mol.' },
+      { q: 'Are BPC-157 and BPC the same?',
+        a: 'No. BPC is the gastric juice protein, of about 40,000 in mass, described by the Zagreb group. ' +
+           'BPC-157 is a synthetic 15-amino-acid fragment of that protein, and it is the one that is sold and analyzed.' },
+    ],
+  },
+  'tirzepatide': {
+    rows: [
+      ['Sequence', 'Y-Aib-EGTFTSDYSI-Aib-LDKIAQ-K*-AFVQWLIAGGPSSGAPPPS-NH2 (K* = acylated Lys20)'],
+      ['Length', '39 amino acids, amidated C-terminus'],
+      ['Modifications', 'Aib (α-aminoisobutyric acid) at positions 2 and 13; Lys20 linked to eicosanedioic acid (C20) through γ-Glu and two AEEA units (8-amino-3,6-dioxaoctanoic acid)'],
+      ['Monoisotopic mass', '4810.52'],
+      ['Development code', 'LY3298176'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'Tirzepatide weighs about 4,813 g/mol, so mass spectrometry gives multiply charged ions (for example ' +
+      '[M+3H]3+ near 1,605 and [M+4H]4+ near 1,204) that are converted into a deconvoluted mass, near 4,810.5 ' +
+      '(monoisotopic) or 4,813.5 (average). The certificate should say which one it reports. An impurity ' +
+      'specific to this compound is the peptide without its lipid chain or with an incomplete one: it weighs ' +
+      'about 743 less when the whole chain is missing, which is why HPLC purity should come alongside the mass.',
+    // La calculadora del sitio no admite Aib ni la cadena lipídica: igual que en retatrutide.
+    massStep: 'Identity by mass spectrometry matches the expected mass: near 4,810.5 (monoisotopic) or 4,813.5 ' +
+      '(average). Tirzepatide carries two non-standard amino acids and a lipid chain, so a calculator built on ' +
+      'the 20 standard amino acids does not reproduce that mass. Compare it with the figure on this page.',
+    priceTable: true,
+    lit: 'Tirzepatide was developed at Eli Lilly under the code LY3298176, as a peptide modified with a fatty ' +
+      'acid that activates the GIP and GLP-1 receptors. In 2020, Willard and colleagues studied its signaling ' +
+      'in vitro, in cell lines expressing those receptors: at the GIP receptor it behaved like native GIP, and ' +
+      'at the GLP-1 receptor it favored cAMP production over β-arrestin recruitment.',
+    refs: [
+      ['Willard FS, Douros JD, Gabe MB, et al. Tirzepatide is an imbalanced and biased dual GIP and GLP-1 receptor agonist. JCI Insight. 2020;5(17):e140532.', 'https://doi.org/10.1172/jci.insight.140532'],
+    ],
+    faq: [
+      { q: 'Are GLP2-T and tirzepatide the same?',
+        a: 'Yes. GLP2-T is the name this catalog uses for tirzepatide (development code LY3298176). ' +
+           'Its formula is C225H348N48O68 and its molecular weight is about 4,813 g/mol.' },
+      { q: 'What is the difference between tirzepatide and retatrutide?',
+        a: 'Both are 39-amino-acid peptides carrying a C20 fatty acid, but tirzepatide activates two receptors ' +
+           '(GIP and GLP-1) and retatrutide three (GIP, GLP-1 and glucagon). The sequence differs at several ' +
+           'positions, retatrutide carries one AEEA unit instead of two, and its mass is lower, about 4,731 g/mol. ' +
+           'Each has its own page and batch in the catalog.' },
+    ],
+  },
+  'ghk-cu': {
+    rows: [
+      ['Sequence', 'Gly-His-Lys (GHK) with copper(II)'],
+      ['Length', 'Tripeptide, 3 amino acids'],
+      ['Other names', 'Copper tripeptide-1, prezatide copper'],
+      ['Tripeptide without copper', 'C14H24N6O4, 340.38 g/mol (PubChem CID 73587)'],
+      ['Form', 'Blue lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For GHK-Cu, mass spectrometry may report the tripeptide alone (340.4 g/mol; [M+H]+ ion near 341.2) ' +
+      'or the copper complex (near 402-404 depending on how the charge is counted). Either is valid if the ' +
+      'certificate says which one it reports. The color can also be checked by eye: the copper complex is ' +
+      'blue, and a white powder in a GHK-Cu vial is a reason to ask for the certificate before opening it.',
+    massStep: 'Identity by mass spectrometry matches the expected mass. The ' +
+      '<a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns the tripeptide ' +
+      'without copper (GHK: 340.19 monoisotopic); the copper complex weighs more, as described above.',
+    priceTable: true,
+    lit: 'The tripeptide GHK was isolated from human serum in 1973, in the work of Loren Pickart and Melvin ' +
+      'Thaler, as a factor that prolonged the survival of normal liver cells in culture. Its synthesis was ' +
+      'published the same year. Since then it has been studied mostly bound to copper(II), and the two most ' +
+      'cited reviews of the complex, from 2015 and 2018, bring together the work in cell models and in gene ' +
+      'expression data.',
+    refs: [
+      ['Pickart L, Thaler MM. Tripeptide in human serum which prolongs survival of normal liver cells and stimulates growth in neoplastic liver. Nat New Biol. 1973;243(124):85-7.', 'https://pubmed.ncbi.nlm.nih.gov/4349963/'],
+      ['Pickart L, Vasquez-Soltero JM, Margolina A. GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration. Biomed Res Int. 2015.', 'https://doi.org/10.1155/2015/648108'],
+      ['Pickart L, Margolina A. Regenerative and Protective Actions of the GHK-Cu Peptide in the Light of the New Gene Data. Int J Mol Sci. 2018;19(7):1987.', 'https://doi.org/10.3390/ijms19071987'],
+    ],
+    faq: [
+      { q: 'Are GHK-Cu and AHK-Cu the same?',
+        a: 'No. GHK-Cu is Gly-His-Lys with copper (copper tripeptide-1). AHK-Cu replaces the glycine with ' +
+           'alanine (Ala-His-Lys with copper, copper tripeptide-3). They are different compounds and each has ' +
+           'its own page and batch in the catalog.' },
+      { q: 'What is the difference between GHK-Cu 50 mg and 100 mg?',
+        a: 'Only the amount per vial. It is the same compound, with the same formula and the same analysis per batch.' },
+      { q: 'What color is GHK-Cu?',
+        a: 'Blue. The color comes from the copper bound to the tripeptide. A white powder in a GHK-Cu vial is ' +
+           'a reason to ask for the batch certificate before opening it.' },
+    ],
+  },
+  'tb-500': {
+    rows: [
+      ['Sequence', 'Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH (Ac-LKKTETQ), acetylated N-terminus'],
+      ['Length', 'Heptapeptide, residues 17-23 of thymosin β4'],
+      ['Modification', 'Acetyl group on the N-terminus'],
+      ['Monoisotopic mass', '888.49'],
+      ['Other names', 'TB500, acetylated thymosin β4 fragment 17-23 (PubChem CID 62707662)'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For TB-500, mass spectrometry should show the [M+H]+ ion near 889.5, or [M+2H]2+ near 445.3. A ' +
+      'peak near 847.5 points to the heptapeptide without the acetyl group, 42 lower in mass: acetylation ' +
+      'does not show in the sequence and only the mass confirms it. If the certificate gives a mass near ' +
+      '4,963, the vial contains full-length thymosin β4 and not the fragment, which is a different compound.',
+    massStep: 'Identity by mass spectrometry matches the expected mass, 888.49 (monoisotopic). The ' +
+      '<a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns 846.48 for LKKTETQ ' +
+      'with free termini; the acetyl group adds 42.01.',
+    priceTable: true,
+    lit: 'Thymosin β4 was sequenced in 1981 in the laboratory of Allan Goldstein, from bovine thymus. In 1991 ' +
+      'Safer, Elzinga and Nachmias showed that it is the same molecule as the platelet peptide Fx, which forms ' +
+      'a 1:1 complex with monomeric actin and prevents its polymerization. In 2003 Philp, Kleinman and ' +
+      'colleagues, at the NIH, found that a seven-amino-acid actin-binding motif was enough for endothelial ' +
+      'cell migration in culture and for sprouting in chick aorta. TB-500 is that motif, LKKTETQ, with an ' +
+      'acetylated N-terminus.',
+    refs: [
+      ['Low TL, Hu SK, Goldstein AL. Complete amino acid sequence of bovine thymosin beta 4: a thymic hormone that induces terminal deoxynucleotidyl transferase activity in thymocyte populations. Proc Natl Acad Sci U S A. 1981;78(2):1162-6.', 'https://doi.org/10.1073/pnas.78.2.1162'],
+      ['Safer D, Elzinga M, Nachmias VT. Thymosin beta 4 and Fx, an actin-sequestering peptide, are indistinguishable. J Biol Chem. 1991;266(7):4029-32.', 'https://pubmed.ncbi.nlm.nih.gov/1999398/'],
+      ['Philp D, Huff T, Gho YS, Hannappel E, Kleinman HK. The actin binding site on thymosin beta4 promotes angiogenesis. FASEB J. 2003;17(14):2103-5.', 'https://doi.org/10.1096/fj.03-0121fje'],
+    ],
+    faq: [
+      { q: 'Are TB-500 and thymosin beta-4 the same?',
+        a: 'No. Thymosin β4 is a 43-amino-acid protein, acetylated at the N-terminus, with the formula ' +
+           'C212H350N56O78S and about 4,963 g/mol. TB-500 is the seven-amino-acid fragment Ac-LKKTETQ, with ' +
+           'the formula C38H68N10O14 and about 889 g/mol. The mass on the certificate tells which of the two the vial contains.' },
+      { q: 'What is the sequence of TB-500?',
+        a: 'Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH: seven amino acids, residues 17 to 23 of thymosin β4, with an ' +
+           'acetyl group on the N-terminus. Without that acetyl the mass drops by 42.' },
+    ],
+  },
+  'mots-c': {
+    rows: [
+      ['Sequence', 'MRWQEMGYIFYPRKLR (Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg)'],
+      ['Length', '16 amino acids, free termini (H-…-OH)'],
+      ['Origin of the sequence', 'Short open reading frame within the 12S rRNA gene of mitochondrial DNA'],
+      ['Monoisotopic mass', '2173.11'],
+      ['Other names', 'Mitochondrial open reading frame of the 12S rRNA-c (PubChem CID 146675088)'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'MOTS-c weighs about 2,175 g/mol, so mass spectrometry usually shows it with several charges: ' +
+      '[M+2H]2+ near 1087.6 and [M+3H]3+ near 725.4, which correspond to a monoisotopic mass of 2173.1 ' +
+      '(2174.6 average). The sequence has two methionines, and methionine oxidizes easily: a peak 16 units ' +
+      'heavier is the usual impurity and HPLC purity should resolve it. Like most synthetic peptides, it is ' +
+      'usually supplied as a trifluoroacetate salt, and the certificate should say whether the percentage is ' +
+      'purity or peptide content.',
+    priceTable: true,
+    lit: 'MOTS-c was described in 2015 by Changhan Lee, Pinchas Cohen and colleagues, at the University of ' +
+      'Southern California, as a 16-amino-acid peptide encoded by a short open reading frame within the 12S ' +
+      'rRNA gene of mitochondrial DNA. That is where its name comes from: mitochondrial open reading frame of ' +
+      'the 12S rRNA-c. In 2018 the Lee laboratory reported that, in cells under metabolic stress, the peptide ' +
+      'moves to the nucleus and regulates the expression of nuclear genes.',
+    refs: [
+      ['Kim KH, Son JM, Benayoun BA, Lee C. The Mitochondrial-Encoded Peptide MOTS-c Translocates to the Nucleus to Regulate Nuclear Gene Expression in Response to Metabolic Stress. Cell Metab. 2018;28(3):516-524.', 'https://doi.org/10.1016/j.cmet.2018.06.008'],
+    ],
+    faq: [
+      { q: 'Is MOTS-c encoded in nuclear DNA?',
+        a: 'No. Its sequence is in mitochondrial DNA, within the 12S ribosomal RNA gene. That is why it is ' +
+           'called a mitochondrial-derived peptide.' },
+      { q: 'Are MOTS-c and humanin the same?',
+        a: 'No. Both are peptides encoded in mitochondrial DNA, but humanin comes from the 16S rRNA region ' +
+           'and MOTS-c from the 12S region. Their sequences differ and MOTS-c has 16 amino acids.' },
+    ],
+  },
+  'nad-plus': {
+    art: 'an',
+    rows: [
+      ['Type of molecule', 'Dinucleotide, not a peptide'],
+      ['Structure', 'Nicotinamide mononucleotide and adenosine monophosphate joined by a pyrophosphate bridge'],
+      ['Formula', 'C21H27N7O14P2, 663.4 g/mol (PubChem CID 5892)'],
+      ['Monoisotopic mass', '663.11'],
+      ['Other names', 'Nadide, β-NAD, coenzyme I, diphosphopyridine nucleotide (DPN), cozymase'],
+      ['Form', 'White or off-white powder in a sealed vial'],
+    ],
+    massStep: 'Identity matches the expected mass (663.11 monoisotopic) or the retention time of a reference ' +
+      'standard by HPLC.',
+    coa: 'NAD+ is a small molecule, so identity is checked by HPLC against a reference standard (same ' +
+      'retention time) and by mass spectrometry: [M+H]+ near 664.1 in positive mode or [M-H]- near 662.1 in ' +
+      'negative mode. The usual impurities are its hydrolysis products, nicotinamide and ADP-ribose, and the ' +
+      'reduced form, NADH, which absorbs at 340 nm while NAD+ does not. The certificate should say whether ' +
+      'the product is the free acid (CAS 53-84-9) or a salt.',
+    priceTable: true,
+    lit: 'In 1906 Arthur Harden and William John Young found that yeast juice stopped fermenting after ' +
+      'dialysis and recovered that ability when the boiled dialysate was added back. There was a small, ' +
+      'heat-stable factor, which they called co-ferment and which later became known as cozymase. Hans von ' +
+      'Euler-Chelpin established that it was a nucleotide, and he and Harden shared the 1929 Nobel Prize in ' +
+      'Chemistry. Today it is studied in cell and animal models as a coenzyme of redox reactions and as a ' +
+      'substrate of enzymes that consume it, such as the sirtuins; the review by Cantó, Menzies and Auwerx ' +
+      '(2015) brings that work together.',
+    refs: [
+      ['Harden A, Young WJ. The alcoholic ferment of yeast-juice. Proc R Soc Lond B. 1906;77(519):405-20.', 'https://doi.org/10.1098/rspb.1906.0029'],
+      ['Cantó C, Menzies KJ, Auwerx J. NAD+ Metabolism and the Control of Energy Homeostasis: A Balancing Act between Mitochondria and the Nucleus. Cell Metab. 2015;22(1):31-53.', 'https://doi.org/10.1016/j.cmet.2015.05.023'],
+    ],
+    faq: [
+      { q: 'Is NAD+ a peptide?',
+        a: 'No. It is a dinucleotide: two nucleotides, one carrying nicotinamide and the other adenine, joined ' +
+           'through their phosphate groups. It has no amino acids and no peptide bonds. It sits in the catalog ' +
+           'next to the peptides because it is studied in the same models of mitochondrial function.' },
+      { q: 'Are NAD+ and NADH the same?',
+        a: 'No. They are the two forms of the same redox pair: NAD+ is the oxidized form and NADH the reduced ' +
+           'one, which carries one more hydride ion. They are told apart in the laboratory because NADH ' +
+           'absorbs light at 340 nm and NAD+ does not.' },
+    ],
+  },
+  'ipamorelin': {
+    rows: [
+      ['Sequence', 'Aib-His-D-2-Nal-D-Phe-Lys-NH2'],
+      ['Length', 'Pentapeptide, amidated C-terminus'],
+      ['Non-standard amino acids', 'Aib (α-aminoisobutyric acid) and D-2-naphthylalanine'],
+      ['Monoisotopic mass', '711.39'],
+      ['Development code', 'NNC 26-0161'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For ipamorelin, mass spectrometry should show the [M+H]+ ion near 712.4, which is the monoisotopic ' +
+      'mass (711.39) plus a proton. Because the sequence carries two D-amino acids, high HPLC purity matters ' +
+      'more than usual: isomers with the wrong chirality have the same mass and only chromatography separates them.',
+    massStep: 'Identity by mass spectrometry matches the expected mass: the [M+H]+ ion near 712.4. Aib and ' +
+      'D-2-naphthylalanine are not standard amino acids, so that mass does not come out of a sequence ' +
+      'calculator: it is taken from the formula, C38H49N9O5.',
+    priceTable: true,
+    lit: 'Ipamorelin was developed at Novo Nordisk and described by Raun and colleagues in 1998 as the first ' +
+      'selective growth hormone secretagogue. It came out of a series of compounds derived from GHRP-1 from ' +
+      'which the central Ala-Trp dipeptide was removed. That work characterized it in rat pituitary cells and ' +
+      'in swine, and its selectivity was defined by the fact that, unlike GHRP-6 and GHRP-2, it did not raise ' +
+      'ACTH or cortisol in the models studied.',
+    refs: [
+      ['Raun K, Hansen BS, Johansen NL, et al. Ipamorelin, the first selective growth hormone secretagogue. Eur J Endocrinol. 1998;139(5):552-61.', 'https://doi.org/10.1530/eje.0.1390552'],
+    ],
+    faq: [
+      { q: 'What is the sequence of ipamorelin?',
+        a: 'Aib-His-D-2-Nal-D-Phe-Lys-NH2: five amino acids, two of them in the D form, with an amidated ' +
+           'C-terminus. Its formula is C38H49N9O5 and its molecular weight is 711.9 g/mol.' },
+      { q: 'Is ipamorelin the same as GHRP-6?',
+        a: 'No. Both act on the ghrelin receptor, but ipamorelin is a pentapeptide that came out of a series ' +
+           'derived from GHRP-1, and GHRP-6 is a hexapeptide. The original publication tells them apart by ' +
+           'their selectivity in the models studied.' },
+      { q: 'What is the Aib in the sequence?',
+        a: 'α-Aminoisobutyric acid: an amino acid with two methyl groups on the α-carbon, which is why it has ' +
+           'no D or L form. It is not one of the 20 standard amino acids, so the formula of ipamorelin does ' +
+           'not come out of an ordinary sequence calculator.' },
+    ],
+  },
+  'pt-141': {
+    compound: 'PT-141',
+    rows: [
+      ['Sequence', 'Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH'],
+      ['Length', 'Cyclic heptapeptide, free-acid C-terminus'],
+      ['Non-standard amino acids', 'Norleucine (Nle) and D-phenylalanine'],
+      ['Cyclization', 'Lactam bridge between the side chain of Asp 2 and that of Lys 7 (23-atom ring)'],
+      ['Monoisotopic mass', '1024.52'],
+      ['Other names', 'Bremelanotide (PubChem CID 9941379)'],
+    ],
+    coa: 'For PT-141, mass spectrometry should show the [M+H]+ ion near 1025.5, or [M+2H]2+ near 513.3. A ' +
+      'peak about 18 higher, near 1043.5, is the linear heptapeptide that did not cyclize. Melanotan II has ' +
+      'the same ring but ends in an amide and weighs almost 1 less (C50H69N15O9, [M+H]+ ion near 1024.5), so ' +
+      'the mass only separates them if the certificate reports it with decimals; HPLC purity has to cover ' +
+      'that possibility.',
+    massStep: 'Identity by mass spectrometry matches the expected mass: the [M+H]+ ion near 1025.5. ' +
+      'Norleucine and the lactam ring are outside what a sequence calculator handles, so that mass is taken ' +
+      'from the formula, C50H68N14O10.',
+    priceTable: true,
+    lit: 'The ring of PT-141 comes from the work of Fahad Al-Obeidi, Mac Hadley and Victor Hruby at the ' +
+      'University of Arizona, published in 1989. Using molecular dynamics they designed a series of cyclic ' +
+      'fragments of α-melanotropin closed by a lactam bridge between Asp and Lys, and tested them on frog and ' +
+      'lizard skin. The 23-atom ring was the most potent of the series. One of those compounds, with an ' +
+      'amidated C-terminus, is melanotan II; PT-141 is the same structure with a free-acid C-terminus.',
+    refs: [
+      ['Al-Obeidi F, Castrucci AM, Hadley ME, Hruby VJ. Potent and prolonged acting cyclic lactam analogues of alpha-melanotropin: design based on molecular dynamics. J Med Chem. 1989;32(12):2555-61.', 'https://doi.org/10.1021/jm00132a010'],
+    ],
+    faq: [
+      { q: 'Are PT-141 and melanotan II the same?',
+        a: 'No. They share the ring Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys], but melanotan II ends in an ' +
+           'amide (C50H69N15O9, 1024.2 g/mol) and PT-141 in a free acid (C50H68N14O10, 1025.2 g/mol). They are ' +
+           'different compounds.' },
+      { q: 'What is the sequence of PT-141?',
+        a: 'Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH: seven amino acids, one of them norleucine and another ' +
+           'in the D form, with a lactam bridge between Asp and Lys that closes the ring.' },
+    ],
+  },
+  'kisspeptin': {
+    rows: [
+      ['Sequence', 'Tyr-Asn-Trp-Asn-Ser-Phe-Gly-Leu-Arg-Phe-NH2 (YNWNSFGLRF-NH2)'],
+      ['Length', 'Decapeptide, amidated C-terminus'],
+      ['Origin of the sequence', 'Residues 45-54 of human kisspeptin-54 (metastin)'],
+      ['Monoisotopic mass', '1301.63'],
+      ['Other names', 'KP-10, metastin 45-54 (PubChem CID 25240297)'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For kisspeptin-10, mass spectrometry should show the [M+H]+ ion near 1302.6, or [M+2H]2+ near ' +
+      '651.8. The amidated C-terminus (the RF-amide motif) is part of the identity: the free-acid version ' +
+      'weighs almost 1 more and the mass only tells them apart if it is given with decimals, so the ' +
+      'certificate should pair it with HPLC purity.',
+    massStep: 'Identity by mass spectrometry matches the expected mass, 1301.63 (monoisotopic). The ' +
+      '<a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns 1302.61 for ' +
+      'YNWNSFGLRF with a free-acid C-terminus; the amide weighs 0.98 less.',
+    priceTable: true,
+    lit: 'The KiSS-1 gene was described in 1996 by Lee, Welch and colleagues as a metastasis suppressor gene ' +
+      'in melanoma cells. In 2001 two groups identified its products as ligands of the orphan receptor GPR54: ' +
+      'the Ohtaki group, at Takeda, isolated from human placenta a 54-amino-acid peptide with an amidated ' +
+      'C-terminus that it named metastin, and the group of Kotani and Parmentier, in Brussels, isolated forms ' +
+      'of 54, 14 and 13 amino acids with the same RF-amide end and named them kisspeptins. They characterized ' +
+      'them in CHO cells expressing the receptor and in the rat. Kisspeptin-10 is the 10-amino-acid ' +
+      'C-terminal stretch shared by all those forms.',
+    refs: [
+      ['Lee JH, Miele ME, Hicks DJ, Phillips KK, Trent JM, Weissman BE, et al. KiSS-1, a novel human malignant melanoma metastasis-suppressor gene. J Natl Cancer Inst. 1996;88(23):1731-7.', 'https://doi.org/10.1093/jnci/88.23.1731'],
+      ['Ohtaki T, Shintani Y, Honda S, Matsumoto H, Hori A, Kanehashi K, et al. Metastasis suppressor gene KiSS-1 encodes peptide ligand of a G-protein-coupled receptor. Nature. 2001;411(6837):613-7.', 'https://doi.org/10.1038/35079135'],
+      ['Kotani M, Detheux M, Vandenbogaerde A, Communi D, Vanderwinden JM, Le Poul E, et al. The metastasis suppressor gene KiSS-1 encodes kisspeptins, the natural ligands of the orphan G protein-coupled receptor GPR54. J Biol Chem. 2001;276(37):34631-6.', 'https://doi.org/10.1074/jbc.M104847200'],
+    ],
+    faq: [
+      { q: 'Are kisspeptin-10 and kisspeptin-54 the same?',
+        a: 'No. Kisspeptin-54, also called metastin, is the 54-amino-acid peptide isolated from human ' +
+           'placenta. Kisspeptin-10 is its last 10 amino acids (45-54), YNWNSFGLRF-NH2, with the formula ' +
+           'C63H83N17O14 and 1302.4 g/mol.' },
+      { q: 'What is the sequence of kisspeptin-10?',
+        a: 'YNWNSFGLRF-NH2: ten standard amino acids with an amidated C-terminus, which is the RF-amide motif ' +
+           'common to all kisspeptins. It is the human sequence, the one under CAS 374675-21-5.' },
+    ],
+  },
+  'ahk-cu': {
+    rows: [
+      ['Sequence', 'Ala-His-Lys (AHK) with copper(II)'],
+      ['Length', 'Tripeptide, 3 amino acids'],
+      ['Difference from GHK-Cu', 'Alanine instead of glycine at position 1: one more methyl group (+14.02)'],
+      ['Tripeptide without copper', 'C15H26N6O4, 354.41 g/mol (PubChem CID 7408502)'],
+      ['Other names', 'L-alanyl-L-histidyl-L-lysine-copper(II)'],
+      ['Form', 'Blue lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For AHK-Cu, mass spectrometry may report the tripeptide alone (monoisotopic 354.20; [M+H]+ ion ' +
+      'near 355.2) or the copper complex (near 416.1 with copper-63 and 418.1 with copper-65). Those values ' +
+      'sit 14 units above those of GHK-Cu, and that difference is how to confirm the vial is not the other ' +
+      'tripeptide. CAS 682809-81-0 corresponds in PubChem to the monohydrochloride salt of the complex, so ' +
+      'the certificate should say which form was weighed.',
+    massStep: 'Identity by mass spectrometry matches the expected mass. The ' +
+      '<a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns the tripeptide ' +
+      'without copper (AHK: 354.20 monoisotopic); the copper complex weighs more, as described above.',
+    priceTable: true,
+    lit: 'AHK-Cu has far less literature than GHK-Cu, and almost everything published on copper complexes of ' +
+      'tripeptides deals with the latter. The sequence AHK is that of positions 2 to 4 of the N-terminus of ' +
+      'human albumin (Asp-Ala-His-Lys), a copper-binding site that has been studied separately: in 2001 ' +
+      'Bar-Or and colleagues reported in vitro that an analog of that stretch, DAHK, prevented the ' +
+      'copper-induced formation of reactive oxygen species.',
+    refs: [
+      ['Bar-Or D, Rael LT, Lau EP, et al. An Analog of the Human Albumin N-Terminus (Asp-Ala-His-Lys) Prevents Formation of Copper-Induced Reactive Oxygen Species. Biochem Biophys Res Commun. 2001;284(3):856-62.', 'https://doi.org/10.1006/bbrc.2001.5042'],
+    ],
+    faq: [
+      { q: 'What is the difference between AHK-Cu and GHK-Cu?',
+        a: 'One amino acid. GHK-Cu starts with glycine and AHK-Cu with alanine, which has one more methyl ' +
+           'group. That is why the tripeptide without copper weighs 354.4 g/mol for AHK against 340.4 for ' +
+           'GHK, and in mass analysis every ion comes out 14 units higher. In both, the histidine is at ' +
+           'position 2.' },
+      { q: 'How is AHK related to albumin?',
+        a: 'Human albumin begins with Asp-Ala-His-Lys (DAHK), and AHK is its positions 2 to 4. In DAHK the ' +
+           'histidine sits at position 3, which is the classic copper-binding motif of albumin; in AHK, as in ' +
+           'GHK, it sits at position 2. They are not the same binding site.' },
+      { q: 'What color is AHK-Cu?',
+        a: 'Blue, the same as GHK-Cu. The color comes from the copper bound to the tripeptide, so it does not ' +
+           'tell one compound from the other: the mass does, 14 units higher for AHK-Cu.' },
+    ],
+  },
+  'cjc-1295-no-dac': {
+    compound: 'CJC-1295 no DAC',
+    rows: [
+      ['Sequence', 'Y-D-Ala-DAIFTQSYRKVLAQLSARKLLQDILSR-NH2'],
+      ['Length', '29 amino acids (human GRF 1-29), amidated C-terminus'],
+      ['Substitutions', 'D-Ala2, Gln8, Ala15 and Leu27 relative to native GRF (Ala2, Asn8, Gly15, Met27)'],
+      ['Monoisotopic mass', '3365.89'],
+      ['Other names', 'Mod GRF 1-29, tetrasubstituted GRF(1-29)'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For CJC-1295 without DAC, mass spectrometry usually shows multiply charged ions: [M+3H]3+ near ' +
+      '1,123.0 and [M+4H]4+ near 842.5, which correspond to a monoisotopic mass of 3,365.89 (3,367.9 g/mol ' +
+      'average). If the mass comes out near 3,647, the vial contains the version with DAC, which carries an ' +
+      'extra lysine with a maleimide group. The D-alanine at position 2 has the same mass as L-alanine, so ' +
+      'only chromatography detects that chirality error.',
+    massStep: 'Identity by mass spectrometry matches the expected mass, 3,365.89 (monoisotopic). The ' +
+      '<a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns 3,366.87 for the 29 ' +
+      'amino acids with a free-acid C-terminus; the amide weighs 0.98 less.',
+    priceTable: true,
+    lit: 'The name CJC-1295 comes from ConjuChem, in Montreal. In 2005, Jetté and colleagues described ' +
+      'CJC-1295 as a form of human GRF 1-29 with four substitutions to which a lysine carrying a ' +
+      'maleimidopropionamide group, which binds albumin, is added at the C-terminus. CJC-1295 without DAC is ' +
+      'that same 29-amino-acid peptide without the added lysine. In that work the conjugates were studied ' +
+      'against dipeptidyl peptidase IV in vitro, in cultured rat anterior pituitary cells and in the rat.',
+    refs: [
+      ['Jetté L, Léger R, Thibaudeau K, et al. Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats: identification of CJC-1295 as a long-lasting GRF analog. Endocrinology. 2005;146(7):3052-8.', 'https://doi.org/10.1210/en.2004-1286'],
+    ],
+    faq: [
+      { q: 'Are CJC-1295 without DAC and with DAC the same?',
+        a: 'No. They share the 29 amino acids with four substitutions, but the version with DAC adds a lysine ' +
+           'carrying a maleimidopropionamide group at the C-terminus. That is why its formula (C165H269N47O46) ' +
+           'and its weight, about 3,647 g/mol, are higher than those of the version without DAC ' +
+           '(C152H252N44O42, 3,367.9 g/mol).' },
+      { q: 'Are CJC-1295 without DAC and Mod GRF 1-29 the same?',
+        a: 'Yes. They are two names for the same peptide: the first 29 amino acids of human GRF with D-Ala2, ' +
+           'Gln8, Ala15 and Leu27, and an amidated C-terminus.' },
+    ],
+  },
+  'igf-1-lr3': {
+    rows: [
+      ['Sequence', 'MFPAMPLSSLFVN-GPRTLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA'],
+      ['Length', '83 amino acids: a 13-residue N-terminal extension plus the 70 of human IGF-1'],
+      ['Modifications', 'Arg in place of Glu at position 3 of IGF-1; three disulfide bridges (Cys6-Cys48, Cys18-Cys61 and Cys47-Cys52 in IGF-1 numbering)'],
+      ['Monoisotopic mass', '9105.35'],
+      ['Other names', 'Long R3 IGF-I, Long [Arg3]-IGF-I'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'IGF-1 LR3 is a protein of about 9,111 g/mol (C400H619N111O115S9 with the three disulfide bridges ' +
+      'closed), so mass spectrometry gives ions with many charges and a deconvoluted mass near 9,111.5 on ' +
+      'average. A mass 6 units higher means the disulfide bridges are not closed. It has three methionines, ' +
+      'and oxidation of one of them adds 16. Proteins of this size are usually produced in bacteria and ' +
+      'folded afterwards, so the certificate should also show HPLC purity, which separates misfolded forms ' +
+      'of the same mass.',
+    massStep: 'Identity by mass spectrometry matches the expected mass, near 9,111.5 on average (9,105.35 ' +
+      'monoisotopic). The <a href="tools/peptide-molecular-weight/">molecular weight calculator</a> returns ' +
+      'the chain with its six cysteines free, 6.05 higher; the three disulfide bridges account for the difference.',
+    priceTable: true,
+    lit: 'IGF-1 LR3 came out of the work of Francis and colleagues at CSIRO in Adelaide (Australia), ' +
+      'published in 1992. They expressed in Escherichia coli analogs of IGF-1 fused to the first 11 amino ' +
+      'acids of porcine growth hormone with an initial methionine, followed by Val-Asn. One of them, Long ' +
+      '[Arg3]-IGF-I, replaces the Glu3 of human IGF-1 with arginine. In rat L6 myoblasts, these analogs were ' +
+      'more potent than native IGF-1 at stimulating protein and DNA synthesis.',
+    refs: [
+      ['Francis GL, Ross M, Ballard FJ, et al. Novel recombinant fusion protein analogues of insulin-like growth factor (IGF)-I indicate the relative importance of IGF-binding protein and receptor binding for enhanced biological potency. J Mol Endocrinol. 1992;8(3):213-23.', 'https://doi.org/10.1677/jme.0.0080213'],
+    ],
+    faq: [
+      { q: 'Are IGF-1 LR3 and IGF-1 the same?',
+        a: 'No. IGF-1 LR3 keeps the 70 amino acids of human IGF-1 with one change, arginine in place of ' +
+           'glutamic acid at position 3, and adds a 13-amino-acid extension at the N-terminus. It weighs ' +
+           'about 9,111 g/mol against about 7,649 for IGF-1.' },
+      { q: 'What does "LR3" mean in IGF-1 LR3?',
+        a: 'The L comes from "Long", for the 13-amino-acid N-terminal extension, and R3 marks the arginine at ' +
+           'position 3 of the IGF-1 sequence.' },
+    ],
+  },
+  'epithalon': {
+    compound: 'epithalon',
+    rows: [
+      ['Sequence', 'Ala-Glu-Asp-Gly (AEDG), free termini'],
+      ['Length', 'Tetrapeptide, 4 amino acids'],
+      ['Formula', 'C14H22N4O9, 390.35 g/mol (PubChem CID 219042)'],
+      ['Monoisotopic mass', '390.14'],
+      ['Other names', 'Epitalon, epithalone, AEDG'],
+      ['Form', 'White lyophilized powder in a sealed vial'],
+    ],
+    coa: 'For epithalon, mass spectrometry should show the [M+H]+ ion near 391.1. The sequence ends in ' +
+      'Asp-Gly, the stretch most prone to forming aspartimide during synthesis: that impurity weighs 18 less ' +
+      '(near 373.1) and, when it opens, can give isoaspartate, which has the same mass as the correct ' +
+      'peptide. That is why in such a short tetrapeptide HPLC purity says as much as the mass.',
+    priceTable: true,
+    lit: 'Epithalon came from the St. Petersburg Institute of Bioregulation and Gerontology, in the group of ' +
+      'Vladimir Khavinson, as a synthetic tetrapeptide modeled on epithalamin, a pineal gland extract. In a ' +
+      '2003 paper, Khavinson, Bondarev and Butyugov added it to a culture of human fetal fibroblasts lacking ' +
+      'telomerase activity and reported expression of the catalytic subunit, enzyme activity and telomere ' +
+      'elongation in those cells.',
+    refs: [
+      ['Khavinson VKh, Bondarev IE, Butyugov AA. Epithalon peptide induces telomerase activity and telomere elongation in human somatic cells. Bull Exp Biol Med. 2003;135(6):590-2.', 'https://doi.org/10.1023/a:1025493705728'],
+    ],
+    faq: [
+      { q: 'Are epithalon and epithalamin the same?',
+        a: 'No. Epithalamin is a pineal gland extract, a mixture. Epithalon is a synthetic tetrapeptide of ' +
+           'defined sequence, Ala-Glu-Asp-Gly, with the formula C14H22N4O9 and 390.35 g/mol.' },
+      { q: 'What is the sequence of epithalon?',
+        a: 'Ala-Glu-Asp-Gly (AEDG): four standard amino acids with free termini. It is the same compound ' +
+           'found written as Epithalon, Epitalon or Epithalone.' },
+    ],
+  },
+  // El agua en inglés: la misma especificación que FICHA_ES['bac-water-10ml'], en la ficha
+  // de 3 ml, que es la que tiene stock en EE. UU. Sin bloque de envío a EE. UU. ni tabla
+  // de precio por mg; nada de reconstitución ni plazos tras abrir.
+  'bac-water': {
+    rows: [
+      ['Composition', 'Sterile water with 0.9% benzyl alcohol (9 mg/mL)'],
+      ['Preservative', 'Benzyl alcohol. It is bacteriostatic: it slows bacterial growth, it does not sterilize'],
+      ['Reference pH', '5.7 (range 4.5 to 7.0), per the USP labeling'],
+      ['Quality', 'Sterile and nonpyrogenic, USP grade'],
+      ['Container', 'Multiple-use, sealed 3 ml or 10 ml vial'],
+      ['Other additives', 'None'],
+    ],
+    checkHead: 'What to check on the vial',
+    checkIntro: 'Bacteriostatic water does not come with a purity certificate the way a peptide does. What ' +
+      'gets checked is that the vial is what the label says and that it arrives intact:',
+    check: [
+      'The label says bacteriostatic water, not sterile or distilled water, and states its volume: 3 or 10 ml.',
+      'The cap and seal arrive intact.',
+      'The liquid is clear and colorless, with no particles or cloudiness.',
+    ],
+    checkMore: 'What each item on the label means, and why the pH and the preservative matter, is covered in ' +
+      '<a href="article/bacteriostatic-water-usp-specification/">Bacteriostatic Water: What the Label Specifies</a>.',
+    lit: 'Benzyl alcohol is the most widely used antimicrobial preservative in multiple-use protein ' +
+      'formulations, and its interaction with dissolved molecules has been studied: it promotes partial ' +
+      'unfolding and, with it, aggregation. In one published comparison it ranked in the middle of the range, ' +
+      'behind m-cresol and phenol and ahead of phenoxyethanol and chlorobutanol. That is why the water ' +
+      'present is part of the experimental condition and not a neutral background.',
+    refs: [
+      ['Bacteriostatic Water for Injection, USP: product labeling. DailyMed, U.S. National Library of Medicine.',
+        'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=69485218-9343-952d-e053-2a91aa0ad4e8'],
+      ['Hutchings RL, Singh SM, Cabello-Villegas J, Mallela KMG. Effect of antimicrobial preservatives on partial ' +
+        'protein unfolding and aggregation. Journal of Pharmaceutical Sciences, 2013;102(2):365-376.',
+        'https://pmc.ncbi.nlm.nih.gov/articles/PMC3990441/'],
+      ['Shi M, McHugh KJ. Strategies for overcoming protein and peptide instability in biodegradable drug ' +
+        'delivery systems. Advanced Drug Delivery Reviews, 2023;199:114904.',
+        'https://pmc.ncbi.nlm.nih.gov/articles/PMC10526705/'],
+    ],
+    faq: [
+      { q: 'Is bacteriostatic water the same as sterile water?',
+        a: 'No. Both are sterile, but sterile water has nothing added and is presented for single use. ' +
+           'Bacteriostatic water carries 0.9% benzyl alcohol, which slows bacterial growth, and that is why ' +
+           'it comes in a multiple-use container.' },
+      { q: 'Is every laboratory water bacteriostatic?',
+        a: 'No. Sterile, distilled and double-distilled water carry no preservative and are different ' +
+           'products. Wherever you buy, check that the label says bacteriostatic water and 0.9% benzyl alcohol.' },
+      { q: 'How long does bacteriostatic water last?',
+        a: 'The printed expiration date applies to the closed container under the conditions on its label. ' +
+           'Once opened, benzyl alcohol is volatile and the container loses preservative over time, so it is ' +
+           'kept closed when not in use and the date it was first opened is noted.' },
+      { q: 'What is the difference between the 3 ml and the 10 ml vial?',
+        a: 'Only the volume. Both have the same composition, 0.9% benzyl alcohol and USP grade. The 10 ml ' +
+           'vial costs less per milliliter.' },
+    ],
+  },
 };
 
 function priceTableEn(p) {
@@ -1586,6 +2229,9 @@ function priceTableEn(p) {
     ? `The price of ${p.name} depends on the amount per vial and on how many vials are ordered together. A single
 ${p.mg} vial is ${usd(single.z.price)}, or ${usd(single.mg)} per milligram. The lowest price per milligram is
 the ${packEn(lo.z)} of ${lo.x.mg}, at ${usd(lo.mg)} per mg.`
+    : labels.length === 1
+    ? `${p.name} is sold in a ${p.mg} vial, by the unit only: ${usd(single.z.price)} per vial, or ${usd(single.mg)}
+per milligram.`
     : `${p.name} is sold in a ${p.mg} vial and the price depends on how many vials are ordered together. A
 single vial is ${usd(single.z.price)}, or ${usd(single.mg)} per milligram, and the ${packEn(lo.z)} brings it
 down to ${usd(lo.mg)} per mg.`}</p>
@@ -1593,7 +2239,7 @@ down to ${usd(lo.mg)} per mg.`}</p>
 <thead><tr><th>Presentation</th>${labels.map((l) => `<th>${l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
 </table></div>
-<p>Packs are discounted from the single-vial price: ${saves.join(', ')}. Prices are in U.S. dollars. ${noUsShipping(p)
+<p>${saves.length ? `Packs are discounted from the single-vial price: ${saves.join(', ')}. ` : ''}Prices are in U.S. dollars. ${noUsShipping(p) || usShipping(p) === 'pa'
     ? `Shipping is $${pa.flat} in Panama and free on orders over $${pa.freeThreshold}.`
     : `Shipping
 is $${us.flat} in the United States (free on orders over $${us.freeThreshold}) and $${pa.flat} in Panama (free
@@ -1604,8 +2250,26 @@ function fichaExtraEn(p) {
   const f = FICHA_EN[p.slug];
   if (!f) return '';
   const n = nameEnFull(p);
+  // El agua: especificación + revisión del vial, sin certificado ni lote (como en ES).
+  if (f.check) {
+    const pres = PRODUCTS.filter((x) => x.name === p.name);
+    return `<h2>${n} specification</h2>
+<dl class="pd-specs pd-tech">${f.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<h2>${f.checkHead}</h2>
+<p>${f.checkIntro}</p>
+<ol>${f.check.map((c) => `<li>${c}</li>`).join('')}</ol>
+<p>${f.checkMore}</p>
+<h2>${n} presentations</h2>
+<ul>${pres.map((x) => `<li><a href="product/${x.slug}/">${n} ${x.mg}</a>: ${x.sizes.map((z) => `${z.label} $${z.price.toFixed(2)}`).join(', ')}${x.outOfStock ? '. Out of stock for now' : ''}.</li>`).join('')}</ul>
+<h2>The preservative in the scientific literature</h2>
+<p>${f.lit}</p>
+<ol class="pd-refs">${f.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">View publication</a></li>`).join('')}</ol>`;
+  }
   const compound = f.compound || (altNamesEn(p)[0] ? altNamesEn(p)[0].toLowerCase() : (/^[A-Z][a-z]+$/.test(p.name) ? p.name.toLowerCase() : p.name));
-  const art = /^(SS-|[aeio])/i.test(compound) ? 'an' : 'a';
+  const art = f.art || (/^(SS-|[aeio])/i.test(compound) ? 'an' : 'a');
+  // El H2 de la literatura empieza con el nombre: si `compound` va en minúscula
+  // («epithalon»), aquí lleva mayúscula inicial.
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const row = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const rows = [...(altNamesEn(p).length && !f.rows.some(([k, v]) => k === 'Other names' && v.includes(altNamesEn(p)[0])) ? [['Also known as', altNamesEn(p).join(', ')]] : []), ...f.rows];
   const batch = batchFor(p.slug, p.mg);
@@ -1620,7 +2284,7 @@ function fichaExtraEn(p) {
 </ol>
 <p>The full list of what a certificate should carry is in the <a href="tools/coa-checklist/">COA checklist</a>.</p>
 ${f.priceTable ? priceTableEn(p) : ''}
-${f.lit ? `<h2>${f.compound || (p.name === nameEnFull(p) ? p.name : altNamesEn(p)[0])} in the scientific literature</h2>
+${f.lit ? `<h2>${f.compound ? cap(f.compound) : (p.name === nameEnFull(p) ? p.name : altNamesEn(p)[0])} in the scientific literature</h2>
 <p>${f.lit}</p>
 <ol class="pd-refs">${f.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">View publication</a></li>`).join('')}</ol>` : ''}`;
 }
@@ -1669,6 +2333,7 @@ function productFaq(p) {
       { q: `Is ${p.name} intended for human use?`,
         a: `No. ${p.name} is sold as a laboratory diluent for research and development. It is not for human ` +
            'or animal use.' },
+      ...((FICHA_EN[p.slug] && FICHA_EN[p.slug].faq) || []),
       who,
     ];
   }
@@ -1679,8 +2344,9 @@ function productFaq(p) {
     { q: `How much does ${p.name}${presInName(p) ? ` ${p.mg}` : ''} cost?`,
       a: `${list}. Prices are in USD${p.outOfStock ? '. This presentation is currently out of stock' : ''}.` +
          (FICHA_EN[p.slug] && FICHA_EN[p.slug].priceTable
-           ? ` Per milligram, the single vial comes to ${usd(perMg(p, p.sizes[0]))} and the ` +
-             `${vialsOf(p.sizes[p.sizes.length - 1])}-vial pack to ${usd(perMg(p, p.sizes[p.sizes.length - 1]))}.`
+           ? (p.sizes.length === 1 ? ` That is ${usd(perMg(p, p.sizes[0]))} per milligram.`
+             : ` Per milligram, the single vial comes to ${usd(perMg(p, p.sizes[0]))} and the ` +
+             `${vialsOf(p.sizes[p.sizes.length - 1])}-vial pack to ${usd(perMg(p, p.sizes[p.sizes.length - 1]))}.`)
            : '') },
     { q: `Is ${p.name} tested, and do you provide a certificate of analysis?`,
       a: labFaq(p, false) || 'Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of ' +
@@ -1749,9 +2415,10 @@ function productFaqEs(p) {
     { q: `¿Cuánto cuesta ${name}${presInName(p) ? ` ${p.mg}` : ''} en Panamá?`,
       a: `${list}. Precios en dólares${p.outOfStock ? '. Esta presentación está agotada por ahora' : ''}.` +
          (FICHA_ES[p.slug] && FICHA_ES[p.slug].priceTable
-           ? ` Por miligramo, el vial individual sale a ${usd(perMg(p, p.sizes[0]))} y el ` +
+           ? (p.sizes.length === 1 ? ` Por miligramo sale a ${usd(perMg(p, p.sizes[0]))}.`
+             : ` Por miligramo, el vial individual sale a ${usd(perMg(p, p.sizes[0]))} y el ` +
              `pack de ${vialsOf(p.sizes[p.sizes.length - 1])} viales a ` +
-             `${usd(perMg(p, p.sizes[p.sizes.length - 1]))}.`
+             `${usd(perMg(p, p.sizes[p.sizes.length - 1]))}.`)
            : '') },
     where,
     { q: `¿${name} tiene análisis de laboratorio? ¿Entregan certificado?`,
@@ -1811,5 +2478,5 @@ const AREAS = [
 
 window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE,
   STOCK_BY_COUNTRY, applyStock, setStock,
-  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
+  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
   faqs, overview };

@@ -1976,7 +1976,7 @@ a, button, input, select, textarea, label, summary,
 .pd-panama p + p { margin-top: .7rem; }
 /* Ficha ES ampliada: ficha técnica, certificado, presentaciones y literatura. */
 .pd-extra h2 { margin-top: 2rem; }
-.pd-siblings { margin-top: 1.4rem; }
+.pd-siblings, .pd-area { margin-top: 1.4rem; }
 .pd-oos-alt { margin-top: .7rem; font-size: .95rem; }
 .pd-oos-alt:empty { display: none; }
 .pd-oos-alt a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
@@ -2005,6 +2005,20 @@ a, button, input, select, textarea, label, summary,
 }
 .article-product h2 { font-size: 1.02rem; margin: 0 0 .4rem; }
 .article-product p { margin: 0; }
+/* «En breve» de la guía del compuesto: la respuesta corta y los datos de la ficha
+   técnica, justo después del primer párrafo. */
+.article-brief {
+  margin: 1.6rem 0 2rem;
+  padding: 1.1rem 1.3rem .5rem;
+  border: 1px solid rgba(120,130,140,.22);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.article-brief h2 { font-size: 1.1rem; letter-spacing: 0; margin: 0 0 .5rem; }
+.article-brief p { margin: 0 0 .5rem; }
+.article-brief .pd-specs { margin: 0; }
+.article-brief .pd-specs dd { max-width: 66%; }
+.article-brief .pd-specs dd a { color: var(--cta); text-decoration: underline; text-underline-offset: 2px; }
 /* La lista de los artículos de clase: sin el margen de .article-body ul, que
    dejaba la caja con más aire abajo que arriba. */
 .article-product ul { margin-bottom: 0; }

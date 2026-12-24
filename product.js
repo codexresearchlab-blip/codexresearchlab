@@ -564,5 +564,11 @@
     }
     host.appendChild(sec);
   }
+  // Los otros compuestos de la misma área: mismo párrafo que hornea build-seo.js.
+  const areaHtml = window.REA.areaLine(p, esPage);
+  if (areaHtml) {
+    const host = document.querySelector('.pd-info-main') || main.querySelector('.container') || main;
+    host.insertAdjacentHTML('beforeend', areaHtml);
+  }
   ui.wireAddButtons(document.getElementById('pdRelated'));
 })();

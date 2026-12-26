@@ -248,7 +248,8 @@ const PRODUCTS = [
     // nombre. Se retira hasta tener uno verificable. [REVISAR HUMANO]
     slug: 'igf-1-lr3', name: 'IGF-1 LR3', cas: '', tag: 'Research use only',
     mg: '1 mg', from: 159, formula: 'N/A', weight: '9111 g/mol', pubchem: 'N/A',
-    photo: 'assets/products/igf-1-lr3.jpg', outOfStock: true,
+    // Sin marca de agotado desde el 2026-12-26: el dueño confirmó que hay stock en EE. UU.
+    photo: 'assets/products/igf-1-lr3.jpg',
     photo2: 'assets/products/igf-1-lr3-2.jpg',
     video: 'assets/products/igf-1-lr3.mp4', videoPoster: 'assets/products/igf-1-lr3-video.jpg',
     sizes: [

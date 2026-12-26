@@ -198,7 +198,7 @@
       "nameEs": "IGF-1 LR3",
       "mg": "1 mg",
       "photo": "assets/products/igf-1-lr3.jpg",
-      "outOfStock": true,
+      "outOfStock": false,
       "sizes": {
         "Single vial": 159,
         "Pack · 3 vials": 438.84,

@@ -185,7 +185,7 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 
 - URL: https://codexresearchlab.com/product/igf-1-lr3/
 - Purity: 99% (HPLC), certificate of analysis per batch
-- Availability: Out of stock
+- Availability: In stock
 - Single vial: $159.00 USD
 - Pack · 3 vials: $438.84 USD (8% off)
 - Pack · 5 vials: $675.75 USD (15% off)

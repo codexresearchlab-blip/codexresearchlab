@@ -357,7 +357,7 @@
         </div>
 
         <label class="co-ack">
-          <input type="checkbox" id="coAck" required ${ackChecked ? 'checked' : ''}>
+          <input type="checkbox" id="coAck" ${ackChecked ? 'checked' : ''}>
           <span>${T('I confirm I am 21 or older and that I am purchasing these products for laboratory research use only. They are not for human or animal consumption.')} <a href="usage/" target="_blank" rel="noopener">${T('Read the usage notice')}</a></span>
         </label>
 
@@ -1016,8 +1016,9 @@
     if (buyer.city.length < 2) return focusErr('coCity', T('Please enter your city.'));
     if (buyer.state.length < 2) return focusErr('coState', T('Please enter your {region}.', { region: T(region) }));
     if (postalReq && buyer.postal.length < 3) return focusErr('coPostal', T('Please enter your ZIP code.'));
-    const ack = document.getElementById('coAck');
-    if (!ack || !ack.checked) return focusErr('coAck', T('Please confirm the research-use statement before placing your order.'));
+    // La casilla de uso en investigación ya no frena el pedido (decisión del
+    // dueño, 2026-12-26): un cliente pulsó «pedir» nueve veces sin verla y se
+    // fue. Sigue a la vista y el embudo anota quién la marca (paso `field`).
 
     const payId = currentPayment();
     const payLabel = (cfg.payments.find((p) => p.id === payId) || cfg.payments[0]).label;

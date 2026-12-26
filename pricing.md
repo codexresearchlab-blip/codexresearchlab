@@ -4,6 +4,9 @@ All prices in USD. Last updated: 2026-12-26.
 Research peptides sold strictly for laboratory research and development, not for
 human or animal consumption.
 
+Official site: codexresearchlab.com. Similarly named stores are separate companies;
+Codex Research batch numbers begin with CDX and can be looked up at https://codexresearchlab.com/verify/.
+
 ## Shipping
 
 United States: $20 flat from U.S. stock, delivered in 48-72 hours; free shipping over $250. Panama City: same-day delivery in 1-2 hours, $4 flat; interior cities (David, Chitre, Colon and more) next business day via Fergunson transport; free shipping over $100. Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.

@@ -3378,10 +3378,10 @@
     'buy-research-peptides-usa': {
       title: 'Comprar péptidos de investigación en Estados Unidos',
       metaTitle: 'Comprar péptidos de investigación en EE. UU.: stock y COA',
-      metaDescription: 'Stock y envío dentro de Estados Unidos, pago con cripto o Zelle, y cómo comprobar el certificado de análisis del lote antes de pagar.',
+      metaDescription: 'Stock y envío dentro de Estados Unidos, pago con Zelle, tarjeta o cripto, y cómo comprobar el certificado de análisis del lote antes de pagar.',
       category: 'Guía de compra',
       date: '02 oct 2026',
-      excerpt: 'Stock doméstico, pago con cripto o Zelle y qué comprobar antes de pagar.',
+      excerpt: 'Stock doméstico, pago con Zelle, tarjeta o cripto y qué comprobar antes de pagar.',
       imageAlt: 'Comprar péptidos de investigación en Estados Unidos: stock, pago y verificación.',
       body: `
         <p class="lead">Comprar dentro de EE. UU. plantea tres preguntas prácticas que nada tienen que ver con la química: desde dónde sale el material, si hay que hablar con alguien para encargar, y qué puedes comprobar antes de pagar. Así funciona cada una aquí.</p>
@@ -3392,7 +3392,7 @@
         <p>La versión práctica: una ficha más barata porque hace envío directo desde el extranjero vende otro montaje logístico, no solo otro precio. Conviene saber cuál estás mirando.</p>
 
         <h2>El pedido se hace en el sitio</h2>
-        <p>El pedido se hace en este sitio, sin pasar antes por un chat. La cripto (USDC o USDT en Ethereum) se paga en el mismo checkout desde tu propia wallet. Con Zelle haces el pedido, te mandamos por correo los datos de pago y el pedido sale en cuanto se confirma el pago.</p>
+        <p>El pedido se hace en este sitio, sin pasar antes por un chat. La cripto (USDC o USDT en Ethereum) se paga en el mismo checkout desde tu propia wallet. Con Zelle haces el pedido, te mandamos por correo los datos de pago y el pedido sale en cuanto se confirma el pago. Con tarjeta de crédito te enviamos por correo un enlace de pago seguro y se suma un cargo del 3% al total.</p>
         <p>El soporte es 1 a 1, por correo o WhatsApp, para preguntas y para pedir un certificado completo.</p>
 
         <h2>Qué comprobar antes de pagar</h2>
@@ -3429,7 +3429,7 @@
         },
         {
           "q": "¿Tengo que escribir por WhatsApp para encargar?",
-          "a": "No. El pedido se hace en el sitio. La cripto se paga en el checkout; con Zelle te mandamos por correo los datos de pago después de pedir, y el pedido sale en cuanto se confirma el pago."
+          "a": "No. El pedido se hace en el sitio. La cripto se paga en el checkout; con Zelle o tarjeta de crédito te mandamos por correo los datos de pago o un enlace de pago después de pedir, y el pedido sale en cuanto se confirma el pago."
         },
         {
           "q": "¿Puedo ver el certificado de análisis antes de pagar?",

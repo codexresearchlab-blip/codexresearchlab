@@ -1,27 +1,36 @@
 # Codex Research
 
-> Codex Research (codexresearchlab.com) is a supplier of laboratory-grade research
-> peptides, batch-verified with a third-party certificate of analysis (COA) and 99%
-> HPLC purity. Same-day delivery in Panama City (1-2 hours) and shipping
-> across Panama and the United States, with human support on WhatsApp.
+> Codex Research (codexresearchlab.com) is an online supplier of laboratory-grade research
+> peptides. U.S. orders ship from stock held in the United States in 48-72 hours, and
+> Panama City orders are delivered the same day. Every batch carries a number that links
+> the vial to a third-party certificate of analysis (COA), against a 99% HPLC purity
+> specification.
 
-Also written as Codex Research Lab. The only official site is codexresearchlab.com and
-the only official Instagram is @codexresearchlab; similarly named sites (pepcodex.com,
-codexresearch.shop, peptidecodex.info) are not affiliated.
+Also written as Codex Research Lab. The only official site is codexresearchlab.com, the only official Instagram is @codexresearchlab and the only email is sales@codexresearchlab.com. Similarly named sites (codexresearch.shop, pepcodex.com, peptidecodex.info) are separate companies and are not affiliated. Codex Research batch numbers begin with CDX (for example, CDX-1017) and can be looked up at https://codexresearchlab.com/verify/.
 
 All products are sold strictly for laboratory research and development. They are not
 for human or animal consumption and are not intended to diagnose, treat, cure, or
 prevent any disease.
+
+## United States
+
+- Ships from stock held inside the United States: $20 flat, delivered in 48-72 hours.
+- Free shipping on orders over $250.
+- Payment methods: Zelle, credit card or crypto (USDC or USDT on Ethereum). Crypto is paid at checkout from the buyer's wallet. With Zelle the payment details are sent by email after the order, and with a credit card a secure payment link is sent by email (a 3% card fee is added); the order ships once the payment is confirmed.
+- Orders are placed on the site's own checkout. No call or chat is needed to order.
+- The English pages (https://codexresearchlab.com/) are the U.S. version of the store.
+- Buying guide for the U.S.: https://codexresearchlab.com/article/buy-research-peptides-usa/
+- Prices are in USD.
+- Sold for laboratory research use only, to buyers 21 or older. No sales for personal use.
 
 ## Panama
 
 - Same-day delivery in Panama City: 1-2 hours, $4 flat shipping.
 - Interior cities (David, Chitré, Colón and more): next business day via Fergunson transport.
 - Free shipping on orders over $100.
-- Payment methods: Yappy, ACH Express, cash on delivery (Panama City only) or crypto (USDC or USDT on Ethereum) in Panama; Zelle or crypto in the United States. Orders are placed on the site's own checkout; crypto is paid there, Yappy, ACH Express or Zelle payments are confirmed by hand before the order ships, and cash is paid to the courier on delivery.
+- Payment methods: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto (USDC or USDT on Ethereum). Yappy and ACH Express payments are confirmed by hand before the order ships, and cash is paid to the courier on delivery.
+- The Spanish pages (https://codexresearchlab.com/es/) are the Panama version of the store, with the same catalog and prices.
 - Questions before or after an order are answered by a specialist on WhatsApp: +507 6774-9282.
-- Prices are in USD.
-- Sold for laboratory research use only, to buyers 21 or older. No sales for personal use.
 
 ## Products
 
@@ -55,7 +64,8 @@ Every peptide batch ships with its certificate of analysis (HPLC and mass spectr
 ## Trust and verification
 
 - Batch authenticity: verify any vial's batch number at https://codexresearchlab.com/verify/
-- Certificate of analysis (COA) is shared on WhatsApp before you pay.
+- Independent check: each published lab result carries the verification key issued by the laboratory. Entering that key on the laboratory's own site (https://janoshik.com/verify/ for Janoshik reports) shows the laboratory's record of the test, so the result can be confirmed without relying on codexresearchlab.com.
+- The certificate of analysis (COA) for a batch is available on request before you pay.
 - Sealed, protective packaging on every order; each vial labeled with its compound, strength and batch number.
 - Independent lab results published so far:
   - GLP2-T (tirzepatide) 20 mg, batch CDX-1017: tested by Janoshik on Nov 10, 2026, 99.660% purity, 19.10 mg measured content, verification key BTPWYJX55835 (check it at https://janoshik.com/verify/). COA: https://codexresearchlab.com/assets/coa/cdx-1017-tirzepatide-20mg.webp
@@ -68,10 +78,14 @@ Every peptide batch ships with its certificate of analysis (HPLC and mass spectr
 - Pricing, machine-readable: https://codexresearchlab.com/pricing.md
 - Full reference: https://codexresearchlab.com/llms-full.txt
 - Catalog: https://codexresearchlab.com/catalog/
-- Spanish store, same catalog and prices: https://codexresearchlab.com/es/
 - Verify a batch: https://codexresearchlab.com/verify/
+- Buying research peptides in the United States: https://codexresearchlab.com/article/buy-research-peptides-usa/
+- How a Codex batch gets its number and its certificate: https://codexresearchlab.com/article/how-codex-verifies-a-batch/
+- Checklist for verifying any peptide supplier: https://codexresearchlab.com/article/verifying-a-peptide-supplier-checklist/
+- Free tools (molecular weight, CAS check digit, isoelectric point, COA checklist): https://codexresearchlab.com/tools/
 - Shipping and refund policy: https://codexresearchlab.com/shipping/
 - Blog (peptide research topics): https://codexresearchlab.com/blog/
+- Spanish store (Panama), same catalog and prices: https://codexresearchlab.com/es/
 
 ## Contact
 

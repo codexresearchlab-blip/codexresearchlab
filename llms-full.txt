@@ -1,13 +1,20 @@
 # Codex Research · full reference
 
-> Codex Research (codexresearchlab.com) supplies laboratory-grade research peptides,
-> batch-verified with a third-party certificate of analysis (COA) and 99% HPLC purity.
-> Same-day delivery in Panama City (1-2 hours) and shipping across Panama and
-> the United States. Orders are placed on the site and paid with crypto (USDC/USDT),
-> Zelle (United States), or Yappy, ACH Express or cash on delivery (Panama); Zelle, Yappy and ACH
-> Express are confirmed by hand before shipping, and cash is paid to the courier on delivery.
+> Codex Research (codexresearchlab.com) is an online supplier of laboratory-grade research
+> peptides. U.S. orders ship from stock held in the United States in 48-72 hours, and
+> Panama City orders are delivered the same day. Every batch carries a number that links
+> the vial to a third-party certificate of analysis (COA), against a 99% HPLC purity
+> specification. Orders are placed on the site and paid with Zelle, credit card or crypto
+> (USDC/USDT) in the United States, and with Yappy, ACH Express, cash on delivery, credit
+> card or crypto in Panama.
 
 Last updated: 2026-12-26. Machine-readable pricing: https://codexresearchlab.com/pricing.md
+
+Also written as Codex Research Lab. The only official site is codexresearchlab.com, the only official Instagram is @codexresearchlab and the only email is sales@codexresearchlab.com. Similarly named sites (codexresearch.shop, pepcodex.com, peptidecodex.info) are separate companies and are not affiliated. Codex Research batch numbers begin with CDX (for example, CDX-1017) and can be looked up at https://codexresearchlab.com/verify/.
+
+Each published lab result carries the verification key issued by the laboratory. Entering
+that key on the laboratory's own site (https://janoshik.com/verify/ for Janoshik reports) shows the
+laboratory's record of the test, so the result can be confirmed without relying on this site.
 
 All products are sold strictly for laboratory research and development. They are not for
 human or animal consumption and are not intended to diagnose, treat, cure or prevent any
@@ -21,10 +28,11 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 
 # Catalog
 
-## GLP2-T (tirzepatide)
+## GLP2-T (tirzepatide) 20 mg
 
 - URL: https://codexresearchlab.com/product/tirzepatide/
 - Strength: 20 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 2023788-19-2
 - Molecular formula: C225H348N48O68
 - Molecular weight: 4813.45 g/mol
@@ -44,10 +52,11 @@ A dual GIP and GLP-1 receptor agonist studied in models of metabolic signaling, 
 
 **Is GLP2-T tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 99.660% purity and 19.10 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## GLP3-R (retatrutide)
+## GLP3-R (retatrutide) 10 mg
 
 - URL: https://codexresearchlab.com/product/retatrutide/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -65,10 +74,11 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 
 **Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Oct 2, 2026: 99.777% purity and 10.33 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## GLP3-R (retatrutide)
+## GLP3-R (retatrutide) 20 mg
 
 - URL: https://codexresearchlab.com/product/retatrutide-20mg/
 - Strength: 20 mg per vial
+- Availability: Out of stock (as of 2026-12-26)
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -85,10 +95,11 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 
 **Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## GLP3-R (retatrutide)
+## GLP3-R (retatrutide) 30 mg
 
 - URL: https://codexresearchlab.com/product/retatrutide-30mg/
 - Strength: 30 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -105,10 +116,11 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 
 **Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## BPC-157
+## BPC-157 10 mg
 
 - URL: https://codexresearchlab.com/product/bpc-157/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 137525-51-0
 - Molecular formula: C62H98N16O22
 - Molecular weight: 1419.53 g/mol
@@ -128,10 +140,11 @@ BPC-157 is a pentadecapeptide derived from a protective protein found in gastric
 
 **Is BPC-157 tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 11, 2026: 99.833% purity and 11.74 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## MOTS-c
+## MOTS-c 10 mg
 
 - URL: https://codexresearchlab.com/product/mots-c/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 1627580-64-6
 - Molecular formula: C101H152N28O22S2
 - Molecular weight: 2174.6 g/mol
@@ -150,10 +163,11 @@ MOTS-c is a mitochondrial-derived peptide studied in models of metabolic homeost
 
 **Is MOTS-c tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## Ipamorelin
+## Ipamorelin 10 mg
 
 - URL: https://codexresearchlab.com/product/ipamorelin/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 170851-70-4
 - Molecular formula: C38H49N9O5
 - Molecular weight: 711.86 g/mol
@@ -172,10 +186,11 @@ Ipamorelin is a selective growth hormone secretagogue and ghrelin receptor agoni
 
 **Is Ipamorelin tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## GHK-Cu
+## GHK-Cu 100 mg
 
 - URL: https://codexresearchlab.com/product/ghk-cu/
 - Strength: 100 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 89030-95-5
 - Molecular formula: C14H24CuN6O4
 - Molecular weight: 403.9 g/mol
@@ -193,10 +208,11 @@ GHK-Cu (copper tripeptide-1, Gly-His-Lys-copper) is a naturally occurring copper
 
 **Is GHK-Cu tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## GHK-Cu
+## GHK-Cu 50 mg
 
 - URL: https://codexresearchlab.com/product/ghk-cu-50mg/
 - Strength: 50 mg per vial
+- Availability: Out of stock (as of 2026-12-26)
 - CAS number: 89030-95-5
 - Molecular formula: C14H24CuN6O4
 - Molecular weight: 403.9 g/mol
@@ -214,10 +230,11 @@ GHK-Cu (copper tripeptide-1, Gly-His-Lys-copper) is a naturally occurring copper
 
 **Is GHK-Cu tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## PT-141
+## PT-141 10 mg
 
 - URL: https://codexresearchlab.com/product/pt-141/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 189691-06-3
 - Molecular formula: C50H68N14O10
 - Molecular weight: 1025.16 g/mol
@@ -236,10 +253,11 @@ PT-141 (bremelanotide) is a melanocortin receptor agonist studied in models of r
 
 **Is PT-141 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## NAD+
+## NAD+ 1000 mg
 
 - URL: https://codexresearchlab.com/product/nad-plus/
 - Strength: 1000 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 53-84-9
 - Molecular formula: C21H27N7O14P2
 - Molecular weight: 663.43 g/mol
@@ -258,10 +276,11 @@ NAD+ (nicotinamide adenine dinucleotide) is an essential coenzyme studied in mod
 
 **Is NAD+ tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## AHK-Cu
+## AHK-Cu 50 mg
 
 - URL: https://codexresearchlab.com/product/ahk-cu/
 - Strength: 50 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 682809-81-0
 - Molecular formula: N/A
 - Molecular weight: N/A
@@ -276,10 +295,11 @@ AHK-Cu (copper tripeptide-3, Ala-His-Lys-copper) is a copper-binding peptide stu
 
 **Is AHK-Cu tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## Tesamorelin
+## Tesamorelin 10 mg
 
 - URL: https://codexresearchlab.com/product/tesamorelin/
 - Strength: 10 mg per vial
+- Availability: Out of stock (as of 2026-12-26)
 - CAS number: 218949-48-5
 - Molecular formula: C221H366N72O67S
 - Molecular weight: 5135.9 g/mol
@@ -298,10 +318,11 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 
 **Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## Tesamorelin
+## Tesamorelin 20 mg
 
 - URL: https://codexresearchlab.com/product/tesamorelin-20mg/
 - Strength: 20 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 218949-48-5
 - Molecular formula: C221H366N72O67S
 - Molecular weight: 5135.9 g/mol
@@ -321,10 +342,11 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 
 **Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 97.851% purity and 20.15 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## CJC-1295 no DAC
+## CJC-1295 no DAC 10 mg
 
 - URL: https://codexresearchlab.com/product/cjc-1295-no-dac/
 - Strength: 10 mg per vial
+- Availability: Out of stock (as of 2026-12-26)
 - CAS number: 863288-34-0
 - Molecular formula: C152H252N44O42
 - Molecular weight: 3367.9 g/mol
@@ -342,10 +364,11 @@ CJC-1295 without DAC (modified GRF 1-29) is a tetrasubstituted analog of the fir
 
 **Is CJC-1295 no DAC tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## IGF-1 LR3
+## IGF-1 LR3 1 mg
 
 - URL: https://codexresearchlab.com/product/igf-1-lr3/
 - Strength: 1 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - Molecular formula: N/A
 - Molecular weight: 9111 g/mol
 - Research areas: IGF-1 receptor, Cell proliferation, Cell culture
@@ -362,10 +385,11 @@ IGF-1 LR3 is a recombinant analog of insulin-like growth factor 1 with an argini
 
 **Is IGF-1 LR3 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## TB-500
+## TB-500 10 mg
 
 - URL: https://codexresearchlab.com/product/tb-500/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: N/A
 - Molecular formula: N/A
 - Molecular weight: N/A
@@ -383,10 +407,11 @@ TB-500 is a synthetic peptide derived from thymosin beta-4, an actin-sequesterin
 
 **Is TB-500 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## SS-31
+## SS-31 10 mg
 
 - URL: https://codexresearchlab.com/product/ss-31/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 736992-21-5
 - Molecular formula: C32H49N9O5
 - Molecular weight: 639.8 g/mol
@@ -404,10 +429,11 @@ SS-31 (elamipretide) is a mitochondria-targeted tetrapeptide that associates wit
 
 **Is SS-31 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## Epithalon
+## Epithalon 10 mg
 
 - URL: https://codexresearchlab.com/product/epithalon/
 - Strength: 10 mg per vial
+- Availability: Out of stock (as of 2026-12-26)
 - CAS number: 307297-39-8
 - Molecular formula: C14H22N4O9
 - Molecular weight: 390.35 g/mol
@@ -425,10 +451,11 @@ Epithalon (Ala-Glu-Asp-Gly) is a synthetic tetrapeptide modeled on epithalamin, 
 
 **Is Epithalon tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## Kisspeptin-10
+## Kisspeptin-10 10 mg
 
 - URL: https://codexresearchlab.com/product/kisspeptin/
 - Strength: 10 mg per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: 374675-21-5
 - Molecular formula: C63H83N17O14
 - Molecular weight: 1302.4 g/mol
@@ -446,10 +473,11 @@ Kisspeptin-10 is the C-terminal decapeptide of kisspeptin and an agonist of the 
 
 **Is Kisspeptin-10 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
-## Bacteriostatic Water
+## Bacteriostatic Water 3 ml
 
 - URL: https://codexresearchlab.com/product/bac-water/
 - Strength: 3 ml per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: N/A
 - Molecular formula: Water + 0.9% benzyl alcohol
 - Molecular weight: N/A
@@ -467,10 +495,11 @@ Bacteriostatic water is sterile, nonpyrogenic water with 0.9% benzyl alcohol add
 
 **How is Bacteriostatic Water shipped and how long does delivery take?** United States: $20 flat from U.S. stock, delivered in 48-72 hours; free shipping over $250. Panama City: same-day delivery in 1-2 hours, $4 flat; interior cities (David, Chitre, Colon and more) next business day via Fergunson transport; free shipping over $100. Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.
 
-## Bacteriostatic Water
+## Bacteriostatic Water 10 ml
 
 - URL: https://codexresearchlab.com/product/bac-water-10ml/
 - Strength: 10 ml per vial
+- Availability: In stock (as of 2026-12-26)
 - CAS number: N/A
 - Molecular formula: Water + 0.9% benzyl alcohol
 - Molecular weight: N/A
@@ -490,13 +519,21 @@ Bacteriostatic water is sterile, nonpyrogenic water with 0.9% benzyl alcohol add
 
 # General questions
 
+### What is Codex Research?
+
+Codex Research (codexresearchlab.com) is an online supplier of research peptides for laboratory use. Orders ship from local stock in the United States (48-72 hours) and in Panama (1-2 hours in Panama City). Every batch carries a number that links the vial to a certificate of analysis from an independent laboratory. Sold for research use only, to buyers 21 or older.
+
 ### Are your products verified?
 
 Yes. Every batch comes with a certificate of analysis (COA) from an independent lab, with HPLC and mass spectrometry testing. Your vial’s batch number can be checked at codexresearchlab.com/verify/, and the full COA is available on request, before you order if you want to see it first.
 
+### How can I confirm a lab result without relying on this site?
+
+Each lab result we publish carries the verification key issued by the laboratory that ran the test. Enter that key on the laboratory’s own site (janoshik.com/verify for Janoshik reports) and you see the laboratory’s record of that test, so the check does not depend on our pages. The published results and their keys are listed at codexresearchlab.com/verify/.
+
 ### Where do you ship from and how long does it take?
 
-Orders ship from local stock in each country. Panamá: $4 shipping, delivered in 1-2 hours in Panama City (interior cities like David, Chitré and Colón: next business day via Fergunson transport). United States: $20 shipping from our U.S. stock, delivered in 48-72 hours. Free shipping over $100 (Panamá) or $250 (U.S.). Always in sealed, protective packaging.
+Orders ship from local stock in each country. United States: $20 shipping from our U.S. stock, delivered in 48-72 hours, free over $250. Panama: $4 shipping, delivered in 1-2 hours in Panama City (interior cities like David, Chitré and Colón: next business day via Fergunson transport), free over $100. Always in sealed, protective packaging.
 
 ### Are these products for human consumption?
 
@@ -512,11 +549,15 @@ Message us on WhatsApp with your destination country and we’ll confirm coverag
 
 ### What payment methods do you accept?
 
-Panamá: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto (USDC or USDT on Ethereum). United States: Zelle, credit card or crypto. Crypto is paid on our own checkout from your wallet. With a credit card you place the order on the site and we email you a secure payment link; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle you place the order on the site and we send you the payment details (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery you pay the courier when the order arrives.
+United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto. Crypto is paid on our own checkout from your wallet. With a credit card you place the order on the site and we email you a secure payment link; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle you place the order on the site and we send you the payment details (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery you pay the courier when the order arrives.
 
 ### How should I store the products?
 
 Lyophilized vials are stored cool and protected from light, and kept refrigerated (2-8 °C) once in solution. Every vial label shows its storage conditions.
+
+### Is Codex Research affiliated with other sites that use the name Codex?
+
+No. Our only website is codexresearchlab.com, our only Instagram account is @codexresearchlab and our email is sales@codexresearchlab.com. Other stores with similar names are separate companies. Our vials carry batch numbers that begin with CDX (for example, CDX-1017), and those are the numbers you can look up at codexresearchlab.com/verify/.
 
 # Key pages
 

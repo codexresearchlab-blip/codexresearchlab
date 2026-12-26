@@ -4373,12 +4373,12 @@
       slug: 'buy-research-peptides-usa',
       title: 'Buying Research Peptides in the United States',
       metaTitle: 'Buying Research Peptides in the US: Stock, Payment, COA',
-      metaDescription: 'Domestic stock and shipping inside the US, crypto or Zelle payment, and how to check a batch certificate before you pay.',
+      metaDescription: 'Domestic stock and shipping inside the US, payment by Zelle, card or crypto, and how to check a batch certificate before you pay.',
       focusKeyword: 'buy research peptides USA',
       category: 'Buying Guide',
       tags: ["United States","shipping","buying","verification"],
       date: 'Oct 02, 2026', dateISO: '2026-10-02',
-      excerpt: 'Domestic stock, crypto or Zelle payment, and what to check before paying.',
+      excerpt: 'Domestic stock, payment by Zelle, card or crypto, and what to check before paying.',
       imageAlt: 'Buying research peptides in the United States: stock, payment and verification.',
       body: `
         <p class="lead">Buying inside the US raises three practical questions that have nothing to do with chemistry: where the material ships from, whether you have to talk to someone to place an order, and what you can check before paying. Here is how each one works here.</p>
@@ -4389,7 +4389,7 @@
         <p>The practical version: a listing that is cheaper because it drop-ships from abroad is selling a different logistics arrangement, not only a different price. Worth knowing which one you are looking at.</p>
 
         <h2>You place the order on the site</h2>
-        <p>The order is placed on this site, with no chat step before it. Crypto (USDC or USDT on Ethereum) is paid right at checkout from your own wallet. With Zelle, you place the order, we email you the payment details, and the order ships once the payment is confirmed.</p>
+        <p>The order is placed on this site, with no chat step before it. Crypto (USDC or USDT on Ethereum) is paid right at checkout from your own wallet. With Zelle, you place the order, we email you the payment details, and the order ships once the payment is confirmed. With a credit card, we email you a secure payment link and a 3% card fee is added to the total.</p>
         <p>Support is one-to-one, by email or WhatsApp, for questions and for requesting a full certificate.</p>
 
         <h2>What to check before you pay</h2>
@@ -4426,7 +4426,7 @@
         },
         {
           "q": "Do I have to message someone on WhatsApp to order?",
-          "a": "No. The order is placed on the site. Crypto is paid at checkout; with Zelle we email you the payment details after you order, and the order ships once the payment is confirmed."
+          "a": "No. The order is placed on the site. Crypto is paid at checkout; with Zelle or a credit card we email you the payment details or a payment link after you order, and the order ships once the payment is confirmed."
         },
         {
           "q": "Can I see the certificate of analysis before paying?",

@@ -126,6 +126,8 @@
     '{n} per vial': '{n} por vial',
     'Save {n}': 'Ahorra {n}',
     'Offer until {d}': 'Oferta hasta el {d}',
+    '{n}% off the single vial': '{n}% menos en el vial individual',
+    'Ends in': 'Termina en',
     'Pack': 'Presentación',
     'Quantity': 'Cantidad',
     'Decrease': 'Restar',

@@ -1,6 +1,6 @@
 /* REA Store - detalle de producto. Lee ?slug= y arma la ficha. */
 (function () {
-  const { PRODUCTS, batchFor } = window.REA;
+  const { PRODUCTS, batchFor, promoEndsAt } = window.REA;
   const ui = window.REAui;
   const T = window.T;
   const U = window.REAi18n.url;
@@ -35,8 +35,10 @@
   };
   // Anclaje del pack: la referencia honesta es lo que costaría comprar esos
   // mismos vials sueltos. Si hay rebaja general, manda su `list` (precio previo).
+  // Con una promo sólo en el vial suelto (PROMOS en data.js) el ancla del pack
+  // sigue siendo el precio de lista del vial: el pack no cambió de precio.
   const packUnits = (label) => { const m = /(\d+)\s*vial/i.exec(label); return m ? parseInt(m[1], 10) : 1; };
-  const unitPrice = p.sizes[0].price;
+  const unitPrice = p.sizes[0].promoEnd ? p.sizes[0].list : p.sizes[0].price;
   const refList = (s) => (s.list != null ? s.list : (packUnits(s.label) > 1 ? unitPrice * packUnits(s.label) : null));
   const perVial = (s) => (packUnits(s.label) > 1
     ? window.T('{n} per vial', { n: money(s.price / packUnits(s.label)) }) : '');
@@ -53,9 +55,18 @@
   // La opción que más ahorra se marca como recomendada, pero NO se preselecciona:
   // la entrada barata sigue siendo el vial suelto (compromiso pequeño primero).
   const savedValue = (s) => (refList(s) ? Math.max(0, refList(s) - s.price) : 0);
-  // Promo con fecha (`promoEnd` en data.js): la etiqueta se apaga sola al vencer,
-  // pero el PRECIO sigue hasta que se republique data.js (prices.json manda en el cobro).
-  const promoOn = (s) => s.promoEnd && new Date() <= new Date(s.promoEnd + 'T23:59:59');
+  // Promo con fecha (PROMOS en data.js): la etiqueta y el contador se apagan solos
+  // al vencer, pero el PRECIO sigue hasta que se republique data.js (prices.json
+  // manda en el cobro). El fin es el mismo instante para todos: medianoche de Panamá.
+  const promoOn = (s) => !!s.promoEnd && new Date() <= promoEndsAt(s);
+  const promoSize = p.sizes.find((s) => promoOn(s)) || null;
+  // «19 d 04 h 12 min 33 s»: los días desaparecen el último día.
+  const promoLeft = (s) => {
+    const t = Math.max(0, Math.floor((promoEndsAt(s) - new Date()) / 1000));
+    const two = (n) => String(n).padStart(2, '0');
+    const d = Math.floor(t / 86400);
+    return `${d ? `${d} d ` : ''}${two(Math.floor(t % 86400 / 3600))} h ${two(Math.floor(t % 3600 / 60))} min ${two(t % 60)} s`;
+  };
   const promoDate = (s) => new Date(s.promoEnd + 'T12:00:00').toLocaleDateString(esPage ? 'es' : 'en-US', { day: 'numeric', month: 'short' });
   const bestIdx = p.sizes.reduce((best, s, i) => (savedValue(s) > savedValue(p.sizes[best]) ? i : best), 0);
   // Sugerencias: con stock, sin otros tamaños del mismo compuesto y una por nombre.
@@ -186,6 +197,11 @@
           <span class="mono-tag">${T(p.tag)}</span>
           <h1>${esPage ? window.REA.h1Es(p) : window.REA.h1En(p)}</h1>
           <p class="pd-strength">${p.mg} ${T('per vial')}${esPage && window.REA.altNamesEs(p).length ? ` · también como ${window.REA.altNamesEs(p).join(', ')}` : ''}</p>
+
+          ${promoSize ? `<p class="pd-promo" id="pdPromo"${oos ? ' hidden' : ''}>
+            <span class="pd-promo-what">${T('{n}% off the single vial', { n: promoSize.promoPct })}</span>
+            <span class="pd-promo-when">${T('Ends in')} <b id="pdPromoClock" role="timer">${promoLeft(promoSize)}</b></span>
+          </p>` : ''}
 
           <div class="pd-field">
             <label>${T('Pack')}</label>
@@ -352,6 +368,22 @@
   // La vista real ya está: se muestra (ver «Salto de carga» en styles.css).
   main.classList.add('is-ready');
 
+  // Contador de la promo: un tic por segundo. Al llegar a cero se quitan el
+  // contador y la etiqueta «Oferta hasta…»; el precio no cambia aquí (ver PROMOS
+  // en data.js). Sin aria-live: un lector de pantalla no debe leerlo cada segundo.
+  const promoEl = document.getElementById('pdPromo');
+  if (promoEl) {
+    const clock = document.getElementById('pdPromoClock');
+    const tick = () => {
+      if (promoOn(promoSize)) { clock.textContent = promoLeft(promoSize); return; }
+      clearInterval(timer);
+      promoEl.remove();
+      const flag = main.querySelector(`.pd-opt[data-size="${promoSize.label}"] .pd-opt-flag`);
+      if (flag) flag.remove();
+    };
+    const timer = setInterval(tick, 1000);
+  }
+
   // ---------- Estado de compra ----------
   let selectedSize = p.sizes[0];
   let qty = 1;
@@ -507,6 +539,8 @@
     });
     const alt = document.getElementById('pdOosAlt');
     if (alt) alt.innerHTML = window.REA.oosAltHtml(p, esPage);
+    const promo = document.getElementById('pdPromo');
+    if (promo) promo.hidden = oos;
     const tope = Math.min(qty, maxQty());
     if (tope !== qty) { qty = tope; qtyValEl.textContent = qty; refreshPrice(); }
     else refreshShipHint();

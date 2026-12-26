@@ -481,6 +481,41 @@ if (SALE.active) {
   });
 }
 
+// ---------------------------------------------------------------------------
+// PROMOS POR PRODUCTO, CON FECHA
+// ---------------------------------------------------------------------------
+// Una línea por promo: producto, presentación, % y último día (inclusive, hora
+// de Panamá). Igual que la rebaja general, el descuento se aplica UNA sola vez,
+// aquí: la presentación guarda su precio de lista en `list` y `price` pasa a ser
+// el rebajado, así que tarjetas, ficha, carrito y prices.json leen lo mismo.
+// Los packs no se tocan: siguen saliendo del precio de lista del vial.
+//
+// La ficha pinta el contador con `promoEnd` y lo apaga sola al vencer, pero el
+// PRECIO sigue rebajado hasta que se borre la línea y se republique (el
+// servidor cobra con prices.json, que sólo cambia al publicar). Para terminar
+// una promo: borrar su línea, `node build-seo.js` y publicar.
+const PROMOS = [
+  { slug: 'tesamorelin-20mg', size: 'Single vial', percent: 12, until: '2027-01-15' },
+];
+
+// Fin del último día en Panamá (UTC-5 todo el año; coincide con la hora del
+// este de EE. UU. en enero). El contador y la etiqueta usan el mismo instante.
+const promoEndsAt = (s) => new Date(s.promoEnd + 'T23:59:59-05:00');
+
+if (!SALE.active) {
+  PROMOS.forEach((pr) => {
+    const p = PRODUCTS.find((x) => x.slug === pr.slug);
+    const s = p && p.sizes.find((z) => z.label === pr.size);
+    if (!s || s.list != null) return;
+    s.list = s.price;
+    s.price = Math.round(s.list * (100 - pr.percent)) / 100;
+    s.promoEnd = pr.until;
+    s.promoPct = pr.percent;
+    const min = Math.min(...p.sizes.map((z) => z.price));
+    if (min < p.from) { p.listFrom = p.from; p.from = min; }
+  });
+}
+
 // Per-country config: shipping, delivery promise and payment methods.
 // Both countries use USD, product prices are identical.
 const COUNTRIES = {
@@ -1470,6 +1505,23 @@ const vialsOf = (z) => { const m = /(\d+)\s*vials/.exec(z.label); return m ? +m[
 const perMg = (x, z) => z.price / (parseFloat(x.mg) * vialsOf(z));
 const usd = (n) => `$${n.toFixed(2)}`;
 
+/* Frase de promo para la tabla de precios y la pregunta de precio: qué presentación
+   está en oferta, hasta qué día y cuál es su precio regular. Sale de PROMOS; sin
+   promo en esos productos devuelve ''. Los meses van escritos aquí para que el
+   generador (Node) y el navegador den exactamente el mismo texto. */
+const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const promoDay = (iso, es) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return es ? `${d} de ${MESES_ES[m - 1]} de ${y}` : `${MONTHS_EN[m - 1]} ${d}, ${y}`;
+};
+const hasPromo = (xs) => xs.some((x) => x.sizes.some((z) => z.promoEnd));
+const promoNote = (xs, es) => xs.flatMap((x) => x.sizes.filter((z) => z.promoEnd).map((z) => (es
+  ? ` Hasta el ${promoDay(z.promoEnd, true)} el ${vialsOf(z) === 1 ? 'vial individual' : `pack de ${vialsOf(z)} viales`} de ${x.mg} ` +
+    `está en oferta: ${usd(z.price)} en lugar de ${usd(z.list)}.${vialsOf(z) === 1 && x.sizes.length > 1 ? ' Los packs mantienen su precio.' : ''}`
+  : ` Through ${promoDay(z.promoEnd, false)} the ${vialsOf(z) === 1 ? 'single' : `${vialsOf(z)}-vial pack of`} ${x.mg} ${vialsOf(z) === 1 ? 'vial ' : ''}` +
+    `is on offer at ${usd(z.price)} instead of ${usd(z.list)}.${vialsOf(z) === 1 && x.sizes.length > 1 ? ' Pack prices are unchanged.' : ''}`))).join('');
+
 function priceTableEs(p, n) {
   const pres = PRODUCTS.filter((x) => x.name === p.name);
   const labels = pres[0].sizes.map((z) => z.label);
@@ -1495,8 +1547,8 @@ ${usd(lo.mg)} por mg.`}</p>
 <thead><tr><th>Presentación</th>${labels.map((l) => `<th>${SIZE_ES[l] || l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="es/product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (agotado)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
 </table></div>
-<p>${saves.length ? `Los packs llevan descuento sobre el precio del vial: ${saves.join(', ')}. ` : ''}Los precios están en
-dólares y son los mismos en todo Panamá; el envío cuesta $4 y es gratis en pedidos sobre $100.${agotadas.length ? ` ${agotadas.join(' y ')} está agotado por ahora.` : ''}</p>`;
+<p>${saves.length ? `Los packs llevan descuento sobre el precio ${hasPromo(pres) ? 'regular ' : ''}del vial: ${saves.join(', ')}. ` : ''}Los precios están en
+dólares y son los mismos en todo Panamá; el envío cuesta $4 y es gratis en pedidos sobre $100.${agotadas.length ? ` ${agotadas.join(' y ')} está agotado por ahora.` : ''}${promoNote(pres, true)}</p>`;
 }
 
 function fichaExtraEs(p) {
@@ -2254,11 +2306,11 @@ down to ${usd(lo.mg)} per mg.`}</p>
 <thead><tr><th>Presentation</th>${labels.map((l) => `<th>${l}</th>`).join('')}</tr></thead>
 <tbody>${pres.map((x) => `<tr><td><a href="product/${x.slug}/">${n} ${x.mg}</a>${x.outOfStock ? ' (out of stock)' : ''}</td>${x.sizes.map((z) => `<td>${usd(z.price)}<br><small>${usd(perMg(x, z))}/mg</small></td>`).join('')}</tr>`).join('')}</tbody>
 </table></div>
-<p>${saves.length ? `Packs are discounted from the single-vial price: ${saves.join(', ')}. ` : ''}Prices are in U.S. dollars. ${noUsShipping(p) || usShipping(p) === 'pa'
+<p>${saves.length ? `Packs are discounted from the ${hasPromo(pres) ? 'regular ' : ''}single-vial price: ${saves.join(', ')}. ` : ''}Prices are in U.S. dollars. ${noUsShipping(p) || usShipping(p) === 'pa'
     ? `Shipping is $${pa.flat} in Panama and free on orders over $${pa.freeThreshold}.`
     : `Shipping
 is $${us.flat} in the United States (free on orders over $${us.freeThreshold}) and $${pa.flat} in Panama (free
-over $${pa.freeThreshold}).`}${out.length ? ` ${out.join(' and ')} is out of stock for now.` : ''}</p>`;
+over $${pa.freeThreshold}).`}${out.length ? ` ${out.join(' and ')} is out of stock for now.` : ''}${promoNote(pres, false)}</p>`;
 }
 
 function fichaExtraEn(p) {
@@ -2358,7 +2410,7 @@ function productFaq(p) {
       a: `${p.overview} It is supplied as a lyophilized ${p.mg} vial for laboratory research use only.` +
          (altNamesEn(p).length && !p.overview.toLowerCase().includes(altNamesEn(p)[0].toLowerCase()) ? ` Also known as ${altNamesEn(p).join(' or ')}.` : '') },
     { q: `How much does ${p.name}${presInName(p) ? ` ${p.mg}` : ''} cost?`,
-      a: `${list}. Prices are in USD${p.outOfStock ? '. This presentation is currently out of stock' : ''}.` +
+      a: `${list}. Prices are in USD${p.outOfStock ? '. This presentation is currently out of stock' : ''}.` + promoNote([p], false) +
          (FICHA_EN[p.slug] && FICHA_EN[p.slug].priceTable
            ? (p.sizes.length === 1 ? ` That is ${usd(perMg(p, p.sizes[0]))} per milligram.`
              : ` Per milligram, the single vial comes to ${usd(perMg(p, p.sizes[0]))} and the ` +
@@ -2429,7 +2481,7 @@ function productFaqEs(p) {
       a: `${p.overviewEs || p.overview} Se suministra como vial liofilizado de ${p.mg}, solo para uso en investigación de laboratorio.` +
          (alt.length && !(p.altEs && (p.overviewEs || '').toLowerCase().includes(alt[0].toLowerCase())) ? ` También se escribe ${alt.join(' o ')}.` : '') },
     { q: `¿Cuánto cuesta ${name}${presInName(p) ? ` ${p.mg}` : ''} en Panamá?`,
-      a: `${list}. Precios en dólares${p.outOfStock ? '. Esta presentación está agotada por ahora' : ''}.` +
+      a: `${list}. Precios en dólares${p.outOfStock ? '. Esta presentación está agotada por ahora' : ''}.` + promoNote([p], true) +
          (FICHA_ES[p.slug] && FICHA_ES[p.slug].priceTable
            ? (p.sizes.length === 1 ? ` Por miligramo sale a ${usd(perMg(p, p.sizes[0]))}.`
              : ` Por miligramo, el vial individual sale a ${usd(perMg(p, p.sizes[0]))} y el ` +
@@ -2492,7 +2544,7 @@ const AREAS = [
   { key: 'supplies', label: 'Laboratory supplies', slugs: ['bac-water', 'bac-water-10ml'] },
 ];
 
-window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE,
+window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE, PROMOS, promoEndsAt,
   STOCK_BY_COUNTRY, applyStock, setStock,
   WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
   faqs, overview };

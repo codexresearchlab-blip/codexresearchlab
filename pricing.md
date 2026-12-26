@@ -165,7 +165,7 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 16137828
 - Purity: 97.851% (Janoshik, batch CDX-1017)
 - Availability: In stock
-- Single vial: $279.00 USD
+- Single vial: $245.52 USD
 - Pack · 3 vials: $770.04 USD (8% off)
 - Pack · 5 vials: $1185.75 USD (15% off)
 - Pack · 10 vials: $2092.50 USD (25% off)

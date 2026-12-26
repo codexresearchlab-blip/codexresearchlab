@@ -1003,6 +1003,22 @@ html.rgate-open, html.rgate-open body { overflow: hidden; }
    y el globo verde eran de plantilla. */
 .pd-opt-flag { order: 9; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .02em; color: var(--muted); margin-top: .35rem; }
 .pd-opt-save { font-size: .78rem; font-weight: 600; color: #157048; /* 5.9:1 sobre blanco */ margin-top: .15rem; }
+/* Promo con fecha (PROMOS en data.js): una fila entre dos líneas finas, sin
+   pastilla ni color de alarma. Las cifras del contador van en mono y con ancho
+   fijo para que la línea no baile a cada segundo. */
+.pd-promo {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem;
+  margin: 0 0 1.4rem; padding: .7rem 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+}
+.pd-promo[hidden] { display: none; }
+.pd-promo-what { font-weight: 600; color: var(--ink); }
+.pd-promo-when { color: var(--muted); }
+.pd-promo-when b {
+  font-family: var(--font-mono); font-weight: 400; font-size: .84rem; color: var(--ink);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 .pd-price-row { display: flex; align-items: center; margin: 1.6rem 0 1.2rem; }
 .pd-price { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; }
 .pd-price-note { display: block; color: var(--muted); font-size: .82rem; }

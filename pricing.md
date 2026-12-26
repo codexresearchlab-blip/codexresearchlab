@@ -6,11 +6,11 @@ human or animal consumption.
 
 ## Shipping
 
-Panama City: same-day delivery in 1-2 hours, $4 flat. Interior cities (David, Chitre, Colon and more): next business day via Fergunson transport. United States: $20 from U.S. stock, 48-72 hours. Free shipping over $100 (Panama) or $250 (U.S.). Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.
+United States: $20 flat from U.S. stock, delivered in 48-72 hours; free shipping over $250. Panama City: same-day delivery in 1-2 hours, $4 flat; interior cities (David, Chitre, Colon and more) next business day via Fergunson transport; free shipping over $100. Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.
 
 ## Payment methods
 
-Panama: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto (USDC or USDT on Ethereum). United States: Zelle, credit card or crypto. Crypto is paid on our own checkout from your wallet. With a credit card the order is placed on the site and a secure payment link is sent by email; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle the order is placed on the site and the payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery the courier is paid when the order arrives.
+United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto. Crypto is paid on our own checkout from your wallet. With a credit card the order is placed on the site and a secure payment link is sent by email; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle the order is placed on the site and the payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the order ships once the payment is confirmed. With cash on delivery the courier is paid when the order arrives.
 
 ## Catalog
 

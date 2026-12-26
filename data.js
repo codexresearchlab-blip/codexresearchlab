@@ -740,12 +740,23 @@ péptidos de investigación en Panamá</a>.</p>`;
    de EE. UU.; ese día el dueño decidió seguir vendiéndolos allí y darles el mismo empuje
    SEO que al resto, así que siguen la misma regla de stock. */
 const GLP_US = /^(retatrutide|tirzepatide)/;
+/* 2026-12-26, decisión del dueño: TODAS las fichas en inglés se orientan a EE. UU. y
+   se tratan como stock de allá («U.S. stock, 48-72 h»), figure o no el producto en la
+   tabla de la bodega de EE. UU. Se le avisó de que la tienda sigue vendiendo según
+   Inventario: mientras la bodega de EE. UU. diga 0, el visitante de allá ve el botón
+   «Out of stock» aunque la ficha anuncie stock. US_ALL = false devuelve la regla
+   anterior, por bodega.
+   Cuarto estado, 'us-out': producto marcado agotado a mano (catalogOut). Se orienta a
+   EE. UU. igual (línea de envío de los dos países, schema, tabla de precios), pero sin
+   «U.S. stock» en el título ni el bloque de EE. UU.: la tienda no lo vende ahora. */
+const US_ALL = true;
 function usShipping(p) {
+  if (US_ALL) return p.catalogOut ? 'us-out' : 'us';
   const n = STOCK_BY_COUNTRY.US && STOCK_BY_COUNTRY.US[p.slug];
   if (n == null) return '';
   // La marca manual de agotado gana al inventario, igual que en el catálogo
   // (catalogOut): una ficha que la tienda no vende no se anuncia con stock en EE. UU.
-  if (p.outOfStock) return 'pa';
+  if (p.catalogOut) return 'pa';
   return n > 0 ? 'us' : 'pa';
 }
 
@@ -768,7 +779,7 @@ function usBlockEn(p) {
   return `<h2>Shipping and payment in the U.S.</h2>
 <p>U.S. orders of ${p.name} ${p.mg} ship from our stock inside the United States and arrive
 in 48-72 hours. Shipping is $${s.flat} and free on orders over $${s.freeThreshold}. The price is
-the same as in Panama, from $${from} USD. You can pay by Zelle (we email you the payment details
+from $${from} USD per vial. You can pay by Zelle (we email you the payment details
 after you order, and the order ships once the payment is confirmed) or with USDC or USDT.</p>
 <p>${batch ? `Each vial is printed with its batch number (the current one is ${batch.code}), which you
 can look up on the <a href="verify/">verification page</a> to read the independent lab certificate
@@ -2293,16 +2304,17 @@ ${f.lit ? `<h2>${f.compound ? cap(f.compound) : (p.name === nameEnFull(p) ? p.na
 }
 
 /* Envío y pagos: un solo origen para el FAQ de producto, pricing.md y llms-full.txt. */
-const SHIPPING_LINE = 'Panama City: same-day delivery in 1-2 hours, $4 flat. Interior cities ' +
-  '(David, Chitre, Colon and more): next business day via Fergunson transport. United States: ' +
-  '$20 from U.S. stock, 48-72 hours. Free shipping over $100 (Panama) or $250 (U.S.). ' +
+// EE. UU. va primero desde el 2026-12-26: la versión en inglés es la de ese mercado.
+const SHIPPING_LINE = 'United States: $20 flat from U.S. stock, delivered in 48-72 hours; free shipping ' +
+  'over $250. Panama City: same-day delivery in 1-2 hours, $4 flat; interior cities (David, Chitre, ' +
+  'Colon and more) next business day via Fergunson transport; free shipping over $100. ' +
   'Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.';
 const SHIPPING_LINE_PA = 'Panama City: same-day delivery in 1-2 hours, $4 flat. Interior cities ' +
   '(David, Chitre, Colon and more): next business day via Fergunson transport. Free shipping over $100. ' +
   'Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.';
 const shippingLineFor = (p) => (noUsShipping(p) ? SHIPPING_LINE_PA : SHIPPING_LINE);
-const PAYMENT_LINE = 'Panama: Yappy, ACH Express, cash on delivery (Panama City only), credit card or crypto ' +
-  '(USDC or USDT on Ethereum). United States: Zelle, credit card or crypto. Crypto is paid on our own checkout ' +
+const PAYMENT_LINE = 'United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: Yappy, ' +
+  'ACH Express, cash on delivery (Panama City only), credit card or crypto. Crypto is paid on our own checkout ' +
   'from your wallet. With a credit card the order is placed on the site and a secure payment link ' +
   'is sent by email; a 3% card fee is added to the total. With Yappy, ACH Express or Zelle the order is placed on the site and the ' +
   'payment details are sent afterwards (Yappy and ACH Express on WhatsApp, Zelle by email); the ' +

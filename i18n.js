@@ -58,6 +58,8 @@
     'I will not use these products on people or animals.': 'No usaré estos productos en personas ni en animales.',
     'Ship to': 'Enviar a',
     'I confirm, enter': 'Lo confirmo, entrar',
+    'Confirm and choose your region': 'Confirma y elige tu región',
+    'Change region': 'Cambiar región',
     'I am not a researcher': 'No soy investigador',
     'By entering you accept our': 'Al entrar aceptas nuestros',
     'Thanks for visiting': 'Gracias por tu visita',

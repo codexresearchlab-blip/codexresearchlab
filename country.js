@@ -1,7 +1,8 @@
 /* Codex Research - selección de país (US / PA).
    Persiste en localStorage; al cambiar, notifica para que carrito y vistas
    recalculen envío, umbrales y métodos de pago.
-   API: window.REACountry.get() | .code() | .config() | .set(code) */
+   API: window.REACountry.get() | .code() | .config() | .set(code)
+        | .langFor(code) | .enTwin() */
 (function () {
   const KEY = 'rea-country';
   const { COUNTRIES } = window.REA;
@@ -31,6 +32,25 @@
   // siendo del visitante, y guardarlo haría creer al resto del sitio que ya lo hizo).
   function code() { return get() || detect(); }
   function config() { return COUNTRIES[code()]; }
+
+  /* Región = idioma (2026-12-26). La región la pide el gate de entrada y cada
+     una tiene su versión del sitio: Estados Unidos, la inglesa; Panamá, la de
+     /es/. Quien eligió Estados Unidos ve todo en inglés: si llega a una página
+     de /es/ (un enlace, un resultado de Google) pasa a su gemela en inglés.
+     Sólo con la elección guardada, nunca con el país detectado: Google rastrea
+     sin nada guardado y tiene que poder leer las dos versiones. Al revés no se
+     redirige: quien eligió Panamá puede leer el sitio en inglés si quiere. */
+  function langFor(c) { return c === 'US' ? 'en' : 'es'; }
+  // Todas las páginas de /es/ salen de una en inglés con la misma ruta, menos
+  // las propias del mercado de Panamá (data-no-alt en el <body>): ésas van a la portada.
+  function enTwin() {
+    const solo = document.body && document.body.dataset.noAlt;
+    return solo ? '/' : (location.pathname.replace(/^\/es(?=\/|$)/, '') || '/');
+  }
+  const pageLang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2);
+  if (get() === 'US' && pageLang === 'es') {
+    location.replace(enTwin() + location.search + location.hash);
+  }
 
   function set(c) {
     if (!COUNTRIES[c]) return;
@@ -69,5 +89,5 @@
     })
     .catch(() => {});
 
-  window.REACountry = { get, code, config, set, detect };
+  window.REACountry = { get, code, config, set, detect, langFor, enTwin };
 })();

@@ -18,7 +18,7 @@
     `<a href="${href}" class="${nav === key ? 'active' : ''}">${label}</a>`;
 
   // Páginas que existen en los dos idiomas: sólo ahí se ofrece el cambio.
-  const PAIRED = [/^\/$/, /^\/catalog\/$/, /^\/cart\/$/, /^\/verify\/$/, /^\/product\/[^/]+\/$/];
+  const PAIRED = [/^\/$/, /^\/catalog\/$/, /^\/cart\/$/, /^\/verify\/$/, /^\/product\/[^/]+\/$/, /^\/tools\/(?:[^/]+\/)?$/];
   function altLang() {
     const p = location.pathname;
     if (LANG === 'es') {
@@ -37,6 +37,33 @@
   }
   const alt = altLang();
   const langLink = alt ? `<a class="lang-switch" href="${alt.href}" hreflang="${alt.code.toLowerCase()}">${alt.label}</a>` : '';
+
+  // Región = idioma (2026-12-26): Estados Unidos es la versión en inglés y
+  // Panamá la de /es/. Elegir región (en el gate o en el selector de la
+  // cabecera) lleva a la gemela de esta página en el idioma de esa región, si
+  // existe. La otra mitad de la regla está en country.js: con Estados Unidos
+  // guardado, una página de /es/ pasa sola a su versión en inglés.
+  // Con respaldo propio: el navegador guarda cada .js diez minutos, y recién
+  // publicado puede juntar este archivo con un country.js anterior que no trae
+  // langFor ni enTwin. Sin el respaldo, la cabecera entera dejaría de pintarse.
+  const langFor = window.REACountry.langFor || ((c) => (c === 'US' ? 'en' : 'es'));
+  const enTwin = window.REACountry.enTwin || (() => (document.body.dataset.noAlt
+    ? '/' : (location.pathname.replace(/^\/es(?=\/|$)/, '') || '/')));
+  const idiomaDe = (code) => (langFor(code) === 'es' ? 'Español' : 'English');
+  function regionDest(code) {
+    const want = langFor(code);
+    if (want === LANG) return null;
+    if (want === 'en') return enTwin();
+    return alt ? alt.href : null;      // en una página en inglés, `alt` es su gemela en español
+  }
+  function chooseRegion(code) {
+    window.REACountry.set(code);
+    const dest = regionDest(code);
+    if (!dest) return false;
+    // Un respiro antes de salir: los eventos de medición del clic se mandan ahora.
+    setTimeout(() => location.assign(dest + location.search + location.hash), 150);
+    return true;
+  }
 
   const headerHTML = `
     <a class="skip-link" href="#mainContent">${T('Skip to content')}</a>
@@ -58,12 +85,12 @@
           ${langLink}
           <a class="btn btn-primary hide-sm" href="${U('catalog/')}" style="padding:.6rem 1.2rem; font-size:.88rem;">${T('Shop products')}</a>
           <div class="country-wrap">
-            <button class="country-chip" id="countryChip" aria-haspopup="true" aria-expanded="false" aria-label="${T('Change country')}"></button>
+            <button class="country-chip" id="countryChip" aria-haspopup="true" aria-expanded="false" aria-label="${T('Change region')}"></button>
             <div class="country-menu" id="countryMenu" hidden>
               ${Object.values(window.REA.COUNTRIES).map((c) => `
                 <button data-country="${c.code}">
                   <span class="flag">${c.flag}</span>
-                  <span>${c.label}<span class="cm-note">$${c.shipping.flat} ${T('shipping')} · ${T(c.etaShort)}</span></span>
+                  <span>${c.label}<span class="cm-note">${idiomaDe(c.code)} · $${c.shipping.flat} ${T('shipping')} · ${T(c.etaShort)}</span></span>
                 </button>`).join('')}
             </div>
           </div>
@@ -168,8 +195,11 @@
 
   // Gate de entrada: el visitante declara que es investigador y mayor de 21
   // antes de ver la tienda (pedido del dueño, 2026-10-19). Sustituye a la barra
-  // de aviso, que informaba sin bloquear. El país sigue detectándose solo
-  // (country.js); aquí sólo se confirma y se deja cambiar.
+  // de aviso, que informaba sin bloquear.
+  // 2026-12-26: el gate pide además la región. Los dos botones de entrada son
+  // las regiones: un solo clic confirma la declaración y elige país e idioma.
+  // La región detectada (country.js) va primero y resaltada, pero no se da por
+  // elegida: hay que pulsar una.
   const gateHTML = `
     <div class="rgate" id="researchGate" hidden>
       <div class="rgate-card" role="dialog" aria-modal="true" aria-labelledby="rgateTitle" aria-describedby="rgateText">
@@ -181,9 +211,9 @@
           <li>${T('I am 21 or older.')}</li>
           <li>${T('I will not use these products on people or animals.')}</li>
         </ul>
-        <p class="rgate-ship" id="rgateShip"></p>
+        <p class="rgate-pick" id="rgatePick">${T('Confirm and choose your region')}</p>
         <div class="rgate-actions">
-          <button type="button" class="btn btn-primary rgate-yes" id="rgateYes">${T('I confirm, enter')}</button>
+          <div class="rgate-regions" id="rgateRegions" role="group" aria-labelledby="rgatePick"></div>
           <button type="button" class="rgate-no" id="rgateNo">${T('I am not a researcher')}</button>
         </div>
         <p class="rgate-legal">${T('By entering you accept our')} <a href="terms/">${T('Terms')}</a>.</p>
@@ -231,11 +261,21 @@
       return t > 0 && Date.now() - t < GATE_DAYS * 864e5;
     } catch (e) { return false; }
   }
-  function gateShipLine() {
-    const cfg = window.REACountry.config();
-    const others = Object.values(window.REA.COUNTRIES).filter((c) => c.code !== cfg.code);
-    return `${cfg.flag} ${T('Shipping to')} <b>${cfg.label}</b> \u00b7 $${cfg.shipping.flat} \u00b7 ${T(cfg.etaShort)}. ` +
-      others.map((c) => `<button type="button" class="rgate-country" data-country="${c.code}">${T('Ship to')} ${c.label}</button>`).join(' ');
+  // Cada región se anuncia en su idioma, sea cual sea el de la página: quien
+  // busca «United States» en una página en español lo tiene que reconocer.
+  function gateRegions() {
+    const now = window.REACountry.code();
+    const dict = window.REAi18n.dict;
+    return Object.values(window.REA.COUNTRIES)
+      .sort((a, b) => (b.code === now) - (a.code === now))
+      .map((c) => {
+        const es = langFor(c.code) === 'es';
+        const tr = (x) => (es ? (dict[x] || x) : x);
+        return `<button type="button" class="rgate-region${c.code === now ? ' is-main' : ''}" data-region="${c.code}" lang="${es ? 'es' : 'en'}">
+          <span class="flag" aria-hidden="true">${c.flag}</span>
+          <span class="rgate-region-t"><b>${c.label}</b><span>${idiomaDe(c.code)} \u00b7 $${c.shipping.flat} ${tr('shipping')} \u00b7 ${tr(c.etaShort)}</span></span>
+        </button>`;
+      }).join('');
   }
   // Mientras el gate está abierto el foco no sale de él: lo de atrás está tapado.
   function trapFocus(e) {
@@ -297,19 +337,24 @@
   // sin productos ni precios, y un peaje delante de la primera pregunta tira la
   // solicitud. No se da por aceptado: si de ahí pasa al catálogo, el gate sale.
   if (gate && !gateAccepted() && !document.body.dataset.noGate) {
-    const ship = document.getElementById('rgateShip');
-    const paint = () => { if (ship) ship.innerHTML = gateShipLine(); };
-    paint();
-    window.addEventListener('rea-country-change', paint);
+    const regions = document.getElementById('rgateRegions');
+    if (regions) regions.innerHTML = gateRegions();
     gate.hidden = false;
     gateTrack('GateView');
     document.documentElement.classList.add('rgate-open');
     document.addEventListener('keydown', trapFocus);
-    setTimeout(() => { const y = document.getElementById('rgateYes'); if (y) y.focus(); }, 60);
+    setTimeout(() => { const y = gate.querySelector('.rgate-region'); if (y) y.focus(); }, 60);
     gate.addEventListener('click', (e) => {
-      const c = e.target.closest('.rgate-country');
-      if (c) { window.REACountry.set(c.getAttribute('data-country')); return; }
-      if (e.target.closest('#rgateYes')) { gateTrack('GateAccept'); closeGate(); return; }
+      const r = e.target.closest('.rgate-region');
+      if (r) {
+        // Entrar y elegir región son el mismo clic. Si la región es de otro
+        // idioma, chooseRegion lleva a la gemela de esta página; el gate ya
+        // queda aceptado y allí no vuelve a salir.
+        gateTrack('GateAccept');
+        closeGate();
+        chooseRegion(r.getAttribute('data-region'));
+        return;
+      }
       if (e.target.closest('#rgateNo')) {
         gateTrack('GateDecline');
         // Salida cordial: no se entra, pero se puede corregir si fue un error.
@@ -342,11 +387,19 @@
     chip.setAttribute('aria-expanded', String(!cmenu.hidden));
   });
   cmenu.querySelectorAll('[data-country]').forEach((b) => {
-    b.addEventListener('click', () => { window.REACountry.set(b.getAttribute('data-country')); closeMenu2(); });
+    b.addEventListener('click', () => { chooseRegion(b.getAttribute('data-country')); closeMenu2(); });
   });
   document.addEventListener('click', (e) => { if (!e.target.closest('.country-wrap')) closeMenu2(); });
   window.addEventListener('rea-country-change', updateChip);
   updateChip();
+  // Con Estados Unidos elegido no se ofrece el español: esa región es la versión
+  // en inglés, y country.js devolvería al visitante a ella desde /es/.
+  function updateLangSwitch() {
+    const us = window.REACountry.get() === 'US';
+    document.querySelectorAll('.lang-switch, .mobile-nav-lang').forEach((a) => { a.hidden = us; });
+  }
+  window.addEventListener('rea-country-change', updateLangSwitch);
+  updateLangSwitch();
 
   // ---------- Contacto por país: Panamá → WhatsApp · EE.UU. → correo ----------
   // EE. UU. escribe al Gmail del negocio (pedido 2026-10-05). El resto del sitio

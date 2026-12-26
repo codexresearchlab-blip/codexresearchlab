@@ -743,6 +743,9 @@ const GLP_US = /^(retatrutide|tirzepatide)/;
 function usShipping(p) {
   const n = STOCK_BY_COUNTRY.US && STOCK_BY_COUNTRY.US[p.slug];
   if (n == null) return '';
+  // La marca manual de agotado gana al inventario, igual que en el catálogo
+  // (catalogOut): una ficha que la tienda no vende no se anuncia con stock en EE. UU.
+  if (p.outOfStock) return 'pa';
   return n > 0 ? 'us' : 'pa';
 }
 

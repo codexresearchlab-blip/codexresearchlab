@@ -377,6 +377,7 @@
     'Code': 'El código',
     'applied': 'aplicado',
     'not valid on packs': 'no aplica a los packs',
+    'not valid on items already on offer': 'no aplica a productos en oferta',
     'is not valid.': 'no es válido.',
     'Remove code': 'Quitar código',
     'registered · the': 'registrado · el',

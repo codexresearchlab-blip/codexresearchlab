@@ -115,9 +115,18 @@
     // los precios ya vienen rebajados y un código no aplica nada encima.
     // Con packs: false el cupón ignora las líneas de pack («Pack · N vials»).
     // Réplica de quote_order() en quote-lib.php: cambiar los dos a la vez.
+    // Tampoco cuenta sobre una presentación con promo propia (PROMOS en data.js),
+    // que ya viene rebajada: va por `promoEnd`, no por la fecha, igual que el precio
+    // y que `no_coupon` de prices.json, para que navegador y servidor den lo mismo.
     const isPack = (l) => /^pack\b/i.test(l.size);
-    const base = c && c.packs === false ? lines.filter((l) => !isPack(l)).reduce((n, l) => n + l.subtotal, 0) : subtotal;
+    const isPromo = (l) => {
+      const p = PRODUCTS.find((x) => x.slug === l.slug);
+      return !!(p && (p.sizes || []).some((z) => z.label === l.size && z.promoEnd));
+    };
+    const counts = (l) => !(c && c.packs === false && isPack(l)) && !isPromo(l);
+    const base = lines.filter(counts).reduce((n, l) => n + l.subtotal, 0);
     const packsExcluded = !!(c && c.packs === false && lines.some(isPack));
+    const promoExcluded = !!(c && c.type === 'percent' && lines.some(isPromo));
     if (c && c.type === 'percent' && !SALE.active) discount = base * (c.value / 100);
     const freeByThreshold = subtotal >= ship.freeThreshold;
     const freeByCoupon = !!(c && c.type === 'freeship');
@@ -131,7 +140,7 @@
     const fee = checkoutMode && method.fee && net > 0 ? Math.round(net * method.fee * 100) / 100 : 0;
     const total = net + fee;
     return { lines, subtotal, discount, shipping, freeShip, fee, feePct: fee ? Math.round(method.fee * 100) : 0,
-      total, coupon: c, packsExcluded, hasSingles: lines.some((l) => !isPack(l)) };
+      total, coupon: c, packsExcluded, promoExcluded, hasSingles: lines.some((l) => !isPack(l) && !isPromo(l)) };
   }
 
   // ---------- Sub-vistas ----------
@@ -492,7 +501,7 @@
       ? (validCoupon(coupon)
           ? (SALE.active && COUPONS[coupon].type === 'percent'
               ? `<div class="coupon-msg ok">${T('Code')} <b>${esc(coupon)}</b> ${T('registered · the')} <b>${SALE.percent}% OFF</b> ${T('already applied is a better deal, and discounts don’t stack')} <button data-coupon-remove aria-label="${T('Remove code')}">✕</button></div>`
-              : `<div class="coupon-msg ok">${T('Code')} <b>${esc(coupon)}</b> ${T('applied')} · ${esc(T(COUPONS[coupon].label))}${s.packsExcluded ? ' · ' + T('not valid on packs') : ''} <button data-coupon-remove aria-label="${T('Remove code')}">✕</button></div>`)
+              : `<div class="coupon-msg ok">${T('Code')} <b>${esc(coupon)}</b> ${T('applied')} · ${esc(T(COUPONS[coupon].label))}${s.packsExcluded ? ' · ' + T('not valid on packs') : ''}${s.promoExcluded ? ' · ' + T('not valid on items already on offer') : ''} <button data-coupon-remove aria-label="${T('Remove code')}">✕</button></div>`)
           : `<div class="coupon-msg err">${T('Code')} “${esc(coupon)}” ${T('is not valid.')}</div>`)
       : '';
 

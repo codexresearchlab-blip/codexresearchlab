@@ -426,6 +426,11 @@
       "Pack · 10 vials": 127.5
     }
   },
+  "no_coupon": {
+    "tesamorelin-20mg": [
+      "Single vial"
+    ]
+  },
   "coupons": {
     "WELCOME10": {
       "type": "percent",

@@ -33,6 +33,10 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - URL: https://codexresearchlab.com/product/tirzepatide/
 - Strength: 20 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Also known as: Tirzepatide
+- Sequence: Y-Aib-EGTFTSDYSI-Aib-LDKIAQ-K*-AFVQWLIAGGPSSGAPPPS-NH2 (K* = acylated Lys20)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 2023788-19-2
 - Molecular formula: C225H348N48O68
 - Molecular weight: 4813.45 g/mol
@@ -50,13 +54,21 @@ A dual GIP and GLP-1 receptor agonist studied in models of metabolic signaling, 
 
 **How much does GLP2-T 20 mg cost?** Single vial: $149.00 USD. Pack · 3 vials: $411.24 USD. Pack · 5 vials: $633.25 USD. Pack · 10 vials: $1117.50 USD. Prices are in USD. Per milligram, the single vial comes to $7.45 and the 10-vial pack to $5.59.
 
-**Is GLP2-T tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 99.660% purity and 19.10 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+**Is GLP2-T tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 99.660% purity and 19.10 mg measured content per vial. The result can be confirmed on the laboratory's own site (https://janoshik.com/verify/) with the key BTPWYJX55835. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+
+**Are GLP2-T and tirzepatide the same?** Yes. GLP2-T is the name this catalog uses for tirzepatide (development code LY3298176). Its formula is C225H348N48O68 and its molecular weight is about 4,813 g/mol.
+
+**What is the difference between tirzepatide and retatrutide?** Both are 39-amino-acid peptides carrying a C20 fatty acid, but tirzepatide activates two receptors (GIP and GLP-1) and retatrutide three (GIP, GLP-1 and glucagon). The sequence differs at several positions, retatrutide carries one AEEA unit instead of two, and its mass is lower, about 4,731 g/mol. Each has its own page and batch in the catalog.
 
 ## GLP3-R (retatrutide) 10 mg
 
 - URL: https://codexresearchlab.com/product/retatrutide/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Also known as: Retatrutide
+- Sequence: Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -72,13 +84,22 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 
 **How much does GLP3-R 10 mg cost?** Single vial: $150.00 USD. Pack · 3 vials: $414.00 USD. Pack · 5 vials: $637.50 USD. Pack · 10 vials: $1125.00 USD. Prices are in USD. Per milligram, the single vial comes to $15.00 and the 10-vial pack to $11.25.
 
-**Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Oct 2, 2026: 99.777% purity and 10.33 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+**Is GLP3-R tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Oct 2, 2026: 99.777% purity and 10.33 mg measured content per vial. The result can be confirmed on the laboratory's own site (https://janoshik.com/verify/) with the key 9UIDR6QE68DG. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+
+**Are GLP3-R and retatrutide the same?** Yes. GLP3-R is the name this catalog uses for retatrutide (development code LY3437943). Its formula is C221H342N46O68 and its molecular weight is about 4,731 g/mol.
+
+**What is the sequence of retatrutide?** Y-Aib-QGTFTSDYSI-αMeL-LDKKAQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2: 39 amino acids, three of them non-standard (two Aib and one α-methyl-leucine), with lysine 17 linked to a C20 fatty acid and an amidated C-terminus.
+
+**What is the difference between GLP3-R 10 mg, 20 mg and 30 mg?** Only the amount per vial. It is the same compound, with the same formula and the same analysis per batch.
 
 ## GLP3-R (retatrutide) 20 mg
 
 - URL: https://codexresearchlab.com/product/retatrutide-20mg/
 - Strength: 20 mg per vial
 - Availability: Out of stock (as of 2026-12-26)
+- Also known as: Retatrutide
+- Sequence: Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)
+- Current batch: CDX-1017
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -100,6 +121,10 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 - URL: https://codexresearchlab.com/product/retatrutide-30mg/
 - Strength: 30 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Also known as: Retatrutide
+- Sequence: Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -121,6 +146,9 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 - URL: https://codexresearchlab.com/product/bpc-157/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val (GEPPPGKPADDAGLV), free termini
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 137525-51-0
 - Molecular formula: C62H98N16O22
 - Molecular weight: 1419.53 g/mol
@@ -138,13 +166,20 @@ BPC-157 is a pentadecapeptide derived from a protective protein found in gastric
 
 **How much does BPC-157 10 mg cost?** Single vial: $79.00 USD. Pack · 3 vials: $218.04 USD. Pack · 5 vials: $335.75 USD. Pack · 10 vials: $592.50 USD. Prices are in USD. Per milligram, the single vial comes to $7.90 and the 10-vial pack to $5.92.
 
-**Is BPC-157 tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 11, 2026: 99.833% purity and 11.74 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+**Is BPC-157 tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 11, 2026: 99.833% purity and 11.74 mg measured content per vial. The result can be confirmed on the laboratory's own site (https://janoshik.com/verify/) with the key DETSERG74515. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+
+**What is the sequence of BPC-157?** GEPPPGKPADDAGLV: fifteen standard amino acids, all in the L form, with free termini. Its formula is C62H98N16O22 and its molecular weight is 1419.5 g/mol.
+
+**Are BPC-157 and BPC the same?** No. BPC is the gastric juice protein, of about 40,000 in mass, described by the Zagreb group. BPC-157 is a synthetic 15-amino-acid fragment of that protein, and it is the one that is sold and analyzed.
 
 ## MOTS-c 10 mg
 
 - URL: https://codexresearchlab.com/product/mots-c/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: MRWQEMGYIFYPRKLR (Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 1627580-64-6
 - Molecular formula: C101H152N28O22S2
 - Molecular weight: 2174.6 g/mol
@@ -163,11 +198,18 @@ MOTS-c is a mitochondrial-derived peptide studied in models of metabolic homeost
 
 **Is MOTS-c tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Is MOTS-c encoded in nuclear DNA?** No. Its sequence is in mitochondrial DNA, within the 12S ribosomal RNA gene. That is why it is called a mitochondrial-derived peptide.
+
+**Are MOTS-c and humanin the same?** No. Both are peptides encoded in mitochondrial DNA, but humanin comes from the 16S rRNA region and MOTS-c from the 12S region. Their sequences differ and MOTS-c has 16 amino acids.
+
 ## Ipamorelin 10 mg
 
 - URL: https://codexresearchlab.com/product/ipamorelin/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Aib-His-D-2-Nal-D-Phe-Lys-NH2
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 170851-70-4
 - Molecular formula: C38H49N9O5
 - Molecular weight: 711.86 g/mol
@@ -186,11 +228,20 @@ Ipamorelin is a selective growth hormone secretagogue and ghrelin receptor agoni
 
 **Is Ipamorelin tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**What is the sequence of ipamorelin?** Aib-His-D-2-Nal-D-Phe-Lys-NH2: five amino acids, two of them in the D form, with an amidated C-terminus. Its formula is C38H49N9O5 and its molecular weight is 711.9 g/mol.
+
+**Is ipamorelin the same as GHRP-6?** No. Both act on the ghrelin receptor, but ipamorelin is a pentapeptide that came out of a series derived from GHRP-1, and GHRP-6 is a hexapeptide. The original publication tells them apart by their selectivity in the models studied.
+
+**What is the Aib in the sequence?** α-Aminoisobutyric acid: an amino acid with two methyl groups on the α-carbon, which is why it has no D or L form. It is not one of the 20 standard amino acids, so the formula of ipamorelin does not come out of an ordinary sequence calculator.
+
 ## GHK-Cu 100 mg
 
 - URL: https://codexresearchlab.com/product/ghk-cu/
 - Strength: 100 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Gly-His-Lys (GHK) with copper(II)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 89030-95-5
 - Molecular formula: C14H24CuN6O4
 - Molecular weight: 403.9 g/mol
@@ -208,11 +259,19 @@ GHK-Cu (copper tripeptide-1, Gly-His-Lys-copper) is a naturally occurring copper
 
 **Is GHK-Cu tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are GHK-Cu and AHK-Cu the same?** No. GHK-Cu is Gly-His-Lys with copper (copper tripeptide-1). AHK-Cu replaces the glycine with alanine (Ala-His-Lys with copper, copper tripeptide-3). They are different compounds and each has its own page and batch in the catalog.
+
+**What is the difference between GHK-Cu 50 mg and 100 mg?** Only the amount per vial. It is the same compound, with the same formula and the same analysis per batch.
+
+**What color is GHK-Cu?** Blue. The color comes from the copper bound to the tripeptide. A white powder in a GHK-Cu vial is a reason to ask for the batch certificate before opening it.
+
 ## GHK-Cu 50 mg
 
 - URL: https://codexresearchlab.com/product/ghk-cu-50mg/
 - Strength: 50 mg per vial
 - Availability: Out of stock (as of 2026-12-26)
+- Sequence: Gly-His-Lys (GHK) with copper(II)
+- Current batch: CDX-1017
 - CAS number: 89030-95-5
 - Molecular formula: C14H24CuN6O4
 - Molecular weight: 403.9 g/mol
@@ -235,6 +294,10 @@ GHK-Cu (copper tripeptide-1, Gly-His-Lys-copper) is a naturally occurring copper
 - URL: https://codexresearchlab.com/product/pt-141/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Also known as: Bremelanotide
+- Sequence: Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 189691-06-3
 - Molecular formula: C50H68N14O10
 - Molecular weight: 1025.16 g/mol
@@ -253,11 +316,17 @@ PT-141 (bremelanotide) is a melanocortin receptor agonist studied in models of r
 
 **Is PT-141 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are PT-141 and melanotan II the same?** No. They share the ring Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys], but melanotan II ends in an amide (C50H69N15O9, 1024.2 g/mol) and PT-141 in a free acid (C50H68N14O10, 1025.2 g/mol). They are different compounds.
+
+**What is the sequence of PT-141?** Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH: seven amino acids, one of them norleucine and another in the D form, with a lactam bridge between Asp and Lys that closes the ring.
+
 ## NAD+ 1000 mg
 
 - URL: https://codexresearchlab.com/product/nad-plus/
 - Strength: 1000 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 53-84-9
 - Molecular formula: C21H27N7O14P2
 - Molecular weight: 663.43 g/mol
@@ -276,11 +345,18 @@ NAD+ (nicotinamide adenine dinucleotide) is an essential coenzyme studied in mod
 
 **Is NAD+ tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Is NAD+ a peptide?** No. It is a dinucleotide: two nucleotides, one carrying nicotinamide and the other adenine, joined through their phosphate groups. It has no amino acids and no peptide bonds. It sits in the catalog next to the peptides because it is studied in the same models of mitochondrial function.
+
+**Are NAD+ and NADH the same?** No. They are the two forms of the same redox pair: NAD+ is the oxidized form and NADH the reduced one, which carries one more hydride ion. They are told apart in the laboratory because NADH absorbs light at 340 nm and NAD+ does not.
+
 ## AHK-Cu 50 mg
 
 - URL: https://codexresearchlab.com/product/ahk-cu/
 - Strength: 50 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Ala-His-Lys (AHK) with copper(II)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 682809-81-0
 - Molecular formula: N/A
 - Molecular weight: N/A
@@ -295,11 +371,19 @@ AHK-Cu (copper tripeptide-3, Ala-His-Lys-copper) is a copper-binding peptide stu
 
 **Is AHK-Cu tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**What is the difference between AHK-Cu and GHK-Cu?** One amino acid. GHK-Cu starts with glycine and AHK-Cu with alanine, which has one more methyl group. That is why the tripeptide without copper weighs 354.4 g/mol for AHK against 340.4 for GHK, and in mass analysis every ion comes out 14 units higher. In both, the histidine is at position 2.
+
+**How is AHK related to albumin?** Human albumin begins with Asp-Ala-His-Lys (DAHK), and AHK is its positions 2 to 4. In DAHK the histidine sits at position 3, which is the classic copper-binding motif of albumin; in AHK, as in GHK, it sits at position 2. They are not the same binding site.
+
+**What color is AHK-Cu?** Blue, the same as GHK-Cu. The color comes from the copper bound to the tripeptide, so it does not tell one compound from the other: the mass does, 14 units higher for AHK-Cu.
+
 ## Tesamorelin 10 mg
 
 - URL: https://codexresearchlab.com/product/tesamorelin/
 - Strength: 10 mg per vial
 - Availability: Out of stock (as of 2026-12-26)
+- Sequence: Hexenoyl-YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2
+- Current batch: CDX-1017
 - CAS number: 218949-48-5
 - Molecular formula: C221H366N72O67S
 - Molecular weight: 5135.9 g/mol
@@ -318,11 +402,18 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 
 **Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**How does tesamorelin differ from natural GHRH?** The sequence is the same, the 44 amino acids of human GHRH. Tesamorelin adds a trans-3-hexenoyl group on tyrosine 1, which in the reference study made it resistant to dipeptidyl peptidase IV.
+
+**Are tesamorelin and CJC-1295 without DAC the same?** No. Both are GHRH analogs, but tesamorelin keeps all 44 amino acids and adds a group on tyrosine 1, while CJC-1295 without DAC uses only the first 29 with four substitutions. Each has its own page in the catalog.
+
 ## Tesamorelin 20 mg
 
 - URL: https://codexresearchlab.com/product/tesamorelin-20mg/
 - Strength: 20 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Hexenoyl-YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 218949-48-5
 - Molecular formula: C221H366N72O67S
 - Molecular weight: 5135.9 g/mol
@@ -340,13 +431,16 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 
 **How much does Tesamorelin 20 mg cost?** Single vial: $245.52 USD. Pack · 3 vials: $770.04 USD. Pack · 5 vials: $1185.75 USD. Pack · 10 vials: $2092.50 USD. Prices are in USD. Through January 15, 2027 the single 20 mg vial is on offer at $245.52 instead of $279.00. Pack prices are unchanged.
 
-**Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 97.851% purity and 20.15 mg measured content per vial. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
+**Is Tesamorelin tested, and do you provide a certificate of analysis?** Yes. The current batch, CDX-1017, was tested by Janoshik, an independent laboratory, on Nov 10, 2026: 97.851% purity and 20.15 mg measured content per vial. The result can be confirmed on the laboratory's own site (https://janoshik.com/verify/) with the key DPLC1HX8HFRR. The certificate is published on this page and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
 ## CJC-1295 no DAC 10 mg
 
 - URL: https://codexresearchlab.com/product/cjc-1295-no-dac/
 - Strength: 10 mg per vial
 - Availability: Out of stock (as of 2026-12-26)
+- Also known as: Mod GRF 1-29
+- Sequence: Y-D-Ala-DAIFTQSYRKVLAQLSARKLLQDILSR-NH2
+- Current batch: CDX-1017
 - CAS number: 863288-34-0
 - Molecular formula: C152H252N44O42
 - Molecular weight: 3367.9 g/mol
@@ -364,11 +458,18 @@ CJC-1295 without DAC (modified GRF 1-29) is a tetrasubstituted analog of the fir
 
 **Is CJC-1295 no DAC tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are CJC-1295 without DAC and with DAC the same?** No. They share the 29 amino acids with four substitutions, but the version with DAC adds a lysine carrying a maleimidopropionamide group at the C-terminus. That is why its formula (C165H269N47O46) and its weight, about 3,647 g/mol, are higher than those of the version without DAC (C152H252N44O42, 3,367.9 g/mol).
+
+**Are CJC-1295 without DAC and Mod GRF 1-29 the same?** Yes. They are two names for the same peptide: the first 29 amino acids of human GRF with D-Ala2, Gln8, Ala15 and Leu27, and an amidated C-terminus.
+
 ## IGF-1 LR3 1 mg
 
 - URL: https://codexresearchlab.com/product/igf-1-lr3/
 - Strength: 1 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: MFPAMPLSSLFVN-GPRTLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - Molecular formula: N/A
 - Molecular weight: 9111 g/mol
 - Research areas: IGF-1 receptor, Cell proliferation, Cell culture
@@ -385,11 +486,18 @@ IGF-1 LR3 is a recombinant analog of insulin-like growth factor 1 with an argini
 
 **Is IGF-1 LR3 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are IGF-1 LR3 and IGF-1 the same?** No. IGF-1 LR3 keeps the 70 amino acids of human IGF-1 with one change, arginine in place of glutamic acid at position 3, and adds a 13-amino-acid extension at the N-terminus. It weighs about 9,111 g/mol against about 7,649 for IGF-1.
+
+**What does "LR3" mean in IGF-1 LR3?** The L comes from "Long", for the 13-amino-acid N-terminal extension, and R3 marks the arginine at position 3 of the IGF-1 sequence.
+
 ## TB-500 10 mg
 
 - URL: https://codexresearchlab.com/product/tb-500/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH (Ac-LKKTETQ), acetylated N-terminus
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: N/A
 - Molecular formula: N/A
 - Molecular weight: N/A
@@ -407,11 +515,19 @@ TB-500 is a synthetic peptide derived from thymosin beta-4, an actin-sequesterin
 
 **Is TB-500 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are TB-500 and thymosin beta-4 the same?** No. Thymosin β4 is a 43-amino-acid protein, acetylated at the N-terminus, with the formula C212H350N56O78S and about 4,963 g/mol. TB-500 is the seven-amino-acid fragment Ac-LKKTETQ, with the formula C38H68N10O14 and about 889 g/mol. The mass on the certificate tells which of the two the vial contains.
+
+**What is the sequence of TB-500?** Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH: seven amino acids, residues 17 to 23 of thymosin β4, with an acetyl group on the N-terminus. Without that acetyl the mass drops by 42.
+
 ## SS-31 10 mg
 
 - URL: https://codexresearchlab.com/product/ss-31/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Also known as: Elamipretide
+- Sequence: D-Arg-Dmt-Lys-Phe-NH2
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 736992-21-5
 - Molecular formula: C32H49N9O5
 - Molecular weight: 639.8 g/mol
@@ -429,11 +545,20 @@ SS-31 (elamipretide) is a mitochondria-targeted tetrapeptide that associates wit
 
 **Is SS-31 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are SS-31 and elamipretide the same thing?** Yes. It is the same molecule, D-Arg-Dmt-Lys-Phe-NH2, with the formula C32H49N9O5. SS-31 is the name from the laboratory series; elamipretide is its nonproprietary name, and MTP-131 and Bendavia are codes and names it carried during development.
+
+**What does "SS" stand for in SS-31?** Szeto-Schiller, for Hazel Szeto and Peter Schiller, who designed the series of tetrapeptides it comes from. The number tells the compounds in the series apart.
+
+**What is the Dmt in the sequence?** 2′,6′-Dimethyl-L-tyrosine: a tyrosine with two methyl groups on the ring. It is not one of the 20 standard amino acids, so the formula of SS-31 does not come out of an ordinary sequence calculator.
+
 ## Epithalon 10 mg
 
 - URL: https://codexresearchlab.com/product/epithalon/
 - Strength: 10 mg per vial
 - Availability: Out of stock (as of 2026-12-26)
+- Also known as: Epitalon
+- Sequence: Ala-Glu-Asp-Gly (AEDG), free termini
+- Current batch: CDX-1017
 - CAS number: 307297-39-8
 - Molecular formula: C14H22N4O9
 - Molecular weight: 390.35 g/mol
@@ -451,11 +576,18 @@ Epithalon (Ala-Glu-Asp-Gly) is a synthetic tetrapeptide modeled on epithalamin, 
 
 **Is Epithalon tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are epithalon and epithalamin the same?** No. Epithalamin is a pineal gland extract, a mixture. Epithalon is a synthetic tetrapeptide of defined sequence, Ala-Glu-Asp-Gly, with the formula C14H22N4O9 and 390.35 g/mol.
+
+**What is the sequence of epithalon?** Ala-Glu-Asp-Gly (AEDG): four standard amino acids with free termini. It is the same compound found written as Epithalon, Epitalon or Epithalone.
+
 ## Kisspeptin-10 10 mg
 
 - URL: https://codexresearchlab.com/product/kisspeptin/
 - Strength: 10 mg per vial
 - Availability: In stock (as of 2026-12-26)
+- Sequence: Tyr-Asn-Trp-Asn-Ser-Phe-Gly-Leu-Arg-Phe-NH2 (YNWNSFGLRF-NH2)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: 374675-21-5
 - Molecular formula: C63H83N17O14
 - Molecular weight: 1302.4 g/mol
@@ -473,11 +605,17 @@ Kisspeptin-10 is the C-terminal decapeptide of kisspeptin and an agonist of the 
 
 **Is Kisspeptin-10 tested, and do you provide a certificate of analysis?** Yes. Every batch is tested at 99% purity by HPLC and mass spectrometry. The certificate of analysis is available on request, before you order if you want to see it first, and any vial's batch number can be checked at https://codexresearchlab.com/verify/.
 
+**Are kisspeptin-10 and kisspeptin-54 the same?** No. Kisspeptin-54, also called metastin, is the 54-amino-acid peptide isolated from human placenta. Kisspeptin-10 is its last 10 amino acids (45-54), YNWNSFGLRF-NH2, with the formula C63H83N17O14 and 1302.4 g/mol.
+
+**What is the sequence of kisspeptin-10?** YNWNSFGLRF-NH2: ten standard amino acids with an amidated C-terminus, which is the RF-amide motif common to all kisspeptins. It is the human sequence, the one under CAS 374675-21-5.
+
 ## Bacteriostatic Water 3 ml
 
 - URL: https://codexresearchlab.com/product/bac-water/
 - Strength: 3 ml per vial
 - Availability: In stock (as of 2026-12-26)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: N/A
 - Molecular formula: Water + 0.9% benzyl alcohol
 - Molecular weight: N/A
@@ -495,11 +633,19 @@ Bacteriostatic water is sterile, nonpyrogenic water with 0.9% benzyl alcohol add
 
 **How is Bacteriostatic Water shipped and how long does delivery take?** United States: $20 flat from U.S. stock, delivered in 48-72 hours; free shipping over $250. Panama City: same-day delivery in 1-2 hours, $4 flat; interior cities (David, Chitre, Colon and more) next business day via Fergunson transport; free shipping over $100. Always in sealed, protective packaging, with each vial labeled with its compound, strength and batch number.
 
+**Is every laboratory water bacteriostatic?** No. Sterile, distilled and double-distilled water carry no preservative and are different products. Wherever you buy, check that the label says bacteriostatic water and 0.9% benzyl alcohol.
+
+**How long does bacteriostatic water last?** The printed expiration date applies to the closed container under the conditions on its label. Once opened, benzyl alcohol is volatile and the container loses preservative over time, so it is kept closed when not in use and the date it was first opened is noted.
+
+**What is the difference between the 3 ml and the 10 ml vial?** Only the volume. Both have the same composition, 0.9% benzyl alcohol and USP grade. The 10 ml vial costs less per milliliter.
+
 ## Bacteriostatic Water 10 ml
 
 - URL: https://codexresearchlab.com/product/bac-water-10ml/
 - Strength: 10 ml per vial
 - Availability: In stock (as of 2026-12-26)
+- Current batch: CDX-1017
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - CAS number: N/A
 - Molecular formula: Water + 0.9% benzyl alcohol
 - Molecular weight: N/A

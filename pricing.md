@@ -20,10 +20,13 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### GLP2-T (tirzepatide) · 20 mg per vial
 
 - URL: https://codexresearchlab.com/product/tirzepatide/
+- Also known as: Tirzepatide
 - CAS number: 2023788-19-2
 - PubChem CID: 156588324
 - Purity: 99.660% (Janoshik, batch CDX-1017)
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $7.45 USD
 - Single vial: $149.00 USD
 - Pack · 3 vials: $411.24 USD (8% off)
 - Pack · 5 vials: $633.25 USD (15% off)
@@ -32,8 +35,11 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### GLP3-R (retatrutide) · 10 mg per vial
 
 - URL: https://codexresearchlab.com/product/retatrutide/
+- Also known as: Retatrutide
 - Purity: 99.777% (Janoshik, batch CDX-1017)
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $15.00 USD
 - Single vial: $150.00 USD
 - Pack · 3 vials: $414.00 USD (8% off)
 - Pack · 5 vials: $637.50 USD (15% off)
@@ -42,8 +48,10 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### GLP3-R (retatrutide) · 20 mg per vial
 
 - URL: https://codexresearchlab.com/product/retatrutide-20mg/
+- Also known as: Retatrutide
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: Out of stock
+- Price per mg (single vial): $9.70 USD
 - Single vial: $194.00 USD
 - Pack · 3 vials: $535.44 USD (8% off)
 - Pack · 5 vials: $824.50 USD (15% off)
@@ -52,8 +60,11 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### GLP3-R (retatrutide) · 30 mg per vial
 
 - URL: https://codexresearchlab.com/product/retatrutide-30mg/
+- Also known as: Retatrutide
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $7.13 USD
 - Single vial: $214.00 USD
 - Pack · 3 vials: $590.64 USD (8% off)
 - Pack · 5 vials: $909.50 USD (15% off)
@@ -66,6 +77,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 9941957
 - Purity: 99.833% (Janoshik, batch CDX-1017)
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $7.90 USD
 - Single vial: $79.00 USD
 - Pack · 3 vials: $218.04 USD (8% off)
 - Pack · 5 vials: $335.75 USD (15% off)
@@ -78,6 +91,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 146675088
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $8.50 USD
 - Single vial: $85.00 USD
 - Pack · 3 vials: $234.60 USD (8% off)
 - Pack · 5 vials: $361.25 USD (15% off)
@@ -90,6 +105,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 9831659
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $13.50 USD
 - Single vial: $135.00 USD
 - Pack · 3 vials: $372.60 USD (8% off)
 - Pack · 5 vials: $573.75 USD (15% off)
@@ -101,6 +118,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: 89030-95-5
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $0.95 USD
 - Single vial: $95.00 USD
 - Pack · 3 vials: $262.20 USD (8% off)
 - Pack · 5 vials: $403.75 USD (15% off)
@@ -112,6 +131,7 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: 89030-95-5
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: Out of stock
+- Price per mg (single vial): $1.28 USD
 - Single vial: $64.00 USD
 - Pack · 3 vials: $176.64 USD (8% off)
 - Pack · 5 vials: $272.00 USD (15% off)
@@ -120,10 +140,13 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### PT-141 · 10 mg per vial
 
 - URL: https://codexresearchlab.com/product/pt-141/
+- Also known as: Bremelanotide
 - CAS number: 189691-06-3
 - PubChem CID: 9941379
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $8.50 USD
 - Single vial: $85.00 USD
 - Pack · 3 vials: $234.60 USD (8% off)
 - Pack · 5 vials: $361.25 USD (15% off)
@@ -136,6 +159,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 5892
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $0.13 USD
 - Single vial: $130.00 USD
 - Pack · 3 vials: $358.80 USD (8% off)
 - Pack · 5 vials: $552.50 USD (15% off)
@@ -147,6 +172,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: 682809-81-0
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $2.40 USD
 - Single vial: $120.00 USD
 
 ### Tesamorelin · 10 mg per vial
@@ -156,6 +183,7 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 16137828
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: Out of stock
+- Price per mg (single vial): $16.40 USD
 - Single vial: $164.00 USD
 - Pack · 3 vials: $452.64 USD (8% off)
 - Pack · 5 vials: $697.00 USD (15% off)
@@ -168,6 +196,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - PubChem CID: 16137828
 - Purity: 97.851% (Janoshik, batch CDX-1017)
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $12.28 USD
 - Single vial: $245.52 USD
 - Pack · 3 vials: $770.04 USD (8% off)
 - Pack · 5 vials: $1185.75 USD (15% off)
@@ -176,9 +206,11 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### CJC-1295 no DAC · 10 mg per vial
 
 - URL: https://codexresearchlab.com/product/cjc-1295-no-dac/
+- Also known as: Mod GRF 1-29
 - CAS number: 863288-34-0
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: Out of stock
+- Price per mg (single vial): $12.90 USD
 - Single vial: $129.00 USD
 - Pack · 3 vials: $356.04 USD (8% off)
 - Pack · 5 vials: $548.25 USD (15% off)
@@ -189,6 +221,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - URL: https://codexresearchlab.com/product/igf-1-lr3/
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $159.00 USD
 - Single vial: $159.00 USD
 - Pack · 3 vials: $438.84 USD (8% off)
 - Pack · 5 vials: $675.75 USD (15% off)
@@ -200,6 +234,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: N/A
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $11.90 USD
 - Single vial: $119.00 USD
 - Pack · 3 vials: $328.44 USD (8% off)
 - Pack · 5 vials: $505.75 USD (15% off)
@@ -208,9 +244,12 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### SS-31 · 10 mg per vial
 
 - URL: https://codexresearchlab.com/product/ss-31/
+- Also known as: Elamipretide
 - CAS number: 736992-21-5
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $9.90 USD
 - Single vial: $99.00 USD
 - Pack · 3 vials: $273.24 USD (8% off)
 - Pack · 5 vials: $420.75 USD (15% off)
@@ -219,9 +258,11 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 ### Epithalon · 10 mg per vial
 
 - URL: https://codexresearchlab.com/product/epithalon/
+- Also known as: Epitalon
 - CAS number: 307297-39-8
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: Out of stock
+- Price per mg (single vial): $7.40 USD
 - Single vial: $74.00 USD
 - Pack · 3 vials: $204.24 USD (8% off)
 - Pack · 5 vials: $314.50 USD (15% off)
@@ -233,6 +274,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: 374675-21-5
 - Purity: 99% (HPLC), certificate of analysis per batch
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Price per mg (single vial): $9.40 USD
 - Single vial: $94.00 USD
 - Pack · 3 vials: $259.44 USD (8% off)
 - Pack · 5 vials: $399.50 USD (15% off)
@@ -244,6 +287,7 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: N/A
 - Grade: USP
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - Single vial: $10.00 USD
 - Pack · 3 vials: $27.60 USD (8% off)
 - Pack · 5 vials: $42.50 USD (15% off)
@@ -255,6 +299,7 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - CAS number: N/A
 - Grade: USP
 - Availability: In stock
+- U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
 - Single vial: $17.00 USD
 - Pack · 3 vials: $46.92 USD (8% off)
 - Pack · 5 vials: $72.25 USD (15% off)

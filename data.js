@@ -1623,10 +1623,14 @@ function labFaq(p, es) {
   if (!b || !b.lab || !b.purity) return '';
   return es
     ? `Sí. El lote vigente, ${b.code}, lo analizó ${b.lab}, un laboratorio independiente, el ${fechaEs(b.date)}: ` +
-      `${b.purity} de pureza${b.content ? ` y ${b.content} de contenido medido en el vial` : ''}. El certificado está ` +
+      `${b.purity} de pureza${b.content ? ` y ${b.content} de contenido medido en el vial` : ''}. ` +
+      (b.labKey ? `El resultado se puede confirmar en el sitio del propio laboratorio (${LAB_VERIFY}) con la clave ${b.labKey}. ` : '') +
+      'El certificado está ' +
       'publicado en esta ficha y el número de lote de cualquier vial se puede comprobar en https://codexresearchlab.com/verify/.'
     : `Yes. The current batch, ${b.code}, was tested by ${b.lab}, an independent laboratory, on ${b.date}: ` +
-      `${b.purity} purity${b.content ? ` and ${b.content} measured content per vial` : ''}. The certificate is ` +
+      `${b.purity} purity${b.content ? ` and ${b.content} measured content per vial` : ''}. ` +
+      (b.labKey ? `The result can be confirmed on the laboratory's own site (${LAB_VERIFY}) with the key ${b.labKey}. ` : '') +
+      'The certificate is ' +
       'published on this page and any vial\'s batch number can be checked at https://codexresearchlab.com/verify/.';
 }
 function labNoteEn(p) {

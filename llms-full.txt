@@ -705,6 +705,249 @@ Lyophilized vials are stored cool and protected from light, and kept refrigerate
 
 No. Our only website is codexresearchlab.com, our only Instagram account is @codexresearchlab and our email is sales@codexresearchlab.com. Other stores with similar names are separate companies. Our vials carry batch numbers that begin with CDX (for example, CDX-1017), and those are the numbers you can look up at codexresearchlab.com/verify/.
 
+# Guides
+
+## Buying and verification
+
+### Buying Research Peptides in the United States
+
+- URL: https://codexresearchlab.com/article/buy-research-peptides-usa/
+- Updated: 2026-12-26
+
+Domestic stock and shipping inside the US, payment by Zelle, card or crypto, and how to check a batch certificate before you pay.
+
+**Do you ship research peptides within the United States?** Yes, from domestic stock held in the US. That keeps transit to days instead of weeks and avoids a customs queue, which matters because degradation proceeds with time and temperature.
+
+**Do I have to message someone on WhatsApp to order?** No. The order is placed on the site. Crypto is paid at checkout; with Zelle or a credit card we email you the payment details or a payment link after you order, and the order ships once the payment is confirmed.
+
+**Can I see the certificate of analysis before paying?** Yes. Ask for the certificate for the batch you will receive, not a sample document, and we send the full thing.
+
+**How can I check a supplier without trusting them?** Run the CAS number through a check digit validator and look it up. Take the formula from the public record, calculate the mass, and compare it against the certificate. Those checks involve nobody but you.
+
+**What does the batch number look like?** CDX-NNNN, printed under the compound name on the vial label, and the same number appears on that batch certificate of analysis.
+
+**Why does this site not publish reconstitution or dosing guidance?** Because everything sold here is for laboratory research and development. Reconstitution volumes and dosing guidance only make sense for use in a person, so they are not published regardless of who asks.
+
+### How a Batch Gets Its Number and Its Paperwork
+
+- URL: https://codexresearchlab.com/article/how-codex-verifies-a-batch/
+- Updated: 2026-12-26
+
+What the batch number on a Codex vial means, what the certificate for it contains, what the lookup confirms and the three things it cannot confirm.
+
+**What format is a Codex batch number?** CDX-NNNN, for example CDX-1017, printed on the vial label under the compound name. The same number appears on the certificate of analysis for that batch.
+
+**Who runs the testing on a Codex batch?** An independent laboratory we commission and pay, covering purity by HPLC and identity by mass spectrometry on each batch. We do not test our own material and then report on it.
+
+**What does the batch lookup confirm?** That the number exists in our records, which compound and strength it corresponds to, and which analytical tests were run on that batch. It is a traceability check; the evidence is the certificate itself.
+
+**Can I see the certificate before ordering?** Yes. Ask with a batch number, or with the compound name if you have not ordered yet, and we send the full document.
+
+**Does a successful lookup prove my vial is genuine?** It proves the number belongs to a real batch of ours and says what that batch was. Whether the powder in front of you came from that batch is a question only an analysis of that powder can answer, and that is true of every supplier verification page.
+
+**Why publish checks that could be used against Codex?** Because a verification claim from a seller is worth only what a buyer can confirm independently. Publishing the method is the claim, and it sets a standard we then have to meet.
+
+### Verifying a Peptide Supplier: A Checklist
+
+- URL: https://codexresearchlab.com/article/verifying-a-peptide-supplier-checklist/
+- Updated: 2026-12-16
+
+Seven checks to make before paying: batch number, named method, analysis date, who signed, the chromatogram, net content, and what the label omits.
+
+**What should I ask a peptide supplier before buying?** Whether the batch number on the certificate matches the vial, whether a method and a date sit next to every number, who signed the document, whether it reports identity as well as purity, and whether net peptide content is separated from chromatographic purity.
+
+**Why does the batch number matter most?** Because a certificate describes one batch. If the number on the document does not match the number on the label, the document describes different material, however good its figures look.
+
+**What turns a purity figure into a result instead of a claim?** A named method beside it. The column, the gradient and the detection wavelength all change the number, so a percentage quoted without its conditions cannot be repeated by anyone else.
+
+**Why is purity alone not enough?** Purity reports what share of the detected material is one main component, without identifying it. A sample could be 99 percent pure and be 99 percent of the wrong molecule. Identity comes from a mass measurement.
+
+**What is the difference between purity and net peptide content?** Purity is the target peak as a share of total detected peak area. Net content is the share of the weighed powder that is peptide, once counterion and absorbed water are set aside. A batch can be 99 percent pure by area and well below that by mass.
+
+**Is a missing endotoxin line a red flag?** Not necessarily. Endotoxin matters for work with cultured cells and is irrelevant to many chemistry experiments. What matters is that an unmeasured parameter is described as unmeasured, not implied to be absent.
+
+### How to Verify a Research Peptide Batch and COA
+
+- URL: https://codexresearchlab.com/article/verify-research-peptide-batch-coa-panama/
+- Updated: 2026-12-26
+
+How to confirm a certificate of analysis belongs to your batch: what to check on the label, what to ask before paying, and what a mismatch means.
+
+**What is a certificate of analysis (COA)?** A COA is a laboratory document that reports the identity, purity, and quantity of a compound for a specific batch. For research peptides it is based on independent HPLC and mass spectrometry testing and is tied to the batch number on the vial.
+
+**How do I verify a Codex Research batch number?** Enter the batch number printed on your vial label at codexresearchlab.com/verify/. A valid number confirms the product and that it is on record. The full COA is also available on request before you pay.
+
+**What purity should a research peptide COA show?** Research peptides are commonly verified at around 99% purity by HPLC, with identity confirmed by mass spectrometry. The exact figure appears on the batch COA.
+
+**Can I see the certificate of analysis before I pay?** Yes. The full batch COA is sent on request before payment. Ask which batch you would receive and request that batch’s certificate specifically, rather than a sample document, so you can read it while you still have the option not to order.
+
+**What does a Codex Research batch number look like?** Batch numbers are printed on the vial label in the format CDX-NNNN (for example, CDX-1017). That string is what links the vial to its certificate of analysis, so it should appear character-for-character on the COA you are sent.
+
+**What should I do if the batch number does not match the COA?** Do not accept a verbal explanation. Ask for the certificate that carries the exact number printed on your vial, since a mismatch may be a transcription error. You can also enter the number on the batch verification page or send it to the team to check.
+
+### How to Read a Peptide Certificate of Analysis
+
+- URL: https://codexresearchlab.com/article/how-to-read-a-certificate-of-analysis/
+- Updated: 2026-12-16
+
+What each field on a peptide COA means, why chromatographic purity is not net peptide content, and the red flags of an unreliable certificate.
+
+**What is on a peptide certificate of analysis?** A COA reports the batch or lot number, the purity (usually from HPLC), the identity (usually from mass spectrometry), the analysis date, and the testing methods used. Together these say which batch it is, how pure it is, and whether it is the right molecule.
+
+**Why does the batch number on a COA matter?** The batch number links the document to a specific vial. If the number on the COA does not match the number on the label, the certificate does not describe your material. It is also the number used to verify a batch is genuine.
+
+**Is a purity percentage enough on its own?** No. Purity tells you how much of the sample is one main component, but not that the component is the correct peptide. A complete COA pairs HPLC purity with a mass spectrometry identity check.
+
+**What is the difference between HPLC purity and net peptide content?** HPLC purity is the share of the detected peaks that corresponds to the target peptide. Net peptide content is the share of the powder that is peptide rather than counterion and absorbed water. A batch can be 99 percent pure by HPLC and still be well below 99 percent peptide by mass; the two figures measure different things.
+
+**Why does a COA list counterions such as TFA or acetate?** Peptides purified by reversed-phase HPLC are usually isolated as salts, so trifluoroacetate or acetate remains bound to the material. It is reported because it is part of the weighed powder and because it is a known residual of the purification process.
+
+**What are the warning signs of an unreliable certificate of analysis?** No batch number, or one that does not match the vial; no analysis date; no named test methods; no identified laboratory or signature; an image too low in resolution to read the chromatogram; or the same document reused across every product instead of being specific to one batch.
+
+### Certificate of Analysis: A Glossary of Terms
+
+- URL: https://codexresearchlab.com/article/certificate-of-analysis-glossary/
+- Updated: 2026-12-16
+
+Plain definitions for the terms on a peptide certificate: RP-HPLC, ESI-MS, net peptide content, TFA, LAL, specification, area normalization, and more.
+
+**What does RP-HPLC mean on a certificate of analysis?** Reversed-phase high performance liquid chromatography, the separation technique behind almost every purity figure. The sample passes through a column with a nonpolar stationary phase and its components leave at different times according to how strongly they are retained.
+
+**What is net peptide content?** The share of the weighed powder that is peptide, once counterion, absorbed water and excipient are set aside. It answers a different question from purity, which describes the detected peaks and not the mass.
+
+**Why does TFA appear on a peptide certificate?** Trifluoroacetic acid is the usual additive in reversed-phase purification, so the peptide is isolated as a TFA salt and part of the powder weight is trifluoroacetate counterion.
+
+**What is the difference between a specification and a result?** A specification is the threshold a batch had to meet, such as ≥98%. A result is the value measured for that batch on a given day. Only the result describes the material you are buying.
+
+**What does EU/mg mean?** Endotoxin units per milligram, from the LAL assay. It quantifies bacterial endotoxin, which matters for work with cultured cells and is often irrelevant to chemistry experiments.
+
+**What is a deletion sequence?** A peptide missing one residue because a coupling step during synthesis did not finish. Differing from the target by a single amino acid, it typically shows up as a small peak close to the main one.
+
+### The Documents That Accompany a Batch
+
+- URL: https://codexresearchlab.com/article/documents-that-accompany-a-peptide-batch/
+- Updated: 2026-12-16
+
+A certificate, a chromatogram, a mass spectrum, a safety data sheet and a label answer different questions. What each proves and what it leaves open.
+
+**What documents should come with a research peptide?** A batch-specific certificate of analysis, ideally the chromatogram and mass spectrum behind it, a safety data sheet, and a label carrying the batch number and storage condition.
+
+**Is a safety data sheet a quality document?** No. An SDS describes a substance as a class and covers handling, storage, first aid and disposal. Two batches of very different purity carry identical sheets, so it says nothing about what is in a particular vial.
+
+**Why ask for the chromatogram if the certificate already gives a purity figure?** The figure is a single number; the trace shows where the remainder sits. A shoulder on the main peak, or one small peak beside it, is a different picture from impurities spread across the run.
+
+**What does a mass spectrum add?** Identity. Chromatography separates by retention, not by what a compound is, so a clean single peak is compatible with a pure sample of the wrong molecule. Comparing measured mass against the mass calculated from the sequence closes that gap.
+
+**Does a certificate prove the material is still at that purity?** No. A result belongs to the date it was measured. What happened between that date and the vial in your hand is a matter of storage and shipping, which no document covers.
+
+**Why does the batch number matter more than the figures?** Because it is what ties the paperwork to a physical object. A document for one batch says nothing about another, so if the number on the label does not match, the figures describe different material.
+
+### Why Two Vials of the Same Peptide Cost Different Amounts
+
+- URL: https://codexresearchlab.com/article/why-peptide-prices-differ/
+- Updated: 2026-10-18
+
+Net peptide content, synthesis length, batch size and whether testing was paid for. What sits behind a price difference between two identical labels.
+
+**Why do research peptide prices vary so much for the same compound?** Mainly net peptide content, the length of the synthesis, whether batch-specific testing was paid for, and batch size. The first is the largest and the least visible, because milligrams on a label are milligrams of powder, not of peptide.
+
+**What is net peptide content and why does it affect price?** The share of the weighed powder that is peptide, once counterion and absorbed water are set aside. A vial reporting no net content figure cannot be compared on price per milligram of peptide, which is the unit you are buying.
+
+**Why does peptide length change the cost?** Every residue is a coupling step that can fail, producing deletion sequences that are hard to separate. Going from 95 to 99 percent purity can mean discarding much of what was made, and that cost rises with length.
+
+**Does batch-specific testing make a product more expensive?** Yes. Testing each batch means paying for instrument time on each one instead of once on a representative run. That difference is visible as the gap between a certificate with your batch number and a specimen document.
+
+**Does having a CAS number make a compound cost more?** No. A CAS number is an index entry assigned when a substance is catalogued. It says nothing about how difficult the compound is to synthesise or purify.
+
+**Is a very low price proof that something was skipped?** It is a reason to ask, not a conclusion. The useful questions are what the net peptide content is and whether the certificate carries your batch number.
+
+### The Cold Chain, and the Gap No Certificate Covers
+
+- URL: https://codexresearchlab.com/article/research-peptide-cold-chain/
+- Updated: 2026-10-18
+
+A certificate describes a batch on one date. What happens between that date and your bench is transit, and no document covers it. What to ask instead.
+
+**Does a certificate of analysis cover shipping conditions?** No. A certificate describes a batch on the date it was measured, which is before the vial was packed. Transit and storage after that date are not covered by any document.
+
+**Does lyophilisation make a peptide stable at room temperature?** It removes most of the water and so slows the routes that depend on it, which is why powder is shipped and not solution. It slows the clock without stopping it, and the dry cake is hygroscopic.
+
+**Where does a shipment spend the most undocumented time?** Long-haul transit and customs holding, which together can account for weeks on an international route. The last mile is shorter but can reach the highest temperature of the journey.
+
+**What does shipping from local stock change?** It removes long-haul transit and the customs queue, so the undocumented stretch is days instead of weeks and is reasonably predictable. It does not make the material immune to anything.
+
+**Can a seller guarantee an unbroken cold chain?** Not across an international journey, because that would mean claiming knowledge of conditions in a customs warehouse. What can be stated accurately is how the material was held and how it was sent.
+
+**What is the most useful question about a certificate here?** Its date. A document dated eighteen months ago describes the batch as it was then, and that is true regardless of how well the material was handled since.
+
+### How to Buy Research Peptides in Panama
+
+- URL: https://codexresearchlab.com/article/buy-research-peptides-panama/
+- Updated: 2026-12-16
+
+Buying research peptides in Panama: how batch verification works, what the COA should show, delivery in Panama City and payment options.
+
+**How long does delivery take in Panama?** In Panama City, 1 to 2 hours on the same day, with $4 flat shipping. Interior cities such as David, Chitré and Colón receive orders the next business day by Fergunson transport. Shipping is free on orders over $100.
+
+**How is payment handled?** The order is placed at checkout on the site. You can pay by Yappy or ACH Express, sending the receipt on WhatsApp after ordering, in cash on delivery in Panama City, or with crypto as USDC or USDT on Ethereum, verified on-chain before the order is released.
+
+**Do I have to order through WhatsApp?** No. Orders are placed and paid at checkout. WhatsApp is a support channel where a specialist answers questions before and after an order, not a step in the purchase.
+
+**Can I see a certificate of analysis before ordering?** Yes. The certificate for a batch can be requested before an order rather than only after delivery, and the batch number can be entered on the verification page to confirm which document it corresponds to.
+
+**Does buying locally change anything about the material?** It shortens transit. A freeze-dried peptide is stable while dry, and a long journey means more temperature and humidity cycles, each an opportunity for moisture to reach the material. A short local delivery is a single trip.
+
+**My vial looks empty. Is something missing?** Usually not. At the masses typically supplied, freeze-dried material can be a thin film or a few flecks on the glass. Appearance depends on how the drying went and on whether a bulking agent was present, not on how much compound is there.
+
+## Compound guides
+
+- What Is AHK-Cu?: https://codexresearchlab.com/article/what-is-ahk-cu/ (updated 2026-12-26). AHK-Cu is the copper complex of the tripeptide Ala-His-Lys. Its sequence, the one residue that separates it from GHK-Cu, and how purity is verified.
+- Bacteriostatic Water: What the Label Specifies: https://codexresearchlab.com/article/bacteriostatic-water-usp-specification/ (updated 2026-12-26). What bacteriostatic water contains: 0.9 percent benzyl alcohol, pH 5.7, sterile and nonpyrogenic, and why the preservative is not an inert ingredient.
+- What Is NAD+?: https://codexresearchlab.com/article/what-is-nad-plus/ (updated 2026-12-26). NAD+ (nicotinamide adenine dinucleotide) is a coenzyme, not a peptide. Its formula, what the plus sign means and what its certificate should report.
+- What Is PT-141 (Bremelanotide)?: https://codexresearchlab.com/article/what-is-pt-141/ (updated 2026-12-26). PT-141, also called bremelanotide, is a cyclic melanocortin receptor peptide. Its sequence, formula and mass, and how batches are verified by HPLC and MS.
+- What Is Ipamorelin?: https://codexresearchlab.com/article/what-is-ipamorelin/ (updated 2026-12-26). Ipamorelin is a five-residue selective ghrelin receptor peptide. Its sequence, why three residues are not standard, and how research batches are verified.
+- What Is GHK-Cu?: https://codexresearchlab.com/article/what-is-ghk-cu/ (updated 2026-12-24). GHK-Cu is the copper(II) complex of the tripeptide Gly-His-Lys. Its structure, why sources give different formulas, and how purity is confirmed.
+- What Is Retatrutide?: https://codexresearchlab.com/article/what-is-retatrutide/ (updated 2026-12-24). Retatrutide is a 39-amino-acid triple agonist of the GIP, GLP-1 and glucagon receptors: its structure, public identifiers and how a batch is verified.
+- What Is Tirzepatide?: https://codexresearchlab.com/article/what-is-tirzepatide/ (updated 2026-12-26). Tirzepatide is a 39-amino-acid dual GIP and GLP-1 receptor agonist studied in metabolic research: structure, CAS number and how each batch is verified.
+- What Is BPC-157?: https://codexresearchlab.com/article/what-is-bpc-157/ (updated 2026-12-24). BPC-157 is a 15-amino-acid peptide (GEPPPGKPADDAGLV). Its sequence, formula C62H98N16O22, molecular weight, CAS number and how it is synthesised.
+- What Is MOTS-c?: https://codexresearchlab.com/article/what-is-mots-c/ (updated 2026-12-24). MOTS-c is a 16-amino-acid peptide encoded in mitochondrial DNA. Its sequence, formula and mass, and why its two methionines matter for storage.
+- Tesamorelin: a GHRH Analogue With a Fatty Acid on the End: https://codexresearchlab.com/article/what-is-tesamorelin/ (updated 2026-12-26). Tesamorelin is a 44-residue GHRH analogue with a trans-3-hexenoyl group. Its formula, mass, CAS number and what its certificate should show.
+- CJC-1295 Without DAC: What the Missing Part Is: https://codexresearchlab.com/article/what-is-cjc-1295-no-dac/ (updated 2026-12-24). CJC-1295 no DAC (Mod GRF 1-29) is a 29-residue GHRH fragment with four substitutions. What the DAC linker is and what its certificate must show.
+- IGF-1 LR3: a Protein, Not a Peptide: https://codexresearchlab.com/article/what-is-igf-1-lr3/ (updated 2026-12-26). IGF-1 LR3 is an 83-residue recombinant analogue. Why it needs different analysis from a synthetic peptide, and why its CAS number does not check out.
+- TB-500: a Seven-Residue Fragment of a Larger Protein: https://codexresearchlab.com/article/what-is-tb-500/ (updated 2026-12-24). TB-500 is a short fragment of thymosin beta-4, not the protein itself. What the fragment is, why the two are confused, and what its certificate must state.
+- SS-31: Four Residues, Two of Them Not Standard: https://codexresearchlab.com/article/what-is-ss-31/ (updated 2026-12-26). SS-31, or elamipretide, is a four-residue peptide with a D-amino acid and a modified tyrosine. Its formula, mass, CAS number and what its COA must show.
+- Epithalon: Four Residues and a Thin Literature: https://codexresearchlab.com/article/what-is-epithalon/ (updated 2026-12-24). Epithalon, also spelled epitalon, is the tetrapeptide Ala-Glu-Asp-Gly. Its formula and mass check out two ways, and what the published record supports.
+- Kisspeptin-10: Named After a Tumour Suppressor Gene: https://codexresearchlab.com/article/what-is-kisspeptin-10/ (updated 2026-12-26). Kisspeptin-10 is an amidated decapeptide from the KiSS-1 gene product, ligand of GPR54. Its formula, mass, and why amidation is invisible to a calculator.
+
+## Comparisons
+
+- Cyclic vs Linear Peptides: https://codexresearchlab.com/article/cyclic-vs-linear-peptides/ (updated 2026-10-18). Cyclic vs linear peptides: how the two structural forms differ, why a ring shape changes a peptide behavior, and where each shows up in research.
+- Agonist vs Antagonist: A Simple Explanation: https://codexresearchlab.com/article/agonist-vs-antagonist/ (updated 2026-10-18). What separates an agonist from an antagonist at a receptor, plus partial agonists and inverse agonists, in research terms.
+- GLP-1 vs GIP: What Is the Difference?: https://codexresearchlab.com/article/glp-1-vs-gip/ (updated 2026-12-16). GLP-1 vs GIP: how the two main incretin hormones compare, why they act through different receptors, and what that means for metabolic peptide research.
+- Tirzepatide vs Retatrutide: Two and Three Receptors: https://codexresearchlab.com/article/tirzepatide-vs-retatrutide/ (updated 2026-12-26). How the two compounds differ: which receptors each engages, their formulas and masses, what the certificate should show, and why one is harder to verify.
+- GHK-Cu vs AHK-Cu: One Residue Apart: https://codexresearchlab.com/article/ghk-cu-vs-ahk-cu/ (updated 2026-12-26). Two copper tripeptides differing at one position. What that changes in the copper binding site, in the mass, and in what a certificate has to show.
+- BPC-157 vs GHK-Cu: Different Kinds of Evidence: https://codexresearchlab.com/article/bpc-157-vs-ghk-cu/ (updated 2026-12-26). A fifteen-residue peptide and a copper tripeptide compared on what can be documented: length, metal binding, public records and certificate content.
+- NAD+ vs MOTS-c: A Coenzyme and a Peptide: https://codexresearchlab.com/article/nad-plus-vs-mots-c/ (updated 2026-12-26). One is a coenzyme, the other a mitochondria-encoded peptide. What that difference does to their formulas, their certificates and how each one is verified.
+
+## Methods and background
+
+- Endotoxins and Research Peptide Quality: https://codexresearchlab.com/article/endotoxins-in-research-peptides/ (updated 2026-12-16). What bacterial endotoxins are, why they matter for cell-based laboratory work, and when a peptide certificate of analysis should report them.
+- Peptide Length: Di, Tri, Oligo, and Poly: https://codexresearchlab.com/article/peptide-length-terminology/ (updated 2026-12-16). A clear guide to peptide length terminology: what dipeptide, tripeptide, oligopeptide, and polypeptide mean, and where the line to a protein sits.
+- How to Store Research Peptides: https://codexresearchlab.com/article/how-to-store-research-peptides/ (updated 2026-12-16). Storage conditions for lyophilized peptides and for solutions: temperature, light, aliquots, and why the dry vial lasts far longer.
+- Molecular Weight of Peptides, Explained: https://codexresearchlab.com/article/molecular-weight-of-peptides/ (updated 2026-12-16). How peptide molecular weight is calculated, the difference between average and monoisotopic mass, and which one a mass spectrum reports.
+- CAS Numbers Explained: https://codexresearchlab.com/article/cas-numbers-explained/ (updated 2026-12-16). What a CAS Registry Number is, how its check digit works, and how to use one to confirm a compound is the one you think it is.
+- Peptide Purity: What 99% by HPLC Means: https://codexresearchlab.com/article/peptide-purity-hplc-explained/ (updated 2026-10-18). What a 99% HPLC purity figure measures, what it leaves out, and why identity by mass spectrometry answers the question purity cannot.
+- What Are Melanocortin Receptors?: https://codexresearchlab.com/article/what-are-melanocortin-receptors/ (updated 2026-10-18). What are melanocortin receptors? A clear look at this receptor family, the subtypes researchers study, and how peptides like PT-141 are used to probe them.
+- What Is a Growth Hormone Secretagogue?: https://codexresearchlab.com/article/what-is-a-growth-hormone-secretagogue/ (updated 2026-12-16). What a growth hormone secretagogue is, how the ghrelin receptor is involved, and why selectivity differs between research compounds.
+- What Are Incretins? GIP and GLP-1 Explained: https://codexresearchlab.com/article/what-are-incretins/ (updated 2026-12-16). What incretins are, how GIP and GLP-1 differ in their receptors, and why both appear in metabolic research on peptide agonists.
+- What Are Copper Peptides?: https://codexresearchlab.com/article/what-are-copper-peptides/ (updated 2026-12-16). GHK-Cu and AHK-Cu compared: how each copper tripeptide is built, how they differ in sequence, and how copper binding is described.
+- Mass Spectrometry in Peptide Research: https://codexresearchlab.com/article/mass-spectrometry-peptide-research/ (updated 2026-12-16). How mass spectrometry is used in peptide research to confirm identity, detect modifications, and assess purity, including MALDI-TOF, ESI, and LC-MS/MS.
+- What Is High Performance Liquid Chromatography (HPLC)?: https://codexresearchlab.com/article/high-performance-liquid-chromatography-hplc/ (updated 2026-10-18). A clear guide to high performance liquid chromatography (HPLC): how it separates and quantifies compounds, and why it is key in peptide research.
+- Amino Acids, Peptides, and Proteins: What Is the Difference?: https://codexresearchlab.com/article/amino-acids-peptides-proteins-difference/ (updated 2026-10-18). Amino acids, peptides, and proteins explained. Understand the differences in size, structure, and function, from single molecules to folded proteins.
+- Lyophilization: How It Works: https://codexresearchlab.com/article/lyophilization-freeze-drying/ (updated 2026-10-18). What is lyophilization? Learn how freeze-drying preserves peptides and proteins through freezing, primary drying, and secondary drying, step by step.
+- Excipients in Peptides: What Are They and How Are They Used?: https://codexresearchlab.com/article/excipients-in-peptides/ (updated 2026-10-18). What are excipients in peptide formulations? Learn how stabilizers, buffers, and cryoprotectants keep research peptides intact during storage and handling.
+- Peptide Synthesis: How Peptides Are Made in the Lab: https://codexresearchlab.com/article/peptide-synthesis/ (updated 2026-10-18). How research peptides are made: solid-phase synthesis, cleavage and purification by HPLC, and why the final solid is not pure peptide by mass.
+
 # Key pages
 
 - Catalog: https://codexresearchlab.com/catalog/

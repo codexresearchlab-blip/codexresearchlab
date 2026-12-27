@@ -142,6 +142,7 @@
         <h2>Cómo verificar tu número de lote</h2>
         <p>En Codex Research, cada lote se analiza en un laboratorio independiente por HPLC y espectrometría de masas, y el COA completo está disponible a solicitud antes de pagar. Para confirmar que un vial es auténtico, ingresa su número de lote en la <a href="verify/">página de verificación</a>: un número válido devuelve el producto y confirma que está registrado. Si un número no aparece, puedes enviarlo al equipo para que lo revise.</p>
 
+        <!--LAB-TABLE-->
         <h2>Comprar en Panamá</h2>
         <p>En Panamá puedes pedir el COA antes de ordenar, pagar con Yappy, ACH Express, efectivo contra entrega o cripto, y recibir tu pedido en 1 a 2 horas dentro de la ciudad. La guía completa de <a href="article/buy-research-peptides-panama/">cómo comprar péptidos de investigación en Panamá</a> cubre el envío y el pago en detalle.</p>
 
@@ -3241,6 +3242,7 @@
         <p>La distinción merece decirse porque «analizado» y «viene con análisis» son afirmaciones distintas, y en la distancia entre las dos vive buena parte del marketing impreciso de este sector. Pagar el análisis, y no heredarlo, es lo que pone un número de lote en el documento y no una etiqueta de muestra.</p>
         <p>La independencia es el sentido del montaje. Un certificado es una afirmación de quien lo emite, así que un laboratorio sin interés en la venta es lo que separa a quien hace la afirmación de quien cobra por el producto. Un lote sin esa documentación no se lista.</p>
 
+        <!--LAB-TABLE-->
         <h2>Qué hace la búsqueda</h2>
         <p>Meter un número en <a href="verify/">la búsqueda</a> confirma tres cosas: que el número existe en nuestros registros, a qué compuesto y presentación corresponde, y qué análisis se corrieron sobre ese lote.</p>
         <p>Es una comprobación de trazabilidad. La evidencia de fondo es el certificado en sí, que enviamos completo si se pide, también antes de que hayas encargado nada.</p>
@@ -3400,6 +3402,7 @@
         <p>Pide el certificado <b>del lote que vas a recibir</b>, no un documento de muestra. Comprueba que hay un método al lado de cada cifra, que hay fecha y que se informa identidad además de pureza. Comprueba que el contenido neto de péptido está declarado aparte de la pureza cromatográfica, porque ésa es la diferencia entre miligramos de polvo y miligramos de péptido.</p>
         <p>También puedes comprobar sin nosotros. Coge el número CAS, pásalo por el <a href="tools/cas-number-check/">validador del dígito de control</a>, búscalo y lee qué sustancia devuelve. Coge la fórmula del registro público, calcula la masa con nuestra <a href="tools/peptide-molecular-weight/">calculadora</a> y compárala contra la cifra del certificado. La <a href="tools/coa-checklist/">lista interactiva</a> funciona sobre la papelería de cualquiera, la nuestra incluida.</p>
 
+        <!--LAB-TABLE-->
         <h2>Números de lote y la búsqueda</h2>
         <p>Cada vial lleva un número con el formato CDX-NNNN bajo el nombre del compuesto, y el mismo número aparece en el certificado de ese lote. La <a href="verify/">búsqueda</a> confirma que el número existe en nuestros registros, de qué compuesto y presentación se trata, y qué análisis se corrieron.</p>
         <p>Es una comprobación de trazabilidad y no un análisis de tu vial, y <a href="article/how-codex-verifies-a-batch/">la página sobre nuestro proceso</a> es explícita sobre lo que no establece.</p>

@@ -2608,6 +2608,7 @@
         <h2>How to verify your batch number</h2>
         <p>At Codex Research, every batch is third-party tested with HPLC and mass spectrometry, and the full COA is available on request before you pay. To confirm a vial is genuine, enter its batch number on the <a href="verify/">batch verification page</a>: a valid number returns the product and confirms it is on record. If a number does not match, you can send it to the team to check.</p>
 
+        <!--LAB-TABLE-->
         <h2>Buying in Panama</h2>
         <p>In Panama, you can ask for the COA before you order, pay with Yappy, ACH Express, cash on delivery or crypto, and receive your order in 1-2 hours in Panama City. See the full guide to <a href="article/buy-research-peptides-panama/">buying research peptides in Panama</a> for shipping and payment details.</p>
 
@@ -4194,6 +4195,7 @@
         <p>The distinction is worth stating because "tested" and "comes with testing" are different claims, and the distance between them is where a good deal of imprecise marketing in this category lives. Buying the analysis instead of inheriting it is what puts a batch number on the document in place of a specimen label.</p>
         <p>Independence is the point of the arrangement. A certificate is a claim made by whoever issued it, so a laboratory with no stake in the sale is what separates the party making the claim from the party being paid for the product. A batch without that documentation does not get listed.</p>
 
+        <!--LAB-TABLE-->
         <h2>What the lookup does</h2>
         <p>Entering a number at <a href="verify/">the lookup</a> confirms three things: that the number exists in our records, which compound and strength it corresponds to, and which analytical tests were run on that batch.</p>
         <p>It is a traceability check. The underlying evidence is the certificate itself, which we send in full on request, including before you have ordered anything.</p>
@@ -4397,6 +4399,7 @@
         <p>Ask for the certificate <b>for the batch you will receive</b>, not a sample document. Check that a method sits next to every number, that there is a date, and that identity is reported as well as purity. Check that net peptide content is stated separately from chromatographic purity, because that is the difference between milligrams of powder and milligrams of peptide.</p>
         <p>You can also check without us. Take the CAS number, run it through the <a href="tools/cas-number-check/">check digit validator</a>, look it up and read back which substance it returns. Take the formula from the public record, calculate the mass with our <a href="tools/peptide-molecular-weight/">calculator</a>, and compare it against the figure on the certificate. The <a href="tools/coa-checklist/">interactive checklist</a> works on anyone's paperwork, ours included.</p>
 
+        <!--LAB-TABLE-->
         <h2>Batch numbers and the lookup</h2>
         <p>Every vial carries a number in the format CDX-NNNN under the compound name, and the same number appears on the certificate for that batch. The <a href="verify/">lookup</a> confirms the number exists in our records, which compound and strength it is, and which tests were run.</p>
         <p>It is a traceability check and not a test of your vial, and <a href="article/how-codex-verifies-a-batch/">the page on our process</a> is explicit about what it does not establish.</p>

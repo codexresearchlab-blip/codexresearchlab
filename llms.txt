@@ -87,6 +87,68 @@ Every peptide batch ships with its certificate of analysis (HPLC and mass spectr
 - Blog (peptide research topics): https://codexresearchlab.com/blog/
 - Spanish store (Panama), same catalog and prices: https://codexresearchlab.com/es/
 
+## Guides: buying and verification
+
+- [Buying Research Peptides in the United States](https://codexresearchlab.com/article/buy-research-peptides-usa/): Domestic stock and shipping inside the US, payment by Zelle, card or crypto, and how to check a batch certificate before you pay.
+- [How a Batch Gets Its Number and Its Paperwork](https://codexresearchlab.com/article/how-codex-verifies-a-batch/): What the batch number on a Codex vial means, what the certificate for it contains, what the lookup confirms and the three things it cannot confirm.
+- [Verifying a Peptide Supplier: A Checklist](https://codexresearchlab.com/article/verifying-a-peptide-supplier-checklist/): Seven checks to make before paying: batch number, named method, analysis date, who signed, the chromatogram, net content, and what the label omits.
+- [How to Verify a Research Peptide Batch and COA](https://codexresearchlab.com/article/verify-research-peptide-batch-coa-panama/): How to confirm a certificate of analysis belongs to your batch: what to check on the label, what to ask before paying, and what a mismatch means.
+- [How to Read a Peptide Certificate of Analysis](https://codexresearchlab.com/article/how-to-read-a-certificate-of-analysis/): What each field on a peptide COA means, why chromatographic purity is not net peptide content, and the red flags of an unreliable certificate.
+- [Certificate of Analysis: A Glossary of Terms](https://codexresearchlab.com/article/certificate-of-analysis-glossary/): Plain definitions for the terms on a peptide certificate: RP-HPLC, ESI-MS, net peptide content, TFA, LAL, specification, area normalization, and more.
+- [The Documents That Accompany a Batch](https://codexresearchlab.com/article/documents-that-accompany-a-peptide-batch/): A certificate, a chromatogram, a mass spectrum, a safety data sheet and a label answer different questions. What each proves and what it leaves open.
+- [Why Two Vials of the Same Peptide Cost Different Amounts](https://codexresearchlab.com/article/why-peptide-prices-differ/): Net peptide content, synthesis length, batch size and whether testing was paid for. What sits behind a price difference between two identical labels.
+- [The Cold Chain, and the Gap No Certificate Covers](https://codexresearchlab.com/article/research-peptide-cold-chain/): A certificate describes a batch on one date. What happens between that date and your bench is transit, and no document covers it. What to ask instead.
+- [How to Buy Research Peptides in Panama](https://codexresearchlab.com/article/buy-research-peptides-panama/): Buying research peptides in Panama: how batch verification works, what the COA should show, delivery in Panama City and payment options.
+
+## Guides: compound guides
+
+- [What Is AHK-Cu?](https://codexresearchlab.com/article/what-is-ahk-cu/): AHK-Cu is the copper complex of the tripeptide Ala-His-Lys. Its sequence, the one residue that separates it from GHK-Cu, and how purity is verified.
+- [Bacteriostatic Water: What the Label Specifies](https://codexresearchlab.com/article/bacteriostatic-water-usp-specification/): What bacteriostatic water contains: 0.9 percent benzyl alcohol, pH 5.7, sterile and nonpyrogenic, and why the preservative is not an inert ingredient.
+- [What Is NAD+?](https://codexresearchlab.com/article/what-is-nad-plus/): NAD+ (nicotinamide adenine dinucleotide) is a coenzyme, not a peptide. Its formula, what the plus sign means and what its certificate should report.
+- [What Is PT-141 (Bremelanotide)?](https://codexresearchlab.com/article/what-is-pt-141/): PT-141, also called bremelanotide, is a cyclic melanocortin receptor peptide. Its sequence, formula and mass, and how batches are verified by HPLC and MS.
+- [What Is Ipamorelin?](https://codexresearchlab.com/article/what-is-ipamorelin/): Ipamorelin is a five-residue selective ghrelin receptor peptide. Its sequence, why three residues are not standard, and how research batches are verified.
+- [What Is GHK-Cu?](https://codexresearchlab.com/article/what-is-ghk-cu/): GHK-Cu is the copper(II) complex of the tripeptide Gly-His-Lys. Its structure, why sources give different formulas, and how purity is confirmed.
+- [What Is Retatrutide?](https://codexresearchlab.com/article/what-is-retatrutide/): Retatrutide is a 39-amino-acid triple agonist of the GIP, GLP-1 and glucagon receptors: its structure, public identifiers and how a batch is verified.
+- [What Is Tirzepatide?](https://codexresearchlab.com/article/what-is-tirzepatide/): Tirzepatide is a 39-amino-acid dual GIP and GLP-1 receptor agonist studied in metabolic research: structure, CAS number and how each batch is verified.
+- [What Is BPC-157?](https://codexresearchlab.com/article/what-is-bpc-157/): BPC-157 is a 15-amino-acid peptide (GEPPPGKPADDAGLV). Its sequence, formula C62H98N16O22, molecular weight, CAS number and how it is synthesised.
+- [What Is MOTS-c?](https://codexresearchlab.com/article/what-is-mots-c/): MOTS-c is a 16-amino-acid peptide encoded in mitochondrial DNA. Its sequence, formula and mass, and why its two methionines matter for storage.
+- [Tesamorelin: a GHRH Analogue With a Fatty Acid on the End](https://codexresearchlab.com/article/what-is-tesamorelin/): Tesamorelin is a 44-residue GHRH analogue with a trans-3-hexenoyl group. Its formula, mass, CAS number and what its certificate should show.
+- [CJC-1295 Without DAC: What the Missing Part Is](https://codexresearchlab.com/article/what-is-cjc-1295-no-dac/): CJC-1295 no DAC (Mod GRF 1-29) is a 29-residue GHRH fragment with four substitutions. What the DAC linker is and what its certificate must show.
+- [IGF-1 LR3: a Protein, Not a Peptide](https://codexresearchlab.com/article/what-is-igf-1-lr3/): IGF-1 LR3 is an 83-residue recombinant analogue. Why it needs different analysis from a synthetic peptide, and why its CAS number does not check out.
+- [TB-500: a Seven-Residue Fragment of a Larger Protein](https://codexresearchlab.com/article/what-is-tb-500/): TB-500 is a short fragment of thymosin beta-4, not the protein itself. What the fragment is, why the two are confused, and what its certificate must state.
+- [SS-31: Four Residues, Two of Them Not Standard](https://codexresearchlab.com/article/what-is-ss-31/): SS-31, or elamipretide, is a four-residue peptide with a D-amino acid and a modified tyrosine. Its formula, mass, CAS number and what its COA must show.
+- [Epithalon: Four Residues and a Thin Literature](https://codexresearchlab.com/article/what-is-epithalon/): Epithalon, also spelled epitalon, is the tetrapeptide Ala-Glu-Asp-Gly. Its formula and mass check out two ways, and what the published record supports.
+- [Kisspeptin-10: Named After a Tumour Suppressor Gene](https://codexresearchlab.com/article/what-is-kisspeptin-10/): Kisspeptin-10 is an amidated decapeptide from the KiSS-1 gene product, ligand of GPR54. Its formula, mass, and why amidation is invisible to a calculator.
+
+## Guides: comparisons
+
+- [Cyclic vs Linear Peptides](https://codexresearchlab.com/article/cyclic-vs-linear-peptides/): Cyclic vs linear peptides: how the two structural forms differ, why a ring shape changes a peptide behavior, and where each shows up in research.
+- [Agonist vs Antagonist: A Simple Explanation](https://codexresearchlab.com/article/agonist-vs-antagonist/): What separates an agonist from an antagonist at a receptor, plus partial agonists and inverse agonists, in research terms.
+- [GLP-1 vs GIP: What Is the Difference?](https://codexresearchlab.com/article/glp-1-vs-gip/): GLP-1 vs GIP: how the two main incretin hormones compare, why they act through different receptors, and what that means for metabolic peptide research.
+- [Tirzepatide vs Retatrutide: Two and Three Receptors](https://codexresearchlab.com/article/tirzepatide-vs-retatrutide/): How the two compounds differ: which receptors each engages, their formulas and masses, what the certificate should show, and why one is harder to verify.
+- [GHK-Cu vs AHK-Cu: One Residue Apart](https://codexresearchlab.com/article/ghk-cu-vs-ahk-cu/): Two copper tripeptides differing at one position. What that changes in the copper binding site, in the mass, and in what a certificate has to show.
+- [BPC-157 vs GHK-Cu: Different Kinds of Evidence](https://codexresearchlab.com/article/bpc-157-vs-ghk-cu/): A fifteen-residue peptide and a copper tripeptide compared on what can be documented: length, metal binding, public records and certificate content.
+- [NAD+ vs MOTS-c: A Coenzyme and a Peptide](https://codexresearchlab.com/article/nad-plus-vs-mots-c/): One is a coenzyme, the other a mitochondria-encoded peptide. What that difference does to their formulas, their certificates and how each one is verified.
+
+## Guides: methods and background
+
+- [Endotoxins and Research Peptide Quality](https://codexresearchlab.com/article/endotoxins-in-research-peptides/): What bacterial endotoxins are, why they matter for cell-based laboratory work, and when a peptide certificate of analysis should report them.
+- [Peptide Length: Di, Tri, Oligo, and Poly](https://codexresearchlab.com/article/peptide-length-terminology/): A clear guide to peptide length terminology: what dipeptide, tripeptide, oligopeptide, and polypeptide mean, and where the line to a protein sits.
+- [How to Store Research Peptides](https://codexresearchlab.com/article/how-to-store-research-peptides/): Storage conditions for lyophilized peptides and for solutions: temperature, light, aliquots, and why the dry vial lasts far longer.
+- [Molecular Weight of Peptides, Explained](https://codexresearchlab.com/article/molecular-weight-of-peptides/): How peptide molecular weight is calculated, the difference between average and monoisotopic mass, and which one a mass spectrum reports.
+- [CAS Numbers Explained](https://codexresearchlab.com/article/cas-numbers-explained/): What a CAS Registry Number is, how its check digit works, and how to use one to confirm a compound is the one you think it is.
+- [Peptide Purity: What 99% by HPLC Means](https://codexresearchlab.com/article/peptide-purity-hplc-explained/): What a 99% HPLC purity figure measures, what it leaves out, and why identity by mass spectrometry answers the question purity cannot.
+- [What Are Melanocortin Receptors?](https://codexresearchlab.com/article/what-are-melanocortin-receptors/): What are melanocortin receptors? A clear look at this receptor family, the subtypes researchers study, and how peptides like PT-141 are used to probe them.
+- [What Is a Growth Hormone Secretagogue?](https://codexresearchlab.com/article/what-is-a-growth-hormone-secretagogue/): What a growth hormone secretagogue is, how the ghrelin receptor is involved, and why selectivity differs between research compounds.
+- [What Are Incretins? GIP and GLP-1 Explained](https://codexresearchlab.com/article/what-are-incretins/): What incretins are, how GIP and GLP-1 differ in their receptors, and why both appear in metabolic research on peptide agonists.
+- [What Are Copper Peptides?](https://codexresearchlab.com/article/what-are-copper-peptides/): GHK-Cu and AHK-Cu compared: how each copper tripeptide is built, how they differ in sequence, and how copper binding is described.
+- [Mass Spectrometry in Peptide Research](https://codexresearchlab.com/article/mass-spectrometry-peptide-research/): How mass spectrometry is used in peptide research to confirm identity, detect modifications, and assess purity, including MALDI-TOF, ESI, and LC-MS/MS.
+- [What Is High Performance Liquid Chromatography (HPLC)?](https://codexresearchlab.com/article/high-performance-liquid-chromatography-hplc/): A clear guide to high performance liquid chromatography (HPLC): how it separates and quantifies compounds, and why it is key in peptide research.
+- [Amino Acids, Peptides, and Proteins: What Is the Difference?](https://codexresearchlab.com/article/amino-acids-peptides-proteins-difference/): Amino acids, peptides, and proteins explained. Understand the differences in size, structure, and function, from single molecules to folded proteins.
+- [Lyophilization: How It Works](https://codexresearchlab.com/article/lyophilization-freeze-drying/): What is lyophilization? Learn how freeze-drying preserves peptides and proteins through freezing, primary drying, and secondary drying, step by step.
+- [Excipients in Peptides: What Are They and How Are They Used?](https://codexresearchlab.com/article/excipients-in-peptides/): What are excipients in peptide formulations? Learn how stabilizers, buffers, and cryoprotectants keep research peptides intact during storage and handling.
+- [Peptide Synthesis: How Peptides Are Made in the Lab](https://codexresearchlab.com/article/peptide-synthesis/): How research peptides are made: solid-phase synthesis, cleavage and purification by HPLC, and why the final solid is not pure peptide by mass.
+
 ## Contact
 
 - WhatsApp: +507 6774-9282

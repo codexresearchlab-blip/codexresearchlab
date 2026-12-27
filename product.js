@@ -604,5 +604,12 @@
     const host = document.querySelector('.pd-info-main') || main.querySelector('.container') || main;
     host.insertAdjacentHTML('beforeend', areaHtml);
   }
+  // Índice de todos los compuestos, al final de la página: el mismo bloque que
+  // hornea build-seo.js. La comprobación cubre los minutos en que el navegador
+  // tiene este archivo nuevo y un data.js en caché sin la función.
+  if (window.REA.compoundIndex) {
+    main.insertAdjacentHTML('beforeend',
+      `<section class="section cmp-sec"><div class="container">${window.REA.compoundIndex(esPage, p.slug)}</div></section>`);
+  }
   ui.wireAddButtons(document.getElementById('pdRelated'));
 })();

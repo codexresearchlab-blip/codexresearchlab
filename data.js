@@ -743,6 +743,39 @@ function areaLine(p, es) {
     ? `<p class="pd-area">Misma área de investigación (${AREA_ES[area.key]}): ${list(others.map(link), /^(i|hi)/i.test(nameEs(others[others.length - 1])) ? 'e' : 'y')}.</p>`
     : `<p class="pd-area">Other compounds in the ${area.label} area: ${list(others.map(link), 'and')}.</p>`;
 }
+/* Variante → ficha principal en /es/ (la de 3 ml del agua declara canonical a la de
+   10 ml). Vivía en build-seo.js; está aquí porque el índice de abajo no debe enlazar
+   una ficha que no es canónica de sí misma. */
+const ES_CANONICAL = { 'bac-water': 'bac-water-10ml' };
+/* Índice de compuestos por área, con enlace a cada ficha (2026-12-27). La portada no
+   enlazaba ninguna ficha en su HTML (las tarjetas las pinta app.js) y cada ficha sólo
+   llegaba a las de su área. Lo hornea build-seo.js en las portadas y en las 44 fichas,
+   y product.js lo repone al hidratar. Un compuesto con varias presentaciones va en un
+   solo elemento: el nombre con la primera y las demás por sus mg. `current` es la
+   ficha que lo muestra y sale sin enlace. */
+function compoundIndex(es, current, tag) {
+  const num = (x) => parseFloat(String(x.mg).replace(',', '.')) || 0;
+  const rows = AREAS.map((a) => {
+    const groups = [];
+    a.slugs.forEach((slug) => {
+      const x = PRODUCTS.find((y) => y.slug === slug);
+      if (!x || (es && ES_CANONICAL[slug])) return;
+      const g = groups.find((h) => h[0].name === x.name);
+      if (g) g.push(x); else groups.push([x]);
+    });
+    if (!groups.length) return '';
+    const one = (x, i) => {
+      const label = i ? x.mg : `${es ? nameEs(x) : nameEnFull(x)} ${x.mg}`;
+      return x.slug === current ? `<span aria-current="page">${label}</span>`
+        : `<a href="${es ? 'es/' : ''}product/${x.slug}/">${label}</a>`;
+    };
+    const item = (g) => `<span class="cmp-item">${g.slice().sort((x, y) => num(x) - num(y)).map(one).join(' · ')}</span>`;
+    return `<div><dt>${es ? AREA_ES[a.key] : a.label}</dt><dd>${groups.map(item).join('')}</dd></div>`;
+  }).join('');
+  const h = tag || 'h2';
+  const title = es ? 'Todos los compuestos por área de investigación' : 'All compounds by research area';
+  return `<nav class="cmp-index" aria-label="${title}"><${h}>${title}</${h}><dl>${rows}</dl></nav>`;
+}
 /* Filas de la ficha técnica para el bloque «en breve» de la guía del compuesto
    (build-seo.js). La fila de la forma física no va: describe el vial, no la molécula. */
 function fichaRows(p, es) {
@@ -2574,5 +2607,5 @@ const AREAS = [
 
 window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE, PROMOS, promoEndsAt,
   STOCK_BY_COUNTRY, applyStock, setStock,
-  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fechaEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
+  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, compoundIndex, ES_CANONICAL, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fechaEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
   faqs, overview };

@@ -21,9 +21,9 @@
   const POSTS_ES = {
 
     'buy-research-peptides-panama': {
-      title: 'Cómo comprar péptidos de investigación en Panamá',
-      metaTitle: 'Comprar péptidos de investigación en Panamá: COA y envío',
-      metaDescription: 'Comprar péptidos de investigación en Panamá: cómo se verifica cada lote, qué debe mostrar el COA, entrega en la ciudad y formas de pago.',
+      title: 'Guía para pedir péptidos de investigación en Panamá, paso a paso',
+      metaTitle: 'Guía de compra de péptidos en Panamá: lote, COA y pago',
+      metaDescription: 'Guía para pedir péptidos de investigación en Panamá: cómo se verifica cada lote, qué debe mostrar el COA, entrega en la ciudad y formas de pago.',
       category: 'Guía de compra',
       date: '02 ago 2026',
       excerpt: 'Entrega el mismo día en la ciudad de Panamá, pago local y cómo verificar cada lote antes de pagar.',

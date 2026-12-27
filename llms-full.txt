@@ -37,6 +37,8 @@ United States: Zelle, credit card or crypto (USDC or USDT on Ethereum). Panama: 
 - Sequence: Y-Aib-EGTFTSDYSI-Aib-LDKIAQ-K*-AFVQWLIAGGPSSGAPPPS-NH2 (K* = acylated Lys20)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/tirzepatide/, listed as Tirzepatida
 - CAS number: 2023788-19-2
 - Molecular formula: C225H348N48O68
 - Molecular weight: 4813.45 g/mol
@@ -69,6 +71,8 @@ A dual GIP and GLP-1 receptor agonist studied in models of metabolic signaling, 
 - Sequence: Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/retatrutide/, listed as Retatrutide
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -100,6 +104,8 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 - Also known as: Retatrutide
 - Sequence: Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)
 - Current batch: CDX-1017
+- Panama: out of stock for now
+- Spanish page (Panama): https://codexresearchlab.com/es/product/retatrutide-20mg/, listed as Retatrutide
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -125,6 +131,8 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 - Sequence: Y-Aib-QGTFTSDYSI-αMeL-LDK-K*-AQ-Aib-AFIEYLLEGGPSSGAPPPS-NH2 (K* = acylated Lys17)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/retatrutide-30mg/, listed as Retatrutide
 - Molecular formula: C221H342N46O68
 - Molecular weight: 4731.4 g/mol
 - Research areas: GIP signaling, GLP-1 signaling, Glucagon signaling, Metabolism
@@ -149,6 +157,8 @@ A triple GIP / GLP-1 / glucagon receptor agonist studied in models of metabolic 
 - Sequence: Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val (GEPPPGKPADDAGLV), free termini
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/bpc-157/
 - CAS number: 137525-51-0
 - Molecular formula: C62H98N16O22
 - Molecular weight: 1419.53 g/mol
@@ -180,6 +190,8 @@ BPC-157 is a pentadecapeptide derived from a protective protein found in gastric
 - Sequence: MRWQEMGYIFYPRKLR (Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/mots-c/
 - CAS number: 1627580-64-6
 - Molecular formula: C101H152N28O22S2
 - Molecular weight: 2174.6 g/mol
@@ -210,6 +222,8 @@ MOTS-c is a mitochondrial-derived peptide studied in models of metabolic homeost
 - Sequence: Aib-His-D-2-Nal-D-Phe-Lys-NH2
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/ipamorelin/, listed as Ipamorelina
 - CAS number: 170851-70-4
 - Molecular formula: C38H49N9O5
 - Molecular weight: 711.86 g/mol
@@ -242,6 +256,8 @@ Ipamorelin is a selective growth hormone secretagogue and ghrelin receptor agoni
 - Sequence: Gly-His-Lys (GHK) with copper(II)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/ghk-cu/
 - CAS number: 89030-95-5
 - Molecular formula: C14H24CuN6O4
 - Molecular weight: 403.9 g/mol
@@ -272,6 +288,8 @@ GHK-Cu (copper tripeptide-1, Gly-His-Lys-copper) is a naturally occurring copper
 - Availability: Out of stock (as of 2026-12-26)
 - Sequence: Gly-His-Lys (GHK) with copper(II)
 - Current batch: CDX-1017
+- Panama: out of stock for now
+- Spanish page (Panama): https://codexresearchlab.com/es/product/ghk-cu-50mg/
 - CAS number: 89030-95-5
 - Molecular formula: C14H24CuN6O4
 - Molecular weight: 403.9 g/mol
@@ -298,6 +316,8 @@ GHK-Cu (copper tripeptide-1, Gly-His-Lys-copper) is a naturally occurring copper
 - Sequence: Ac-Nle-cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/pt-141/
 - CAS number: 189691-06-3
 - Molecular formula: C50H68N14O10
 - Molecular weight: 1025.16 g/mol
@@ -327,6 +347,8 @@ PT-141 (bremelanotide) is a melanocortin receptor agonist studied in models of r
 - Availability: In stock (as of 2026-12-26)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/nad-plus/
 - CAS number: 53-84-9
 - Molecular formula: C21H27N7O14P2
 - Molecular weight: 663.43 g/mol
@@ -357,6 +379,8 @@ NAD+ (nicotinamide adenine dinucleotide) is an essential coenzyme studied in mod
 - Sequence: Ala-His-Lys (AHK) with copper(II)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/ahk-cu/
 - CAS number: 682809-81-0
 - Molecular formula: N/A
 - Molecular weight: N/A
@@ -384,6 +408,8 @@ AHK-Cu (copper tripeptide-3, Ala-His-Lys-copper) is a copper-binding peptide stu
 - Availability: Out of stock (as of 2026-12-26)
 - Sequence: Hexenoyl-YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2
 - Current batch: CDX-1017
+- Panama: out of stock for now
+- Spanish page (Panama): https://codexresearchlab.com/es/product/tesamorelin/, listed as Tesamorelina
 - CAS number: 218949-48-5
 - Molecular formula: C221H366N72O67S
 - Molecular weight: 5135.9 g/mol
@@ -414,6 +440,8 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 - Sequence: Hexenoyl-YADAIFTNSYRKVLGQLSARKLLQDIMSRQQGESNQERGARARL-NH2
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/tesamorelin-20mg/, listed as Tesamorelina
 - CAS number: 218949-48-5
 - Molecular formula: C221H366N72O67S
 - Molecular weight: 5135.9 g/mol
@@ -441,6 +469,8 @@ Tesamorelin is a synthetic analog of growth hormone-releasing hormone (GHRH 1-44
 - Also known as: Mod GRF 1-29
 - Sequence: Y-D-Ala-DAIFTQSYRKVLAQLSARKLLQDILSR-NH2
 - Current batch: CDX-1017
+- Panama: out of stock for now
+- Spanish page (Panama): https://codexresearchlab.com/es/product/cjc-1295-no-dac/, listed as CJC-1295 sin DAC
 - CAS number: 863288-34-0
 - Molecular formula: C152H252N44O42
 - Molecular weight: 3367.9 g/mol
@@ -470,6 +500,8 @@ CJC-1295 without DAC (modified GRF 1-29) is a tetrasubstituted analog of the fir
 - Sequence: MFPAMPLSSLFVN-GPRTLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/igf-1-lr3/
 - Molecular formula: N/A
 - Molecular weight: 9111 g/mol
 - Research areas: IGF-1 receptor, Cell proliferation, Cell culture
@@ -498,6 +530,8 @@ IGF-1 LR3 is a recombinant analog of insulin-like growth factor 1 with an argini
 - Sequence: Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH (Ac-LKKTETQ), acetylated N-terminus
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/tb-500/
 - CAS number: N/A
 - Molecular formula: N/A
 - Molecular weight: N/A
@@ -528,6 +562,8 @@ TB-500 is a synthetic peptide derived from thymosin beta-4, an actin-sequesterin
 - Sequence: D-Arg-Dmt-Lys-Phe-NH2
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/ss-31/
 - CAS number: 736992-21-5
 - Molecular formula: C32H49N9O5
 - Molecular weight: 639.8 g/mol
@@ -559,6 +595,8 @@ SS-31 (elamipretide) is a mitochondria-targeted tetrapeptide that associates wit
 - Also known as: Epitalon
 - Sequence: Ala-Glu-Asp-Gly (AEDG), free termini
 - Current batch: CDX-1017
+- Panama: out of stock for now
+- Spanish page (Panama): https://codexresearchlab.com/es/product/epithalon/, listed as Epitalón
 - CAS number: 307297-39-8
 - Molecular formula: C14H22N4O9
 - Molecular weight: 390.35 g/mol
@@ -588,6 +626,8 @@ Epithalon (Ala-Glu-Asp-Gly) is a synthetic tetrapeptide modeled on epithalamin, 
 - Sequence: Tyr-Asn-Trp-Asn-Ser-Phe-Gly-Leu-Arg-Phe-NH2 (YNWNSFGLRF-NH2)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/kisspeptin/, listed as Kisspeptina-10
 - CAS number: 374675-21-5
 - Molecular formula: C63H83N17O14
 - Molecular weight: 1302.4 g/mol
@@ -616,6 +656,8 @@ Kisspeptin-10 is the C-terminal decapeptide of kisspeptin and an agonist of the 
 - Availability: In stock (as of 2026-12-26)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/bac-water/, listed as Agua bacteriostática
 - CAS number: N/A
 - Molecular formula: Water + 0.9% benzyl alcohol
 - Molecular weight: N/A
@@ -646,6 +688,8 @@ Bacteriostatic water is sterile, nonpyrogenic water with 0.9% benzyl alcohol add
 - Availability: In stock (as of 2026-12-26)
 - Current batch: CDX-1017
 - U.S. shipping: from U.S. stock, 48-72 hours, $20 flat, free over $250
+- Panama: in stock in Panama City, delivered in 1-2 hours, $4 flat, free over $100
+- Spanish page (Panama): https://codexresearchlab.com/es/product/bac-water-10ml/, listed as Agua bacteriostática
 - CAS number: N/A
 - Molecular formula: Water + 0.9% benzyl alcohol
 - Molecular weight: N/A
@@ -704,6 +748,220 @@ Lyophilized vials are stored cool and protected from light, and kept refrigerate
 ### Is Codex Research affiliated with other sites that use the name Codex?
 
 No. Our only website is codexresearchlab.com, our only Instagram account is @codexresearchlab and our email is sales@codexresearchlab.com. Other stores with similar names are separate companies. Our vials carry batch numbers that begin with CDX (for example, CDX-1017), and those are the numbers you can look up at codexresearchlab.com/verify/.
+
+# Panamá: las fichas en español
+
+Las mismas fichas en las páginas en español de la tienda, con el nombre de cada compuesto en español. Precios en dólares, los mismos en todo Panamá.
+
+- Envío: Los pedidos salen de stock local en cada país. Panamá: $4 de envío, entrega en 1-2 horas en Ciudad de Panamá (interior como David, Chitré y Colón: siguiente día hábil por transporte Fergunson). Estados Unidos: $20 desde nuestro stock en EE.UU., 48-72 horas. Envío gratis sobre $100 (Panamá) o $250 (EE.UU.). Siempre en empaque sellado y protegido, con cada vial etiquetado con su compuesto, concentración y número de lote.
+- Pago: Panamá: Yappy, ACH Express, efectivo contra entrega (solo en Ciudad de Panamá), tarjeta de crédito o cripto (USDC o USDT en Ethereum). Estados Unidos: Zelle, tarjeta de crédito o cripto. La cripto se paga en nuestro propio checkout desde tu wallet. Con tarjeta de crédito haces el pedido en el sitio y te enviamos por correo un enlace de pago seguro; se suma un cargo del 3% al total. Con Yappy, ACH Express o Zelle haces el pedido en el sitio y te mandamos los datos de pago (Yappy y ACH Express por WhatsApp, Zelle por correo); el pedido sale en cuanto se confirma el pago. Con efectivo contra entrega le pagas al mensajero cuando recibes el pedido.
+- Cómo comprar en Panamá: https://codexresearchlab.com/es/comprar-peptidos-panama/
+
+## Tirzepatida 20 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/tirzepatide/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta Tirzepatida 20 mg en Panamá?** Vial individual: $149.00 USD. Pack · 3 viales: $411.24 USD. Pack · 5 viales: $633.25 USD. Pack · 10 viales: $1117.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $7.45 y el pack de 10 viales a $5.59.
+
+**¿Dónde comprar Tirzepatida en Panamá?** En Codex Research (codexresearchlab.com). Tirzepatida se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+**¿Tirzepatida tiene análisis de laboratorio? ¿Entregan certificado?** Sí. El lote vigente, CDX-1017, lo analizó Janoshik, un laboratorio independiente, el 10 de noviembre de 2026: 99.660% de pureza y 19.10 mg de contenido medido en el vial. El resultado se puede confirmar en el sitio del propio laboratorio (https://janoshik.com/verify/) con la clave BTPWYJX55835. El certificado está publicado en esta ficha y el número de lote de cualquier vial se puede comprobar en https://codexresearchlab.com/verify/.
+
+## Retatrutide 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/retatrutide/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta Retatrutide 10 mg en Panamá?** Vial individual: $150.00 USD. Pack · 3 viales: $414.00 USD. Pack · 5 viales: $637.50 USD. Pack · 10 viales: $1125.00 USD. Precios en dólares. Por miligramo, el vial individual sale a $15.00 y el pack de 10 viales a $11.25.
+
+**¿Dónde comprar Retatrutide en Panamá?** En Codex Research (codexresearchlab.com). Retatrutide se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+**¿Retatrutide tiene análisis de laboratorio? ¿Entregan certificado?** Sí. El lote vigente, CDX-1017, lo analizó Janoshik, un laboratorio independiente, el 2 de octubre de 2026: 99.777% de pureza y 10.33 mg de contenido medido en el vial. El resultado se puede confirmar en el sitio del propio laboratorio (https://janoshik.com/verify/) con la clave 9UIDR6QE68DG. El certificado está publicado en esta ficha y el número de lote de cualquier vial se puede comprobar en https://codexresearchlab.com/verify/.
+
+## Retatrutide 20 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/retatrutide-20mg/
+- Disponibilidad: agotado por ahora (al 2026-12-26)
+
+**¿Cuánto cuesta Retatrutide 20 mg en Panamá?** Vial individual: $194.00 USD. Pack · 3 viales: $535.44 USD. Pack · 5 viales: $824.50 USD. Pack · 10 viales: $1455.00 USD. Precios en dólares. Esta presentación está agotada por ahora. Por miligramo, el vial individual sale a $9.70 y el pack de 10 viales a $7.28.
+
+**¿Dónde comprar Retatrutide en Panamá?** En Codex Research (codexresearchlab.com). Retatrutide se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Retatrutide 30 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/retatrutide-30mg/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta Retatrutide 30 mg en Panamá?** Vial individual: $214.00 USD. Pack · 3 viales: $590.64 USD. Pack · 5 viales: $909.50 USD. Pack · 10 viales: $1605.00 USD. Precios en dólares. Por miligramo, el vial individual sale a $7.13 y el pack de 10 viales a $5.35.
+
+**¿Dónde comprar Retatrutide en Panamá?** En Codex Research (codexresearchlab.com). Retatrutide se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## BPC-157 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/bpc-157/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta BPC-157 10 mg en Panamá?** Vial individual: $79.00 USD. Pack · 3 viales: $218.04 USD. Pack · 5 viales: $335.75 USD. Pack · 10 viales: $592.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $7.90 y el pack de 10 viales a $5.92.
+
+**¿Dónde comprar BPC-157 en Panamá?** En Codex Research (codexresearchlab.com). BPC-157 se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+**¿BPC-157 tiene análisis de laboratorio? ¿Entregan certificado?** Sí. El lote vigente, CDX-1017, lo analizó Janoshik, un laboratorio independiente, el 11 de noviembre de 2026: 99.833% de pureza y 11.74 mg de contenido medido en el vial. El resultado se puede confirmar en el sitio del propio laboratorio (https://janoshik.com/verify/) con la clave DETSERG74515. El certificado está publicado en esta ficha y el número de lote de cualquier vial se puede comprobar en https://codexresearchlab.com/verify/.
+
+## MOTS-c 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/mots-c/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta MOTS-c 10 mg en Panamá?** Vial individual: $85.00 USD. Pack · 3 viales: $234.60 USD. Pack · 5 viales: $361.25 USD. Pack · 10 viales: $637.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $8.50 y el pack de 10 viales a $6.38.
+
+**¿Dónde comprar MOTS-c en Panamá?** En Codex Research (codexresearchlab.com). MOTS-c se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Ipamorelina 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/ipamorelin/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta Ipamorelina 10 mg en Panamá?** Vial individual: $135.00 USD. Pack · 3 viales: $372.60 USD. Pack · 5 viales: $573.75 USD. Pack · 10 viales: $1012.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $13.50 y el pack de 10 viales a $10.13.
+
+**¿Dónde comprar Ipamorelina en Panamá?** En Codex Research (codexresearchlab.com). Ipamorelina se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## GHK-Cu 100 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/ghk-cu/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta GHK-Cu 100 mg en Panamá?** Vial individual: $95.00 USD. Pack · 3 viales: $262.20 USD. Pack · 5 viales: $403.75 USD. Pack · 10 viales: $712.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $0.95 y el pack de 10 viales a $0.71.
+
+**¿Dónde comprar GHK-Cu en Panamá?** En Codex Research (codexresearchlab.com). GHK-Cu se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## GHK-Cu 50 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/ghk-cu-50mg/
+- Disponibilidad: agotado por ahora (al 2026-12-26)
+
+**¿Cuánto cuesta GHK-Cu 50 mg en Panamá?** Vial individual: $64.00 USD. Pack · 3 viales: $176.64 USD. Pack · 5 viales: $272.00 USD. Pack · 10 viales: $480.00 USD. Precios en dólares. Esta presentación está agotada por ahora. Por miligramo, el vial individual sale a $1.28 y el pack de 10 viales a $0.96.
+
+**¿Dónde comprar GHK-Cu en Panamá?** En Codex Research (codexresearchlab.com). GHK-Cu se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## PT-141 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/pt-141/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta PT-141 10 mg en Panamá?** Vial individual: $85.00 USD. Pack · 3 viales: $234.60 USD. Pack · 5 viales: $361.25 USD. Pack · 10 viales: $637.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $8.50 y el pack de 10 viales a $6.38.
+
+**¿Dónde comprar PT-141 en Panamá?** En Codex Research (codexresearchlab.com). PT-141 se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## NAD+ 1000 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/nad-plus/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta NAD+ 1000 mg en Panamá?** Vial individual: $130.00 USD. Pack · 3 viales: $358.80 USD. Pack · 5 viales: $552.50 USD. Pack · 10 viales: $975.00 USD. Precios en dólares. Por miligramo, el vial individual sale a $0.13 y el pack de 10 viales a $0.10.
+
+**¿Dónde comprar NAD+ en Panamá?** En Codex Research (codexresearchlab.com). NAD+ se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## AHK-Cu 50 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/ahk-cu/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta AHK-Cu 50 mg en Panamá?** Vial individual: $120.00 USD. Precios en dólares. Por miligramo sale a $2.40.
+
+**¿Dónde comprar AHK-Cu en Panamá?** En Codex Research (codexresearchlab.com). AHK-Cu se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Tesamorelina 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/tesamorelin/
+- Disponibilidad: agotado por ahora (al 2026-12-26)
+
+**¿Cuánto cuesta Tesamorelina 10 mg en Panamá?** Vial individual: $164.00 USD. Pack · 3 viales: $452.64 USD. Pack · 5 viales: $697.00 USD. Pack · 10 viales: $1230.00 USD. Precios en dólares. Esta presentación está agotada por ahora. Por miligramo, el vial individual sale a $16.40 y el pack de 10 viales a $12.30.
+
+**¿Dónde comprar Tesamorelina en Panamá?** En Codex Research (codexresearchlab.com). Tesamorelina se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Tesamorelina 20 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/tesamorelin-20mg/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta Tesamorelina 20 mg en Panamá?** Vial individual: $245.52 USD. Pack · 3 viales: $770.04 USD. Pack · 5 viales: $1185.75 USD. Pack · 10 viales: $2092.50 USD. Precios en dólares. Hasta el 15 de enero de 2027 el vial individual de 20 mg está en oferta: $245.52 en lugar de $279.00. Los packs mantienen su precio. Por miligramo, el vial individual sale a $12.28 y el pack de 10 viales a $10.46.
+
+**¿Dónde comprar Tesamorelina en Panamá?** En Codex Research (codexresearchlab.com). Tesamorelina se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+**¿Tesamorelina tiene análisis de laboratorio? ¿Entregan certificado?** Sí. El lote vigente, CDX-1017, lo analizó Janoshik, un laboratorio independiente, el 10 de noviembre de 2026: 97.851% de pureza y 20.15 mg de contenido medido en el vial. El resultado se puede confirmar en el sitio del propio laboratorio (https://janoshik.com/verify/) con la clave DPLC1HX8HFRR. El certificado está publicado en esta ficha y el número de lote de cualquier vial se puede comprobar en https://codexresearchlab.com/verify/.
+
+## CJC-1295 sin DAC 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/cjc-1295-no-dac/
+- Disponibilidad: agotado por ahora (al 2026-12-26)
+
+**¿Cuánto cuesta CJC-1295 sin DAC 10 mg en Panamá?** Vial individual: $129.00 USD. Pack · 3 viales: $356.04 USD. Pack · 5 viales: $548.25 USD. Pack · 10 viales: $967.50 USD. Precios en dólares. Esta presentación está agotada por ahora. Por miligramo, el vial individual sale a $12.90 y el pack de 10 viales a $9.68.
+
+**¿Dónde comprar CJC-1295 sin DAC en Panamá?** En Codex Research (codexresearchlab.com). CJC-1295 sin DAC se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## IGF-1 LR3 1 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/igf-1-lr3/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta IGF-1 LR3 1 mg en Panamá?** Vial individual: $159.00 USD. Pack · 3 viales: $438.84 USD. Pack · 5 viales: $675.75 USD. Pack · 10 viales: $1192.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $159.00 y el pack de 10 viales a $119.25.
+
+**¿Dónde comprar IGF-1 LR3 en Panamá?** En Codex Research (codexresearchlab.com). IGF-1 LR3 se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## TB-500 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/tb-500/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta TB-500 10 mg en Panamá?** Vial individual: $119.00 USD. Pack · 3 viales: $328.44 USD. Pack · 5 viales: $505.75 USD. Pack · 10 viales: $892.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $11.90 y el pack de 10 viales a $8.93.
+
+**¿Dónde comprar TB-500 en Panamá?** En Codex Research (codexresearchlab.com). TB-500 se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## SS-31 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/ss-31/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta SS-31 10 mg en Panamá?** Vial individual: $99.00 USD. Pack · 3 viales: $273.24 USD. Pack · 5 viales: $420.75 USD. Pack · 10 viales: $742.50 USD. Precios en dólares. Por miligramo, el vial individual sale a $9.90 y el pack de 10 viales a $7.42.
+
+**¿Dónde comprar SS-31 en Panamá?** En Codex Research (codexresearchlab.com). SS-31 se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Epitalón 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/epithalon/
+- Disponibilidad: agotado por ahora (al 2026-12-26)
+
+**¿Cuánto cuesta Epitalón 10 mg en Panamá?** Vial individual: $74.00 USD. Pack · 3 viales: $204.24 USD. Pack · 5 viales: $314.50 USD. Pack · 10 viales: $555.00 USD. Precios en dólares. Esta presentación está agotada por ahora. Por miligramo, el vial individual sale a $7.40 y el pack de 10 viales a $5.55.
+
+**¿Dónde comprar Epitalón en Panamá?** En Codex Research (codexresearchlab.com). Epitalón se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Kisspeptina-10 10 mg en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/kisspeptin/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta Kisspeptina-10 10 mg en Panamá?** Vial individual: $94.00 USD. Pack · 3 viales: $259.44 USD. Pack · 5 viales: $399.50 USD. Pack · 10 viales: $705.00 USD. Precios en dólares. Por miligramo, el vial individual sale a $9.40 y el pack de 10 viales a $7.05.
+
+**¿Dónde comprar Kisspeptina-10 en Panamá?** En Codex Research (codexresearchlab.com). Kisspeptina-10 se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente. Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.
+
+## Agua bacteriostática 3 ml en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/bac-water/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta el agua bacteriostática en Panamá?** Vial individual: $10.00 USD. Pack · 3 viales: $27.60 USD. Pack · 5 viales: $42.50 USD. Pack · 10 viales: $75.00 USD. Precios en dólares.
+
+**¿Dónde comprar el agua bacteriostática en Panamá?** En Codex Research (codexresearchlab.com). El agua bacteriostática se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente.
+
+## Agua bacteriostática 10 ml en Panamá
+
+- Ficha: https://codexresearchlab.com/es/product/bac-water-10ml/
+- Disponibilidad: entrega en 1-2 h en Ciudad de Panamá (al 2026-12-26)
+
+**¿Cuánto cuesta el agua bacteriostática en Panamá?** Vial individual: $17.00 USD. Pack · 3 viales: $46.92 USD. Pack · 5 viales: $72.25 USD. Pack · 10 viales: $127.50 USD. Precios en dólares.
+
+**¿Dónde comprar el agua bacteriostática en Panamá?** En Codex Research (codexresearchlab.com). El agua bacteriostática se agrega al carrito en el sitio y se paga con Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y al interior (David, Chitré, Colón) al día hábil siguiente.
 
 # Guides
 

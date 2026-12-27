@@ -694,7 +694,8 @@ function labBlock(p, es) {
   const note = es ? labNoteEs(p) : labNoteEn(p);
   if (!note) return '';
   const main = PRODUCTS.find((x) => x.name === p.name && (es ? FICHA_ES : FICHA_EN)[x.slug]);
-  const more = !main ? '' : (es
+  // En español la variante ya trae la ficha técnica y el enlace a la principal (fichaVarEs).
+  const more = !main || (es && fichaVarEs(p)) ? '' : (es
     ? `<p>La secuencia, la masa esperada y qué revisar en el certificado están en la <a href="es/product/${main.slug}/">ficha técnica de ${nameEs(main)}</a>.</p>`
     : `<p>The sequence, the expected mass and what to check on the certificate are on the <a href="product/${main.slug}/">${nameEnFull(main)} technical data page</a>.</p>`);
   return `<div class="pd-panama pd-extra"><h2>${es ? `Análisis independiente de ${nameEs(p)} ${p.mg}` : `Independent lab test of ${nameEnFull(p)} ${p.mg}`}</h2>${note}
@@ -706,6 +707,7 @@ function siblingsLine(p, es) {
   if (!presInName(p)) return '';
   const F = es ? FICHA_ES : FICHA_EN;
   if (F[p.slug] && F[p.slug].priceTable) return '';
+  if (es && fichaVarEs(p)) return '';
   const sib = PRODUCTS.filter((x) => x.name === p.name && x.slug !== p.slug);
   if (!sib.length) return '';
   const link = (x) => (es
@@ -767,7 +769,7 @@ function panamaBlockEs(p) {
 la entrega tarda de 1 a 2 horas; en el interior (David, Chitré, Colón y otras ciudades), llega
 el siguiente día hábil por transporte Fergunson. El envío cuesta $4 y es gratis en pedidos sobre
 $100. El precio es el mismo en todo el país, desde $${from} USD, y se paga con Yappy, ACH
-Express o cripto; en Ciudad de Panamá también en efectivo contra entrega.</p>
+Express, tarjeta de crédito o cripto; en Ciudad de Panamá también en efectivo contra entrega.</p>
 <p>${batch ? `Cada vial lleva impreso su número de lote (el vigente es ${batch.code}) y se puede
 comprobar en la <a href="es/verify/">página de verificación</a>, con el certificado de análisis
 de un laboratorio independiente disponible antes de comprar. ` : ''}Solo para uso de
@@ -1558,9 +1560,24 @@ ${usd(lo.mg)} por mg.`}</p>
 dólares y son los mismos en todo Panamá; el envío cuesta $4 y es gratis en pedidos sobre $100.${agotadas.length ? ` ${agotadas.join(' y ')} está agotado por ahora.` : ''}${promoNote(pres, true)}</p>`;
 }
 
+/* Presentación sin ficha propia (otra concentración del mismo compuesto), GEO Panamá
+   2026-12-26: la ficha técnica es la de la molécula, igual en todos los viales, y la
+   tabla de precios compara las presentaciones. El agua no entra: su variante declara
+   canonical a la principal. */
+function fichaVarEs(p) {
+  if (FICHA_ES[p.slug]) return '';
+  const main = PRODUCTS.find((x) => x.name === p.name && FICHA_ES[x.slug]);
+  if (!main || FICHA_ES[main.slug].check || !FICHA_ES[main.slug].priceTable) return '';
+  const n = nameEs(p);
+  return `<h2>Ficha técnica de ${n}</h2>
+<dl class="pd-specs pd-tech">${fichaRows(main, true).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<p>La secuencia y la masa son las de la molécula, las mismas en todas las presentaciones. Lo que conviene revisar en el certificado está en la ficha de <a href="es/product/${main.slug}/">${n} ${main.mg}</a>.</p>
+${priceTableEs(p, n)}`;
+}
+
 function fichaExtraEs(p) {
   const f = FICHA_ES[p.slug];
-  if (!f) return '';
+  if (!f) return fichaVarEs(p);
   const n = nameEs(p);
   // El agua: especificación + revisión del vial, sin certificado ni lote.
   if (f.check) {
@@ -2463,7 +2480,7 @@ function productFaqEs(p) {
   // Responde a «comprar [producto] panamá» con lo que de verdad pasa al comprar.
   const where = { q: `¿Dónde comprar ${the} en Panamá?`,
     a: `En Codex Research (codexresearchlab.com). ${The} se agrega al carrito en el sitio y se paga con ` +
-       'Yappy, ACH Express o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y ' +
+       'Yappy, ACH Express, tarjeta de crédito o cripto, y en Ciudad de Panamá también en efectivo contra entrega. El pedido sale del inventario local: en Ciudad de Panamá llega en 1 a 2 horas y ' +
        'al interior (David, Chitré, Colón) al día hábil siguiente.' +
        (isDiluent(p) ? '' : ' Cada vial lleva su número de lote, que se puede comprobar antes de abrirlo.') };
   const list = p.sizes.map((z) => `${SIZE_ES[z.label] || z.label}: $${z.price.toFixed(2)} USD`).join('. ');
@@ -2493,7 +2510,7 @@ function productFaqEs(p) {
          (alt.length && !(p.altEs && (p.overviewEs || '').toLowerCase().includes(alt[0].toLowerCase())) ? ` También se escribe ${alt.join(' o ')}.` : '') },
     { q: `¿Cuánto cuesta ${name}${presInName(p) ? ` ${p.mg}` : ''} en Panamá?`,
       a: `${list}. Precios en dólares${p.outOfStock ? '. Esta presentación está agotada por ahora' : ''}.` + promoNote([p], true) +
-         (FICHA_ES[p.slug] && FICHA_ES[p.slug].priceTable
+         ((FICHA_ES[p.slug] && FICHA_ES[p.slug].priceTable) || fichaVarEs(p)
            ? (p.sizes.length === 1 ? ` Por miligramo sale a ${usd(perMg(p, p.sizes[0]))}.`
              : ` Por miligramo, el vial individual sale a ${usd(perMg(p, p.sizes[0]))} y el ` +
              `pack de ${vialsOf(p.sizes[p.sizes.length - 1])} viales a ` +
@@ -2557,5 +2574,5 @@ const AREAS = [
 
 window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE, PROMOS, promoEndsAt,
   STOCK_BY_COUNTRY, applyStock, setStock,
-  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
+  WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fechaEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
   faqs, overview };

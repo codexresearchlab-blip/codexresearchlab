@@ -980,6 +980,14 @@ const FICHA_ES = {
     beneficios: {
       titulo: 'Beneficios estudiados de la tesamorelina',
       intro: 'Tesamorelina tiene ensayos clínicos publicados. Esto es lo que midieron, con la población y la duración de cada uno.',
+      // Las cuatro medidas que encabezan el panel: [cifra, unidad, qué es, dónde se midió].
+      // Tienen que ser las mismas que cuentan los puntos de abajo.
+      cifras: [
+        ['−15,2', '%', 'grasa visceral', '26 semanas · con placebo subió 5 %'],
+        ['−3,4', 'cm', 'de cintura', '52 semanas'],
+        ['−50', 'mg/dL', 'triglicéridos', '26 semanas'],
+        ['+117', '%', 'IGF-1', '20 semanas · dentro del rango fisiológico'],
+      ],
       grupos: [
         { h: 'A nivel estético', items: [
           ['Reducción selectiva de grasa visceral', 'En el ensayo principal (412 adultos con lipodistrofia y grasa abdominal acumulada, 26 semanas) la grasa visceral bajó 15,2 % y con placebo subió 5 %. A las 52 semanas la reducción se mantuvo cerca del 18 %. La grasa subcutánea del abdomen no cambió de forma significativa.'],
@@ -1633,18 +1641,23 @@ dólares y son los mismos en todo Panamá; el envío cuesta $4 y es gratis en pe
 /* Panel de beneficios de un compuesto (`beneficios` en FICHA_ES): dos grupos de
    puntos, cada uno con lo que midió un ensayo, y sus referencias debajo. Es del
    compuesto, así que sale igual en todas sus presentaciones. */
-function beneficiosEs(f) {
+function beneficiosEs(f, p) {
   const b = f && f.beneficios;
   if (!b) return '';
+  // El enlace lleva la dirección entera de la ficha: con <base href="/"> un «#pdSizes»
+  // suelto mandaría a la portada.
   return `<section class="pd-benef">
 <h2>${b.titulo}</h2>
-<p>${b.intro}</p>
+<p class="pd-benef-intro">${b.intro}</p>
+<dl class="pd-benef-cifras">${b.cifras.map(([n, u, q, d]) => `<div><dt><b>${n}</b> <span>${u}</span></dt><dd><strong>${q}</strong> ${d}</dd></div>`).join('')}</dl>
 <div class="pd-benef-grid">${b.grupos.map((g) => `
 <div class="pd-benef-col"><h3>${g.h}</h3>
 <ul>${g.items.map(([t, x]) => `<li><b>${t}.</b> ${x}</li>`).join('')}</ul></div>`).join('')}
 </div>
+<a class="pd-benef-cta" href="es/product/${p.slug}/#pdSizes">Ver presentaciones y precio</a>
 <p class="pd-benef-nota">${b.nota}</p>
-<ol class="pd-refs">${b.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">Ver publicación</a></li>`).join('')}</ol>
+<details class="pd-benef-fuentes"><summary>Fuentes: ${b.refs.length} publicaciones</summary>
+<ol class="pd-refs">${b.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">Ver publicación</a></li>`).join('')}</ol></details>
 </section>
 `;
 }
@@ -1654,7 +1667,7 @@ function fichaVarEs(p) {
   const main = PRODUCTS.find((x) => x.name === p.name && FICHA_ES[x.slug]);
   if (!main || FICHA_ES[main.slug].check || !FICHA_ES[main.slug].priceTable) return '';
   const n = nameEs(p);
-  return `${beneficiosEs(FICHA_ES[main.slug])}<h2>Ficha técnica de ${n}</h2>
+  return `${beneficiosEs(FICHA_ES[main.slug], p)}<h2>Ficha técnica de ${n}</h2>
 <dl class="pd-specs pd-tech">${fichaRows(main, true).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <p>La secuencia y la masa son las de la molécula, las mismas en todas las presentaciones. Lo que conviene revisar en el certificado está en la ficha de <a href="es/product/${main.slug}/">${n} ${main.mg}</a>.</p>
 ${priceTableEs(p, n)}`;
@@ -1688,7 +1701,7 @@ function fichaExtraEs(p) {
   // la que compite en «[producto] panamá» y tiene que mostrar lo que hay.
   const pres = PRODUCTS.filter((x) => x.name === p.name);
   const batch = batchFor(p.slug, p.mg);
-  return `${beneficiosEs(f)}<h2>Ficha técnica de ${n}</h2>
+  return `${beneficiosEs(f, p)}<h2>Ficha técnica de ${n}</h2>
 <dl class="pd-specs pd-tech">${rows.map(row).join('')}</dl>
 <h2>Qué revisar en el certificado de ${n}</h2>
 <p>${f.coa}</p>${labNoteEs(p)}

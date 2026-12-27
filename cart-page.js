@@ -91,6 +91,75 @@
   };
   // Embudo propio (panel «Embudo»): cada paso del checkout, sin lo que se escribe.
   const track = (step, d) => { if (window.REATrack) window.REATrack.step(step, d); };
+  /* Pedido sin terminar (2026-12-26, decisión del dueño): lo que se escribe en
+     el formulario de pago se guarda aunque no se pulse «pedir», para poder
+     escribirle a quien se quedó a medias. Sale a borrador.php cada vez que
+     cambia un campo y se lee en el panel «Sin terminar». Lo dicen el propio
+     formulario y la política de privacidad. Sólo sale si la persona tocó el
+     formulario en esta visita (los datos de una cuenta que ya rellenan el
+     formulario no cuentan). ?notrack=1 también lo apaga; en localhost sólo
+     sale con localStorage['rea-draft-url'] apuntando a un receptor de pruebas. */
+  const DRAFT_KEY = 'rea-draft';
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const DRAFT_URL = /(^|\.)codexresearchlab\.com$/.test(location.hostname)
+    ? 'https://hooks.codexresearchlab.com/borrador.php'
+    : (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (lsGet('rea-draft-url') || '') : '');
+  const draftOff = !DRAFT_URL || navigator.webdriver === true || lsGet('rea-notrack') === '1';
+  const draftId = () => {
+    let d = lsGet(DRAFT_KEY);
+    if (!/^[a-f0-9]{24}$/.test(d || '')) {
+      d = azar(12);
+      try { localStorage.setItem(DRAFT_KEY, d); } catch (e) { draftId.mem = draftId.mem || d; return draftId.mem; }
+    }
+    return d;
+  };
+  let draftTouched = false;   // escribió algo en el formulario en esta visita
+  let draftSent = false;      // ya salió algo de este intento de compra
+  let draftLast = '';         // lo último enviado: lo mismo no sale dos veces
+  let draftTimer = null;
+  function saveDraft(estado, id) {
+    if (draftOff) return;
+    const cierra = estado === 'pedido';
+    try {
+      clearTimeout(draftTimer);
+      if (cierra ? !draftSent : !draftTouched) return;
+      if (!cierra && !['name', 'email', 'phone', 'address1'].some((k) => (buyer[k] || '').trim())) return;
+      const s = compute();
+      const cfg = country();
+      let ses = {};
+      try { ses = JSON.parse(lsGet('rea-ses')) || {}; } catch (e) { /* sin visita guardada */ }
+      const data = new URLSearchParams({
+        draft: draftId(), estado: cierra ? 'pedido' : '', order_id: cierra ? (id || '') : '',
+        name: buyer.name || '', email: buyer.email || '', phone: buyer.phone || '',
+        address1: buyer.address1 || '', address2: buyer.address2 || '',
+        city: buyer.city || '', state: buyer.state || '', postal: buyer.postal || '', notes: buyer.notes || '',
+        country: (cfg && cfg.label) || '', lang: (document.documentElement.getAttribute('lang') || 'en').slice(0, 2),
+        payment: currentPayment(),
+        items: JSON.stringify(s.lines.map((l) => ({
+          slug: l.slug, name: l.name, size: l.size, qty: l.qty, subtotal: l.subtotal,
+        }))),
+        total: s.total.toFixed(2), coupon: coupon && validCoupon(coupon) ? coupon : '',
+        src: ses.src || '', campaign: ses.campaign || '', ref: ses.ref || '', sid: ses.id || '',
+      });
+      const firma = data.toString();
+      if (firma === draftLast) return;
+      draftLast = firma;
+      draftSent = true;
+      if (navigator.sendBeacon) navigator.sendBeacon(DRAFT_URL, data);
+      else fetch(DRAFT_URL, { method: 'POST', body: data, keepalive: true, mode: 'no-cors' });
+      // Hecho el pedido, el siguiente intento es otro borrador.
+      if (cierra) {
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* modo privado */ }
+        draftId.mem = ''; draftSent = false; draftTouched = false; draftLast = '';
+      }
+    } catch (e) { /* nunca romper el checkout por el registro */ }
+  }
+  // Mientras escribe: sale 2,5 s después de la última tecla, no en cada una.
+  const draftSoon = () => { draftTouched = true; clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 2500); };
+  // Cerrar la pestaña o cambiar de app con un campo a medias no dispara `change`.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveDraft(); });
+  window.addEventListener('pagehide', () => saveDraft());
+
   const FIELD_KEYS = { coName: 'name', coEmail: 'email', coPhone: 'phone', coAddr1: 'address1', coAddr2: 'address2',
     coCity: 'city', coState: 'state', coPostal: 'postal', coNotes: 'notes', coAck: 'ack' };
   let fieldsSeen = new Set();   // un aviso por campo y por entrada a la vista de pago
@@ -348,6 +417,7 @@
             <input type="tel" id="coPhone" required maxlength="40" autocomplete="tel" value="${esc(buyer.phone)}" placeholder="${isUS ? T('Incl. country code') : '6000-0000'}"></label>
           <label class="co-field"><span>${T('Email')}</span>
             <input type="email" id="coEmail" required maxlength="120" autocomplete="email" value="${esc(buyer.email)}" placeholder="${T('you@email.com')}"></label>
+          <p class="co-keep">${T('We save what you enter here so we can help you finish your order.')} <a href="privacy/" target="_blank" rel="noopener">${T('Privacy policy')}</a></p>
         </div>
 
         <div class="co-section">
@@ -718,6 +788,7 @@
         const row = document.getElementById('coAssetRow');
         if (row) row.hidden = r.value !== 'crypto';
         updateCheckoutButton();
+        saveDraft();
       });
     });
 
@@ -727,9 +798,13 @@
       const bind = (id, key) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener('input', () => { buyer[key] = el.value; });
-        // `change` salta al salir del campo: avisa de cuál se llenó, nunca de con qué.
+        el.addEventListener('input', () => { buyer[key] = el.value; draftSoon(); });
+        // `change` salta al salir del campo: el embudo anota cuál se llenó y el
+        // borrador (saveDraft) guarda con qué.
         el.addEventListener('change', () => {
+          buyer[key] = el.value;
+          draftTouched = true;
+          saveDraft();
           if (!el.value.trim() || fieldsSeen.has(key)) return;
           fieldsSeen.add(key);
           track('field', { detail: key });
@@ -1002,6 +1077,9 @@
     buyer.name = get('coName'); buyer.email = get('coEmail'); buyer.phone = get('coPhone');
     buyer.address1 = get('coAddr1'); buyer.address2 = get('coAddr2'); buyer.city = get('coCity');
     buyer.state = get('coState'); buyer.postal = get('coPostal'); buyer.notes = get('coNotes');
+    // Pulsó «pedir»: lo escrito queda guardado aunque la validación lo frene.
+    draftTouched = true;
+    saveDraft();
 
     const cfg = country();
     const region = cfg.code === 'US' ? 'state' : 'province';
@@ -1056,6 +1134,7 @@
       // se deja escrito en las notas para que el panel diga de dónde sale.
       saveOrder(s, id, cfg, methodName, 'pending',
         s.fee > 0 ? `Recargo por tarjeta ${s.feePct}%: ${money(s.fee)} (incluido en el total) · enviar enlace de pago por correo` : '');
+      saveDraft('pedido', id);
       trackOrder(s, id, methodName);
       confirmation = {
         manual: true, method: payId, methodName, id, country: cfg.code, feePct: s.feePct,
@@ -1085,6 +1164,7 @@
       // Se guarda antes de abrir la wallet: si abandona en ese paso, el pedido
       // igual queda registrado y se le puede dar seguimiento.
       saveOrder(s, id, cfg, 'Crypto ' + asset, 'pending');
+      saveDraft('pedido', id);
       trackOrder(s, id, 'Crypto ' + asset);
 
       try {

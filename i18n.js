@@ -395,6 +395,8 @@
     'I confirm I am 21 or older and that I am purchasing these products for laboratory research use only. They are not for human or animal consumption.':
       'Confirmo que tengo 21 años o más y que compro estos productos únicamente para uso en investigación de laboratorio. No son para consumo humano ni animal.',
     'Read the usage notice': 'Leer el aviso de uso',
+    'We save what you enter here so we can help you finish your order.': 'Guardamos lo que escribes aquí para ayudarte a completar tu pedido.',
+    'Privacy policy': 'Política de privacidad',
     'Create your researcher account': 'Crea tu cuenta de investigador',
     'Sign in': 'Entrar',
     'Welcome back. Sign in to continue with your order.': 'Bienvenido de nuevo. Entra para seguir con tu pedido.',

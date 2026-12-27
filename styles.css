@@ -1656,6 +1656,9 @@ s.was, .pd-price-was {
 .co-ack { display: flex; gap: .6rem; align-items: flex-start; font-size: .8rem; line-height: 1.5; color: var(--muted); }
 .co-ack input { margin-top: .18rem; flex: 0 0 auto; width: 1rem; height: 1rem; accent-color: var(--brand, currentColor); }
 .co-ack a { color: inherit; text-decoration: underline; font-weight: 600; }
+/* Aviso de que lo escrito se guarda (pedido sin terminar, 2026-12-26). */
+.co-keep { font-size: .78rem; line-height: 1.5; color: var(--muted); margin: .1rem 0 0; }
+.co-keep a { color: inherit; text-decoration: underline; }
 
 .co-msg { font-size: .85rem; line-height: 1.5; margin: 0; color: var(--muted); }
 .co-msg.err { color: var(--danger); }

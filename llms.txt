@@ -176,6 +176,61 @@ The same products on the Spanish pages of the store, each under the name the com
 - [Excipients in Peptides: What Are They and How Are They Used?](https://codexresearchlab.com/article/excipients-in-peptides/): What are excipients in peptide formulations? Learn how stabilizers, buffers, and cryoprotectants keep research peptides intact during storage and handling.
 - [Peptide Synthesis: How Peptides Are Made in the Lab](https://codexresearchlab.com/article/peptide-synthesis/): How research peptides are made: solid-phase synthesis, cleavage and purification by HPLC, and why the final solid is not pure peptide by mass.
 
+## Guides in Spanish (Panama pages)
+
+The same 50 guides in Spanish, on the Panama pages of the store.
+
+- [Comprar péptidos de investigación en Estados Unidos](https://codexresearchlab.com/es/article/buy-research-peptides-usa/)
+- [Cómo un lote recibe su número y su papelería](https://codexresearchlab.com/es/article/how-codex-verifies-a-batch/)
+- [Verificar a un proveedor de péptidos: la lista](https://codexresearchlab.com/es/article/verifying-a-peptide-supplier-checklist/)
+- [Cómo verificar el lote y el COA de un péptido](https://codexresearchlab.com/es/article/verify-research-peptide-batch-coa-panama/): Cómo confirmar que un certificado de análisis pertenece a tu lote: qué revisar en la etiqueta, qué pedir antes de pagar y qué significa que no coincida.
+- [Cómo leer un certificado de análisis de péptidos](https://codexresearchlab.com/es/article/how-to-read-a-certificate-of-analysis/)
+- [Certificado de análisis: glosario de términos](https://codexresearchlab.com/es/article/certificate-of-analysis-glossary/)
+- [Los documentos que acompañan a un lote](https://codexresearchlab.com/es/article/documents-that-accompany-a-peptide-batch/)
+- [Por qué dos viales del mismo péptido cuestan distinto](https://codexresearchlab.com/es/article/why-peptide-prices-differ/)
+- [La cadena de frío y el hueco que ningún certificado cubre](https://codexresearchlab.com/es/article/research-peptide-cold-chain/)
+- [Cómo comprar péptidos de investigación en Panamá](https://codexresearchlab.com/es/article/buy-research-peptides-panama/): Comprar péptidos de investigación en Panamá: cómo se verifica cada lote, qué debe mostrar el COA, entrega en la ciudad y formas de pago.
+- [AHK-Cu: un tripéptido de cobre y en qué se diferencia](https://codexresearchlab.com/es/article/what-is-ahk-cu/)
+- [Agua bacteriostática: qué especifica la etiqueta](https://codexresearchlab.com/es/article/bacteriostatic-water-usp-specification/)
+- [NAD+: el cofactor, y por qué no es un péptido](https://codexresearchlab.com/es/article/what-is-nad-plus/)
+- [PT-141 (bremelanotida): un péptido cíclico de melanocortina](https://codexresearchlab.com/es/article/what-is-pt-141/)
+- [Ipamorelina: un pentapéptido selectivo del receptor de grelina](https://codexresearchlab.com/es/article/what-is-ipamorelin/)
+- [GHK-Cu: el tripéptido de cobre, estructura y pureza](https://codexresearchlab.com/es/article/what-is-ghk-cu/)
+- [Retatrutida: el agonista triple de GIP, GLP-1 y glucagón](https://codexresearchlab.com/es/article/what-is-retatrutide/)
+- [Tirzepatida: el agonista dual de GIP y GLP-1](https://codexresearchlab.com/es/article/what-is-tirzepatide/)
+- [¿Qué es BPC-157?](https://codexresearchlab.com/es/article/what-is-bpc-157/)
+- [MOTS-c: el péptido codificado en la mitocondria](https://codexresearchlab.com/es/article/what-is-mots-c/)
+- [Tesamorelina: un análogo de GHRH con un ácido graso al final](https://codexresearchlab.com/es/article/what-is-tesamorelin/)
+- [CJC-1295 sin DAC: qué es la parte que falta](https://codexresearchlab.com/es/article/what-is-cjc-1295-no-dac/)
+- [IGF-1 LR3: una proteína, no un péptido](https://codexresearchlab.com/es/article/what-is-igf-1-lr3/)
+- [TB-500: un fragmento de siete residuos de una proteína mayor](https://codexresearchlab.com/es/article/what-is-tb-500/)
+- [SS-31: cuatro residuos, dos de ellos no estándar](https://codexresearchlab.com/es/article/what-is-ss-31/)
+- [Epitalón: cuatro residuos y una literatura delgada](https://codexresearchlab.com/es/article/what-is-epithalon/)
+- [Kisspeptina-10: nombrada por un gen supresor de tumores](https://codexresearchlab.com/es/article/what-is-kisspeptin-10/)
+- [Péptidos cíclicos y lineales: por qué el anillo lo cambia todo](https://codexresearchlab.com/es/article/cyclic-vs-linear-peptides/)
+- [Agonista y antagonista: un receptor, dos resultados](https://codexresearchlab.com/es/article/agonist-vs-antagonist/)
+- [GLP-1 y GIP: dos incretinas, dos perfiles de receptor](https://codexresearchlab.com/es/article/glp-1-vs-gip/)
+- [Tirzepatida y retatrutida: dos receptores frente a tres](https://codexresearchlab.com/es/article/tirzepatide-vs-retatrutide/)
+- [GHK-Cu y AHK-Cu: un residuo de diferencia](https://codexresearchlab.com/es/article/ghk-cu-vs-ahk-cu/)
+- [BPC-157 y GHK-Cu: dos clases de evidencia](https://codexresearchlab.com/es/article/bpc-157-vs-ghk-cu/)
+- [NAD+ y MOTS-c: una coenzima y un péptido](https://codexresearchlab.com/es/article/nad-plus-vs-mots-c/)
+- [Endotoxinas: cuándo debe reportarlas el certificado](https://codexresearchlab.com/es/article/endotoxins-in-research-peptides/)
+- [Di, tri, oligo, poli: cómo se nombra la longitud de un péptido](https://codexresearchlab.com/es/article/peptide-length-terminology/)
+- [Conservar péptidos de investigación: vial seco frente a disolución](https://codexresearchlab.com/es/article/how-to-store-research-peptides/)
+- [Peso molecular de un péptido: masa promedio y monoisotópica](https://codexresearchlab.com/es/article/molecular-weight-of-peptides/)
+- [El número CAS, explicado](https://codexresearchlab.com/es/article/cas-numbers-explained/)
+- [Pureza de péptidos: qué significa 99% por HPLC](https://codexresearchlab.com/es/article/peptide-purity-hplc-explained/)
+- [Receptores de melanocortina: la familia MC1R a MC5R](https://codexresearchlab.com/es/article/what-are-melanocortin-receptors/)
+- [Secretagogos de hormona de crecimiento: qué nombra esa categoría](https://codexresearchlab.com/es/article/what-is-a-growth-hormone-secretagogue/)
+- [Incretinas: qué hacen GIP y GLP-1 en la investigación metabólica](https://codexresearchlab.com/es/article/what-are-incretins/)
+- [Péptidos de cobre: complejos de coordinación, no péptidos corrientes](https://codexresearchlab.com/es/article/what-are-copper-peptides/)
+- [La espectrometría de masas en la investigación con péptidos](https://codexresearchlab.com/es/article/mass-spectrometry-peptide-research/)
+- [¿Qué es la cromatografía líquida de alta resolución (HPLC)?](https://codexresearchlab.com/es/article/high-performance-liquid-chromatography-hplc/)
+- [Aminoácidos, péptidos y proteínas: ¿cuál es la diferencia?](https://codexresearchlab.com/es/article/amino-acids-peptides-proteins-difference/)
+- [Liofilización: cómo funciona](https://codexresearchlab.com/es/article/lyophilization-freeze-drying/)
+- [Excipientes en péptidos: qué son y para qué se usan](https://codexresearchlab.com/es/article/excipients-in-peptides/)
+- [Síntesis de péptidos: cómo se fabrican en el laboratorio](https://codexresearchlab.com/es/article/peptide-synthesis/)
+
 ## Contact
 
 - WhatsApp: +507 6774-9282

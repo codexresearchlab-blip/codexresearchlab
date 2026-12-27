@@ -33,6 +33,12 @@
 
         <h2>Cómo se hace un pedido</h2>
         <p>Agregas los productos al carrito y pagas en el sitio. El pedido se cierra en el checkout, no se negocia por chat, y el precio que cobra el servidor se calcula en el momento del pago, así que coincide con lo que muestra el carrito.</p>
+        <ol>
+          <li>Entra al <a href="catalog/">catálogo</a>, elige el compuesto y la presentación, y agrégalo al carrito.</li>
+          <li>En el checkout indicas los datos de entrega y eliges la forma de pago.</li>
+          <li>Pagas según el método: Yappy y ACH Express se confirman con el comprobante, la cripto se verifica en cadena y la tarjeta se paga con un enlace que llega por correo.</li>
+          <li>El pedido sale del inventario local en cuanto el pago queda confirmado. Con efectivo contra entrega, en Ciudad de Panamá, se paga al recibir.</li>
+        </ol>
         <p>Un especialista responde dudas por WhatsApp antes y después del pedido. Es un canal de soporte, no un paso de la compra: nada hay que arreglar por mensaje para que un pedido salga.</p>
 
         <h2>Tiempos y costo de entrega</h2>
@@ -48,11 +54,12 @@
         <p>Dos horas dentro de una ciudad son un solo trayecto corto. Es una propiedad del material y de cómo viaja, y nuestra guía de <a href="article/how-to-store-research-peptides/">almacenamiento</a> lo explica en detalle.</p>
 
         <h2>Pagar desde Panamá</h2>
-        <p>El pedido se hace en el checkout del sitio, con dos métodos de pago disponibles.</p>
+        <p>El pedido se hace en el checkout del sitio, y se paga de una de estas cinco formas.</p>
         <ul>
           <li><b>Yappy:</b> haces el pedido, envías el pago por Yappy y mandas el comprobante por WhatsApp. El pedido sale en cuanto se confirma el pago.</li>
           <li><b>ACH Express:</b> haces el pedido y recibes los datos de la cuenta por WhatsApp. Transfieres desde tu banca en línea y el pedido sale en cuanto se confirma el pago.</li>
           <li><b>Efectivo contra entrega:</b> solo en Ciudad de Panamá. Haces el pedido en el sitio y le pagas al mensajero cuando lo recibes.</li>
+          <li><b>Tarjeta de crédito:</b> haces el pedido y te llega por correo un enlace de pago seguro. Se suma un cargo del 3 % al total.</li>
           <li><b>Cripto:</b> USDC o USDT en Ethereum, enviados desde tu propia billetera y verificados en cadena antes de liberar el pedido.</li>
         </ul>
         <p>Los precios se muestran en dólares estadounidenses, la moneda de curso en Panamá, así que no hay conversión al momento de pagar.</p>
@@ -65,6 +72,12 @@
           <li>Lee el certificado completo, no solo la cifra de pureza. Un porcentaje citado sin la columna, el gradiente y la longitud de onda que lo produjeron no lo puede repetir nadie más, y por eso los procedimientos analíticos se informan con sus condiciones.<a class="cite" href="https://doi.org/10.1201/b12039" target="_blank" rel="noopener nofollow">(Ref.: Swartz y Krull, 2012)</a> Nuestra guía sobre <a href="article/how-to-read-a-certificate-of-analysis/">cómo leer un certificado</a> explica qué significa cada campo y qué ausencias importan.</li>
         </ul>
         <p>Las tres preguntas que responde un documento completo son qué lote es, qué tan puro está y si es la molécula correcta. Un documento que solo responde una está incompleto, venga de donde venga.</p>
+
+        <h2>Qué revisar en la etiqueta</h2>
+        <p>El nombre del compuesto, la concentración en miligramos y el número de lote tienen que estar los tres, y coincidir con el certificado. Si el número del papel y el del vial no son el mismo, el documento describe otro material.</p>
+        <p>Las condiciones de almacenamiento que trae la etiqueta mandan sobre cualquier regla general, incluidas las de nuestras propias guías.</p>
+
+        <!--LAB-TABLE-->
 
         <h2>Qué preguntarle a cualquier proveedor</h2>
         <p>Tres preguntas resuelven casi todo, y conviene hacerlas antes de pagar.</p>
@@ -84,6 +97,8 @@
         <p>Deja que un vial frío llegue a temperatura ambiente antes de abrirlo, para que no se forme condensación por dentro. Guárdalo seco, fresco y lejos de la luz directa.</p>
 
         <h2>Precios e inventario</h2>
+        <p>Estos son los precios de hoy, por vial y por miligramo, con la pureza medida en el lote vigente donde ya hay un análisis publicado. Los packs de varios viales bajan el precio por miligramo, y la tabla completa de cada compuesto está en su ficha.</p>
+        <!--PA-TABLE-->
         <p>Los precios se fijan en el sitio y el servidor calcula el cobro en el momento del pago, así que el precio del carrito es el precio cobrado. El inventario está en el país, que es lo que hace posible la entrega el mismo día y también lo que la limita: un compuesto agotado en Panamá no aparece en una furgoneta por arte de magia, y la respuesta honesta en ese caso es una fecha.</p>
 
         <h2>Solo para uso en investigación</h2>
@@ -96,7 +111,7 @@
         },
         {
           "q": "¿Cómo se paga?",
-          "a": "El pedido se hace en el checkout del sitio. Puedes pagar por Yappy o ACH Express, mandando el comprobante por WhatsApp después de pedir, en efectivo contra entrega en Ciudad de Panamá, o con cripto en USDC o USDT sobre Ethereum, verificada en cadena antes de liberar el pedido."
+          "a": "El pedido se hace en el checkout del sitio. Puedes pagar por Yappy o ACH Express, mandando el comprobante por WhatsApp después de pedir, en efectivo contra entrega en Ciudad de Panamá, con tarjeta de crédito por un enlace de pago que llega por correo (lleva un cargo del 3 %), o con cripto en USDC o USDT sobre Ethereum, verificada en cadena antes de liberar el pedido."
         },
         {
           "q": "¿Tengo que pedir por WhatsApp?",
@@ -144,7 +159,7 @@
 
         <!--LAB-TABLE-->
         <h2>Comprar en Panamá</h2>
-        <p>En Panamá puedes pedir el COA antes de ordenar, pagar con Yappy, ACH Express, efectivo contra entrega o cripto, y recibir tu pedido en 1 a 2 horas dentro de la ciudad. La guía completa de <a href="article/buy-research-peptides-panama/">cómo comprar péptidos de investigación en Panamá</a> cubre el envío y el pago en detalle.</p>
+        <p>En Panamá puedes pedir el COA antes de ordenar, pagar con Yappy, ACH Express, tarjeta, efectivo contra entrega o cripto, y recibir tu pedido en 1 a 2 horas dentro de la ciudad. La guía completa de <a href="article/buy-research-peptides-panama/">cómo comprar péptidos de investigación en Panamá</a> cubre el envío y el pago en detalle.</p>
 
         <h2>Empieza por la etiqueta, no por el anuncio</h2>
         <p>La verificación va en una sola dirección: del vial que tienes en la mano hacia el papel. Cada vial de Codex Research lleva un número de lote con el formato CDX-NNNN (por ejemplo, CDX-1017), y esa cadena es la llave de todo lo demás. Léela primero en la etiqueta y después comprueba que esa misma cadena aparece en el certificado que te enviaron. Un COA que no nombra tu lote es un documento sobre otro material, por buenos que se vean los números.</p>

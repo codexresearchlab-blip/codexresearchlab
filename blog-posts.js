@@ -2483,11 +2483,12 @@
         <p>Two hours in a city is a short, single trip. This is a property of the material and how it travels, which our guide to <a href="article/how-to-store-research-peptides/">storing research peptides</a> covers in detail.</p>
 
         <h2>Paying in Panama</h2>
-        <p>The order is placed at checkout on the site, with two payment methods available.</p>
+        <p>The order is placed at checkout on the site, and paid in one of these five ways.</p>
         <ul>
           <li><b>Yappy:</b> you place the order, send the payment by Yappy and share the receipt on WhatsApp. The order ships once the payment is confirmed.</li>
           <li><b>ACH Express:</b> you place the order and receive the account details on WhatsApp. You transfer from your online banking, and the order ships once the payment is confirmed.</li>
           <li><b>Cash on delivery:</b> in Panama City only. You place the order on the site and pay the courier when it arrives.</li>
+          <li><b>Credit card:</b> you place the order and a secure payment link arrives by email. A 3% card fee is added to the total.</li>
           <li><b>Crypto:</b> USDC or USDT on Ethereum, sent from your own wallet and verified on-chain before the order is released.</li>
         </ul>
         <p>Prices are shown in U.S. dollars, the currency used in Panama, so there is no conversion at the point of payment.</p>
@@ -2505,6 +2506,8 @@
         <p>The compound name, the strength in milligrams, and the batch number should all be present and should match the certificate. A mismatch between the number on the paper and the number on the vial means the document describes different material.</p>
         <p>Storage instructions on the label take precedence over any general rule of thumb, including the ones in our own guides.</p>
 
+
+        <!--LAB-TABLE-->
 
         <h2>What to ask any supplier, here or anywhere</h2>
         <p>Three questions settle most of what matters, and they are worth asking before paying.</p>
@@ -2537,7 +2540,7 @@
         },
         {
           "q": "How is payment handled?",
-          "a": "The order is placed at checkout on the site. You can pay by Yappy or ACH Express, sending the receipt on WhatsApp after ordering, in cash on delivery in Panama City, or with crypto as USDC or USDT on Ethereum, verified on-chain before the order is released."
+          "a": "The order is placed at checkout on the site. You can pay by Yappy or ACH Express, sending the receipt on WhatsApp after ordering, in cash on delivery in Panama City, by credit card through a payment link sent by email (a 3% fee applies), or with crypto as USDC or USDT on Ethereum, verified on-chain before the order is released."
         },
         {
           "q": "Do I have to order through WhatsApp?",

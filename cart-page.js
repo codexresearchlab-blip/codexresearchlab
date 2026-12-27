@@ -381,6 +381,13 @@
     // el visitante lo descubría tras dar todos sus datos. Fichas compactas en
     // rejilla de dos columnas; la explicación del elegido, en una línea debajo.
     const chosen = cfg.payments.find((p) => p.id === payId) || cfg.payments[0];
+    // Ayuda a mano donde se duda (2026-12-27): de las visitas que entraron a
+    // pagar, varias recorrieron los métodos y se fueron, y otras buscaron
+    // WhatsApp por su cuenta. Es soporte, no un paso de la compra. En EE. UU.
+    // va el correo: el WhatsApp es el número de Panamá.
+    const ayuda = isUS
+      ? `<p class="co-help">${T('Questions before you order?')} <a href="mailto:${US_EMAIL}">${T('Email us')}</a></p>`
+      : `<p class="co-help">${T('Questions before you order?')} <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(T('Hi Codex Research, I have a question before placing my order.'))}" target="_blank" rel="noopener">${T('Message us on WhatsApp')}</a></p>`;
     const payFirst = `
         <fieldset class="co-section pay-methods">
           <legend class="co-title">${T('Payment method')} · ${esc(cfg.label)}</legend>
@@ -404,6 +411,7 @@
               </select>
               <small class="pay-note">${T('You\'ll pay from your own wallet on Ethereum. Network fees are paid by you.')}</small>
             </div>` : ''}
+          ${ayuda}
         </fieldset>`;
     return `
       <form class="checkout-form" id="checkoutForm" novalidate>
@@ -440,6 +448,56 @@
       </form>`;
   }
 
+  // Lo que hay escrito en el formulario ahora mismo, sin espacios de sobra.
+  const FORM_IDS = { name: 'coName', email: 'coEmail', phone: 'coPhone', address1: 'coAddr1', address2: 'coAddr2',
+    city: 'coCity', state: 'coState', postal: 'coPostal', notes: 'coNotes' };
+  function formVals() {
+    const out = {};
+    Object.keys(FORM_IDS).forEach((k) => {
+      const el = document.getElementById(FORM_IDS[k]);
+      out[k] = (el ? el.value : '').trim();
+    });
+    return out;
+  }
+  // El primer dato que falta o no vale, en el orden en que se ven: [id, mensaje],
+  // o null si se puede pedir. Una sola regla para «pedir» (que enseña el error)
+  // y para la barra fija (que lleva al campo). Dirección 2, notas y el código
+  // postal fuera de EE. UU. son opcionales.
+  function firstInvalid(b, cfg) {
+    if (b.name.length < 2) return ['coName', T('Please enter your full name.')];
+    if (b.phone.replace(/\D/g, '').length < 6) return ['coPhone', T('Please enter a valid phone number.')];
+    if (b.email.length > 120 || !EMAIL_RE.test(b.email)) return ['coEmail', T('Please enter a valid email address.')];
+    if (b.address1.length < 4) return ['coAddr1', T('Please enter your shipping address.')];
+    if (b.city.length < 2) return ['coCity', T('Please enter your city.')];
+    if (b.state.length < 2) return ['coState', T('Please enter your {region}.', { region: T(cfg.code === 'US' ? 'state' : 'province') })];
+    if (cfg.code === 'US' && b.postal.length < 3) return ['coPostal', T('Please enter your ZIP code.')];
+    return null;
+  }
+  /* Barra fija de la vista de pago (2026-12-27). Era el botón de pedir desde el
+     primer segundo, y en el teléfono la primera pantalla enseña los métodos y
+     ese botón sin un solo campo a la vista: tres de cada cuatro que lo pulsaron
+     lo hicieron con el formulario vacío y recibieron un error. Ahora, mientras
+     falte un dato, dice «Continuar» y lleva al campo que falta; con todo lleno
+     pasa a ser «Pedir y pagar con…». El botón del final del formulario no
+     cambia: ése sí valida y dice qué falta. */
+  function syncSticky() {
+    const b = document.getElementById('cartStickySubmit');
+    if (!b || placing) return;
+    const c = checkoutLabel(country(), currentPayment());
+    b.innerHTML = firstInvalid(formVals(), country()) ? T('Continue') : c.icon + c.btn;
+  }
+  function stickyGo() {
+    const falta = firstInvalid(formVals(), country());
+    if (!falta) { placeOrder(); return; }
+    track('checkout_next', { detail: FIELD_KEYS[falta[0]] || falta[0] });
+    const el = document.getElementById(falta[0]);
+    if (!el) return;
+    // El foco va dentro del toque para que el teléfono abra el teclado.
+    el.focus({ preventScroll: true });
+    const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'center', behavior: calma ? 'auto' : 'smooth' });
+  }
+
   // Actualiza sólo el botón/nota al cambiar de método (sin re-render, conserva lo escrito).
   // La barra fija lleva el mismo botón, así que cambia con él.
   function updateCheckoutButton() {
@@ -456,8 +514,7 @@
     if (rows) rows.innerHTML = sumRows(s, cfg);
     document.querySelectorAll('[data-total]').forEach((el) => { el.textContent = money(s.total); });
     btn.innerHTML = c.icon + c.btn;
-    const stickyBtn = document.getElementById('cartStickySubmit');
-    if (stickyBtn) stickyBtn.innerHTML = c.icon + c.btn;
+    syncSticky();
     if (note) note.textContent = c.note;
     const hint = document.getElementById('payHint');
     const chosen = cfg.payments.find((p) => p.id === payId) || {};
@@ -704,8 +761,9 @@
       root.innerHTML = emptyState();
     } else if (inCheckout) {
       // Vista de pago: formulario a la izquierda, pedido plegado. Sin cross-sell
-      // ni packs: aquí solo queda terminar. La barra fija lleva el botón REAL
-      // (form="checkoutForm"), no un enlace que baja al formulario.
+      // ni packs: aquí solo queda terminar. La barra fija pide el pedido de
+      // verdad, pero sólo cuando el formulario está completo; mientras falte
+      // algo dice «Continuar» y lleva al campo que falta (ver syncSticky).
       const cfg = country();
       const c = checkoutLabel(cfg, currentPayment());
       root.innerHTML = `
@@ -718,7 +776,7 @@
         <div class="cart-sticky is-submit" id="cartSticky" hidden>
           <p class="cart-sticky-msg" id="coStickyMsg" role="alert" hidden></p>
           <div class="cart-sticky-total"><span>${T('Total')}</span><b data-total>${money(s.total)}</b></div>
-          <button type="submit" form="checkoutForm" class="btn btn-primary" id="cartStickySubmit">${c.icon}${c.btn}</button>
+          <button type="button" class="btn btn-primary" id="cartStickySubmit">${c.icon}${c.btn}</button>
         </div>`;
     } else {
       root.innerHTML = `
@@ -738,6 +796,7 @@
         </div>`;
     }
     wire();
+    syncSticky();
     // Las imágenes recién inyectadas necesitan la clase .loaded o el fade-in
     // (opacity:0) las deja invisibles tras un re-render (cambio de pago, cupón…).
     if (window.REAmotion && window.REAmotion.images) window.REAmotion.images();
@@ -798,13 +857,14 @@
       const bind = (id, key) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener('input', () => { buyer[key] = el.value; draftSoon(); });
+        el.addEventListener('input', () => { buyer[key] = el.value; draftSoon(); syncSticky(); });
         // `change` salta al salir del campo: el embudo anota cuál se llenó y el
         // borrador (saveDraft) guarda con qué.
         el.addEventListener('change', () => {
           buyer[key] = el.value;
           draftTouched = true;
           saveDraft();
+          syncSticky();
           if (!el.value.trim() || fieldsSeen.has(key)) return;
           fieldsSeen.add(key);
           track('field', { detail: key });
@@ -814,6 +874,8 @@
       bind('coAddr1', 'address1'); bind('coAddr2', 'address2'); bind('coCity', 'city');
       bind('coState', 'state'); bind('coPostal', 'postal'); bind('coNotes', 'notes');
       checkoutForm.addEventListener('submit', (e) => { e.preventDefault(); placeOrder(); });
+      const stickyBtn = document.getElementById('cartStickySubmit');
+      if (stickyBtn) stickyBtn.addEventListener('click', stickyGo);
     }
 
     // Paso a la vista de pago (botón del resumen y barra fija) y vuelta al carrito.
@@ -1071,29 +1133,18 @@
       track('error', { detail: FIELD_KEYS[id] || id });
     };
     track('submit', { detail: currentPayment() });
-    const get = (id) => { const el = document.getElementById(id); return (el ? el.value : '').trim(); };
-
     // Recoger + persistir todos los campos.
-    buyer.name = get('coName'); buyer.email = get('coEmail'); buyer.phone = get('coPhone');
-    buyer.address1 = get('coAddr1'); buyer.address2 = get('coAddr2'); buyer.city = get('coCity');
-    buyer.state = get('coState'); buyer.postal = get('coPostal'); buyer.notes = get('coNotes');
+    Object.assign(buyer, formVals());
     // Pulsó «pedir»: lo escrito queda guardado aunque la validación lo frene.
     draftTouched = true;
     saveDraft();
 
     const cfg = country();
-    const region = cfg.code === 'US' ? 'state' : 'province';
-    const postalReq = cfg.code === 'US';
 
-    // Validación: contacto + dirección obligatorios (dirección 2, notas y postal-fuera-de-US opcionales).
+    // Validación: contacto + dirección obligatorios (ver firstInvalid).
     if (!s.lines.length) { track('error', { detail: 'cart_empty' }); return setErr(T('Your cart is empty.')); }
-    if (buyer.name.length < 2) return focusErr('coName', T('Please enter your full name.'));
-    if (buyer.email.length > 120 || !EMAIL_RE.test(buyer.email)) return focusErr('coEmail', T('Please enter a valid email address.'));
-    if (buyer.phone.replace(/\D/g, '').length < 6) return focusErr('coPhone', T('Please enter a valid phone number.'));
-    if (buyer.address1.length < 4) return focusErr('coAddr1', T('Please enter your shipping address.'));
-    if (buyer.city.length < 2) return focusErr('coCity', T('Please enter your city.'));
-    if (buyer.state.length < 2) return focusErr('coState', T('Please enter your {region}.', { region: T(region) }));
-    if (postalReq && buyer.postal.length < 3) return focusErr('coPostal', T('Please enter your ZIP code.'));
+    const falta = firstInvalid(buyer, cfg);
+    if (falta) return focusErr(falta[0], falta[1]);
     // La casilla de uso en investigación ya no frena el pedido (decisión del
     // dueño, 2026-12-26): un cliente pulsó «pedir» nueve veces sin verla y se
     // fue. Sigue a la vista y el embudo anota quién la marca (paso `field`).

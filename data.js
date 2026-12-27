@@ -970,6 +970,39 @@ const FICHA_ES = {
       'perro y cerdo.',
     // «tesamorelina precio panama» es su consulta principal (puesto 1 el 22-dic-2026).
     priceTable: true,
+    /* Panel de beneficios (2026-12-27, pedido por el dueño). Cada punto dice qué
+       midió un ensayo publicado, en quién y durante cuánto: cifras copiadas de los
+       resúmenes de PubMed (PMID 18057338, 18690162, 20554713, 31237318, 25038357,
+       22869065), comprobadas ese día. Sin dosis ni pautas, y nada que no tenga
+       ensayo: la densidad ósea y el plazo de «4 a 12 semanas» que traía el texto
+       original no tienen estudio publicado con tesamorelina y quedaron fuera. No
+       añadir un punto sin su referencia. */
+    beneficios: {
+      titulo: 'Beneficios estudiados de la tesamorelina',
+      intro: 'Tesamorelina tiene ensayos clínicos publicados. Esto es lo que midieron, con la población y la duración de cada uno.',
+      grupos: [
+        { h: 'A nivel estético', items: [
+          ['Reducción selectiva de grasa visceral', 'En el ensayo principal (412 adultos con lipodistrofia y grasa abdominal acumulada, 26 semanas) la grasa visceral bajó 15,2 % y con placebo subió 5 %. A las 52 semanas la reducción se mantuvo cerca del 18 %. La grasa subcutánea del abdomen no cambió de forma significativa.'],
+          ['Disminución de la circunferencia de la cintura', 'En el análisis conjunto de los dos ensayos de fase 3 (806 participantes) la cintura midió 3,4 cm menos a las 52 semanas, y mejoró el perfil del abdomen valorado por los participantes y por sus médicos.'],
+          ['Tono muscular', 'Un análisis secundario de esos ensayos encontró más área y más densidad en los músculos del tronco a las 26 semanas, entre quienes habían reducido su grasa visceral. Es un análisis exploratorio.'],
+          ['Efecto temporal', 'Los cambios se midieron a las 26 y a las 52 semanas. Al dejar de administrarla, la grasa visceral volvió a acumularse.'],
+        ] },
+        { h: 'A nivel de longevidad y salud metabólica', items: [
+          ['Metabolismo e hígado', 'Los triglicéridos bajaron 50 mg/dL en el ensayo principal. En un ensayo de 6 meses con 50 participantes la grasa del hígado se redujo de forma modesta; sus autores lo describen como un estudio preliminar.'],
+          ['Soporte cognitivo', 'En un ensayo de 20 semanas con 152 adultos de 55 a 87 años, sanos o con deterioro cognitivo leve, hubo un efecto favorable sobre la cognición, sobre todo en la función ejecutiva, y una tendencia en la memoria verbal.'],
+          ['Estimulación fisiológica', 'Tesamorelina actúa sobre el receptor de GHRH de la hipófisis; no aporta hormona de crecimiento. En ese mismo ensayo el IGF-1 subió 117 % y se mantuvo dentro del rango fisiológico.'],
+        ] },
+      ],
+      nota: 'Resultados de ensayos clínicos publicados, en la población y la duración que se indican. Este producto se vende solo para investigación de laboratorio.',
+      refs: [
+        ['Falutz J, Allas S, Blot K, et al. Metabolic effects of a growth hormone-releasing factor in patients with HIV. N Engl J Med. 2007;357(23):2359-70.', 'https://doi.org/10.1056/NEJMoa072375'],
+        ['Falutz J, Allas S, Mamputu JC, et al. Long-term safety and effects of tesamorelin, a growth hormone-releasing factor analogue, in HIV patients with abdominal fat accumulation. AIDS. 2008;22(14):1719-28.', 'https://doi.org/10.1097/QAD.0b013e32830a5058'],
+        ['Falutz J, Mamputu JC, Potvin D, et al. Effects of tesamorelin (TH9507) in HIV-infected patients with excess abdominal fat: a pooled analysis of two phase 3 trials. J Clin Endocrinol Metab. 2010;95(9):4291-304.', 'https://doi.org/10.1210/jc.2010-0490'],
+        ['Adrian S, Scherzinger A, Sanyal A, et al. The growth hormone releasing hormone analogue, tesamorelin, decreases muscle fat and increases muscle area in adults with HIV. J Frailty Aging. 2019;8(3):154-159.', 'https://doi.org/10.14283/jfa.2018.45'],
+        ['Stanley TL, Feldpausch MN, Oh J, et al. Effect of tesamorelin on visceral fat and liver fat in HIV-infected patients with abdominal fat accumulation: a randomized clinical trial. JAMA. 2014;312(4):380-9.', 'https://doi.org/10.1001/jama.2014.8334'],
+        ['Baker LD, Barsness SM, Borson S, et al. Effects of growth hormone-releasing hormone on cognitive function in adults with mild cognitive impairment and healthy older adults. Arch Neurol. 2012;69(11):1420-9.', 'https://doi.org/10.1001/archneurol.2012.1970'],
+      ],
+    },
     massStep: 'La identidad por espectrometría de masas coincide con la masa esperada: cerca de 5.133 ' +
       '(monoisotópica) o 5.136 (promedio). La <a href="es/tools/peptide-molecular-weight/">calculadora de peso ' +
       'molecular</a> da 5.037,64 para los 44 aminoácidos con los extremos libres; el grupo hexenoilo y la amida ' +
@@ -1597,12 +1630,31 @@ dólares y son los mismos en todo Panamá; el envío cuesta $4 y es gratis en pe
    2026-12-26: la ficha técnica es la de la molécula, igual en todos los viales, y la
    tabla de precios compara las presentaciones. El agua no entra: su variante declara
    canonical a la principal. */
+/* Panel de beneficios de un compuesto (`beneficios` en FICHA_ES): dos grupos de
+   puntos, cada uno con lo que midió un ensayo, y sus referencias debajo. Es del
+   compuesto, así que sale igual en todas sus presentaciones. */
+function beneficiosEs(f) {
+  const b = f && f.beneficios;
+  if (!b) return '';
+  return `<section class="pd-benef">
+<h2>${b.titulo}</h2>
+<p>${b.intro}</p>
+<div class="pd-benef-grid">${b.grupos.map((g) => `
+<div class="pd-benef-col"><h3>${g.h}</h3>
+<ul>${g.items.map(([t, x]) => `<li><b>${t}.</b> ${x}</li>`).join('')}</ul></div>`).join('')}
+</div>
+<p class="pd-benef-nota">${b.nota}</p>
+<ol class="pd-refs">${b.refs.map(([t, u]) => `<li>${t} <a href="${u}" rel="nofollow noopener" target="_blank">Ver publicación</a></li>`).join('')}</ol>
+</section>
+`;
+}
+
 function fichaVarEs(p) {
   if (FICHA_ES[p.slug]) return '';
   const main = PRODUCTS.find((x) => x.name === p.name && FICHA_ES[x.slug]);
   if (!main || FICHA_ES[main.slug].check || !FICHA_ES[main.slug].priceTable) return '';
   const n = nameEs(p);
-  return `<h2>Ficha técnica de ${n}</h2>
+  return `${beneficiosEs(FICHA_ES[main.slug])}<h2>Ficha técnica de ${n}</h2>
 <dl class="pd-specs pd-tech">${fichaRows(main, true).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <p>La secuencia y la masa son las de la molécula, las mismas en todas las presentaciones. Lo que conviene revisar en el certificado está en la ficha de <a href="es/product/${main.slug}/">${n} ${main.mg}</a>.</p>
 ${priceTableEs(p, n)}`;
@@ -1636,7 +1688,7 @@ function fichaExtraEs(p) {
   // la que compite en «[producto] panamá» y tiene que mostrar lo que hay.
   const pres = PRODUCTS.filter((x) => x.name === p.name);
   const batch = batchFor(p.slug, p.mg);
-  return `<h2>Ficha técnica de ${n}</h2>
+  return `${beneficiosEs(f)}<h2>Ficha técnica de ${n}</h2>
 <dl class="pd-specs pd-tech">${rows.map(row).join('')}</dl>
 <h2>Qué revisar en el certificado de ${n}</h2>
 <p>${f.coa}</p>${labNoteEs(p)}

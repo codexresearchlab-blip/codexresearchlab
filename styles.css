@@ -1683,6 +1683,9 @@ s.was, .pd-price-was {
 .pay-sub { display: block; font-weight: 500; font-size: .74rem; line-height: 1.3; color: var(--muted); }
 .pay-hint { margin: .15rem 0 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
 .pay-hint[hidden] { display: none; }
+/* Ayuda a mano bajo los métodos de pago (2026-12-27): soporte, no un paso de la compra. */
+.co-help { margin: .7rem 0 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.co-help a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .cartpage-grid.is-checkout { grid-template-columns: 1.35fr 1fr; }
 .cartpage-grid.is-checkout .checkout-form { max-width: 580px; }
@@ -2031,6 +2034,19 @@ a, button, input, select, textarea, label, summary,
 /* La secuencia de tesamorelina son 44 letras seguidas: sin esto desborda en móvil. */
 .pd-tech dd { overflow-wrap: anywhere; min-width: 0; }
 .pd-refs { font-size: .88rem; }
+/* Panel de beneficios de la ficha (2026-12-27): dos grupos de puntos, cada uno
+   con lo que midió un ensayo. Uno debajo del otro: la columna de la ficha mide
+   unos 550 px y en dos columnas quedaban renglones de 30 letras. */
+.pd-benef { margin-bottom: 2.2rem; padding: 1.4rem 1.3rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.pd-extra .pd-benef h2 { margin-top: 0; }
+.pd-benef-grid { display: grid; gap: 1.6rem; margin-top: 1.2rem; }
+.pd-benef-col h3 { margin: 0 0 .2rem; font-size: 1rem; font-weight: 600; }
+.pd-extra .pd-benef-col ul { margin: .6rem 0 0; padding: 0; list-style: none; gap: .9rem; }
+.pd-benef-col li { font-size: .92rem; line-height: 1.55; color: var(--muted); }
+.pd-benef-col li b { display: block; color: var(--ink); font-weight: 600; }
+.pd-benef-nota { margin-top: 1.2rem; font-size: .82rem; color: var(--muted); }
+.pd-extra .pd-benef .pd-refs { margin-top: .6rem; font-size: .8rem; color: var(--muted); }
+@media (max-width: 760px) { .pd-benef { padding: 1.1rem 1rem; } }
 .pd-related-reading a,
 .pd-panama a,
 .article-product a {

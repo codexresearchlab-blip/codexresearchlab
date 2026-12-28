@@ -1199,9 +1199,6 @@ s.was, .pd-price-was {
 .coupon-msg.ok { color: #1f9d6b; }
 .coupon-msg.err { color: var(--danger); }
 .coupon-msg button { color: inherit; font-weight: 700; margin-left: auto; }
-.coupon-hint { display: block; width: 100%; text-align: left; font-size: .82rem; color: var(--ink); background: var(--accent-soft); border: 1px dashed var(--border); border-radius: 10px; padding: .55rem .75rem; margin-bottom: .6rem; cursor: pointer; transition: border-color .15s; }
-.coupon-hint:hover { border-color: var(--cta); }
-.coupon-hint b { font-weight: 800; }
 
 /* Verificador de lote (verify.html) */
 .verify-wrap { max-width: 620px; }

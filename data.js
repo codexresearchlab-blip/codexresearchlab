@@ -578,10 +578,10 @@ const MANUAL_PAY = {
 };
 
 const COUPONS = {
-  // packs: false → el % sólo se aplica a viales sueltos (los packs ya llevan
-  // su descuento; sin esto un pack de 10 + WELCOME10 quedaba en 32,5%).
-  // Lo lee también el servidor: va en prices.json (quote-lib.php).
-  WELCOME10: { type: 'percent', value: 10, label: '10% off', packs: false },
+  // Un cupón de porcentaje lleva `packs: false` para que el % sólo cuente los
+  // viales sueltos (los packs ya llevan su descuento; sin eso un pack de 10 con
+  // un 10% quedaba en 32,5%). Lo lee también el servidor: va en prices.json
+  // (quote-lib.php). Hoy no hay ninguno.
   FREESHIP: { type: 'freeship', label: 'Free shipping' },
 };
 

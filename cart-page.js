@@ -29,6 +29,9 @@
   const COUPON_KEY = 'rea-coupon-v1';
   const PAY_KEY = 'rea-payment-v1';
   let coupon = localStorage.getItem(COUPON_KEY) || '';
+  // Un código guardado que ya no existe (un cupón retirado) se descarta al
+  // cargar: quien vuelve no se encuentra un «no es válido» que no escribió hoy.
+  if (coupon && !validCoupon(coupon)) { coupon = ''; localStorage.removeItem(COUPON_KEY); }
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   // Datos del comprador (contacto + envío); se conservan entre re-renders.
@@ -209,7 +212,7 @@
     const fee = checkoutMode && method.fee && net > 0 ? Math.round(net * method.fee * 100) / 100 : 0;
     const total = net + fee;
     return { lines, subtotal, discount, shipping, freeShip, fee, feePct: fee ? Math.round(method.fee * 100) : 0,
-      total, coupon: c, packsExcluded, promoExcluded, hasSingles: lines.some((l) => !isPack(l) && !isPromo(l)) };
+      total, coupon: c, packsExcluded, promoExcluded };
   }
 
   // ---------- Sub-vistas ----------
@@ -639,7 +642,6 @@
             <button type="submit" class="btn btn-ghost">${T('Apply')}</button>
           </form>
           ${couponMsg}
-          ${!SALE.active && s.hasSingles && !(coupon && validCoupon(coupon)) ? `<button type="button" class="coupon-hint" data-apply-welcome>${T('First order? Tap to apply')} <b>WELCOME10</b> ${T('for 10% off')}</button>` : ''}
 
           <div class="sum-rows" id="sumRows">${sumRows(s, cfg)}</div>`;
 
@@ -836,8 +838,6 @@
     }
     const rm = root.querySelector('[data-coupon-remove]');
     if (rm) rm.addEventListener('click', () => { coupon = ''; localStorage.removeItem(COUPON_KEY); render(); });
-    const applyWelcome = root.querySelector('[data-apply-welcome]');
-    if (applyWelcome) applyWelcome.addEventListener('click', () => { coupon = 'WELCOME10'; localStorage.setItem(COUPON_KEY, coupon); track('coupon', { detail: coupon }); render(); });
 
     // Método de pago: se guarda y sólo actualiza el botón/nota (conserva el formulario).
     root.querySelectorAll('input[name="payMethod"]').forEach((r) => {

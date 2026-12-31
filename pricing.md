@@ -1,6 +1,6 @@
 # Pricing · Codex Research (codexresearchlab.com)
 
-All prices in USD. Last updated: 2026-12-30.
+All prices in USD. Last updated: 2026-12-31.
 Research peptides sold strictly for laboratory research and development, not for
 human or animal consumption.
 

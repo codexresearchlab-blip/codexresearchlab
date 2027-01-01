@@ -27,6 +27,8 @@
     const v = document.querySelector('.pd-media-main .pd-video');
     if (!v) return;
     v.muted = true;
+    // Bucle sin pausa (app.js): releva dos videos y reanuda al volver a la pestaña.
+    ui.seamlessLoop(v);
     const p2 = v.play();
     if (p2 && p2.catch) p2.catch(() => {
       const go = () => { v.play().catch(() => {}); ['touchstart', 'click', 'scroll'].forEach((ev) => window.removeEventListener(ev, go)); };
@@ -451,8 +453,6 @@
   // alterna entre el <video> y la foto, así que se repinta en vez de cambiar el src.
   if (p.video) {
     playVideo();
-    // Abierta en otra pestaña, arranca cuando la persona llega a verla.
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) playVideo(); });
   }
   const thumbs = document.getElementById('pdThumbs');
   if (thumbs) thumbs.addEventListener('click', (e) => {

@@ -64,6 +64,95 @@
       </div>
     </article>`;
 
+  /* Bucle sin pausa para los clips de producto (2026-12-31, «que nunca se
+     pause»). Con `loop` a secas se ven dos paradas: el clip frena hasta quedarse
+     quieto en sus últimos 0,6 s (todos los de assets/products/ salen de la misma
+     plantilla: 6 s, 150 cuadros) y el navegador se queda un instante en espera
+     al rebobinar. Aquí van dos <video> iguales, uno encima del otro, que se
+     relevan: el que espera está parado en 0 con el cuadro listo, arranca antes
+     de la frenada y entra con un fundido tan corto como los que el clip ya trae
+     entre sus tomas. Mismo principio que catalogHeroLoop en motion.js.
+     Si el gemelo no carga, queda el `loop` normal. */
+  window.REAui.seamlessLoop = (a, tail) => {
+    if (!a || a.dataset.seamless) return;
+    a.dataset.seamless = '1';
+    const TAIL = tail == null ? 0.68 : tail; // segundos del final que no se muestran
+    const b = a.cloneNode(false);
+    ['autoplay', 'poster', 'aria-label', 'src', 'data-seamless'].forEach((k) => b.removeAttribute(k));
+    b.setAttribute('aria-hidden', 'true');
+    b.classList.add('loop-twin');
+    b.muted = true; b.playsInline = true; b.preload = 'auto';
+    a.muted = true; a.loop = false; b.loop = false;
+    a.insertAdjacentElement('afterend', b);
+
+    let cur = a, next = b, handing = false, off = false, unstick = 0;
+    const alive = () => a.isConnected;
+    const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const arm = (v) => { try { v.pause(); if (v.currentTime) v.currentTime = 0; } catch (e) {} };
+    const giveUp = () => { off = true; handing = false; b.classList.remove('is-front'); b.remove(); a.loop = true; cur = a; play(a); };
+    // El gemelo pide el archivo cuando el primero ya lo bajó entero (o va por
+    // la mitad de la vuelta): así sale de la caché y no le quita ancho de banda
+    // a la primera reproducción.
+    const feed = () => {
+      if (off || b.src || !a.duration) return;
+      const buf = a.buffered.length ? a.buffered.end(a.buffered.length - 1) : 0;
+      if (buf >= a.duration - 0.2 || a.currentTime > 3) { b.src = a.currentSrc || a.src; b.load(); }
+    };
+    a.addEventListener('timeupdate', feed);
+    a.addEventListener('progress', feed);
+    b.addEventListener('error', giveUp);
+
+    // Relevo: arranca el otro desde 0 y, cuando ya pinta, pasa al frente. `a`
+    // siempre está debajo: el gemelo aparece o desaparece encima con un fundido.
+    function handoff() {
+      if (handing || off || !alive()) return;
+      const from = cur, to = next;
+      if (!to.src || to.readyState < 2) { if (from.ended) { from.currentTime = 0; play(from); } return; }
+      handing = true;
+      let done = false;
+      const show = () => {
+        if (done) return;
+        done = true; clearTimeout(unstick);
+        b.classList.toggle('is-front', to === b);
+        cur = to; next = from; handing = false;
+        setTimeout(() => { if (cur !== from) arm(from); }, 260);
+        watch(cur);
+      };
+      if (to.currentTime > 0.05) { try { to.currentTime = 0; } catch (e) {} }
+      to.addEventListener('playing', show, { once: true });
+      unstick = setTimeout(() => { if (!to.paused) show(); else { handing = false; } }, 700);
+      play(to);
+    }
+    function watch(v) {
+      if (!v.requestVideoFrameCallback) return;
+      const tick = (now, meta) => {
+        if (v !== cur || off || !alive()) return;
+        const d = v.duration;
+        if (!handing && d && meta.mediaTime >= d - TAIL) handoff();
+        v.requestVideoFrameCallback(tick);
+      };
+      v.requestVideoFrameCallback(tick);
+    }
+    [a, b].forEach((v) => {
+      v.addEventListener('timeupdate', () => { if (v === cur && v.duration && v.currentTime >= v.duration - TAIL) handoff(); });
+      v.addEventListener('ended', () => { if (v === cur) handoff(); });
+      // Si el navegador lo pausa (pestaña en segundo plano, fuera de pantalla
+      // en iPhone), vuelve a arrancar en cuanto puede.
+      v.addEventListener('pause', () => {
+        if (v === cur && !v.ended && !document.hidden && alive()) setTimeout(() => { if (v === cur && v.paused) play(v); }, 80);
+      });
+    });
+    watch(a);
+
+    const evs = ['touchstart', 'pointerdown', 'scroll', 'keydown'];
+    const resume = () => {
+      if (!alive()) { document.removeEventListener('visibilitychange', resume); evs.forEach((e) => removeEventListener(e, resume, true)); return; }
+      if (!document.hidden && cur.paused && !handing) play(cur);
+    };
+    document.addEventListener('visibilitychange', resume);
+    evs.forEach((e) => addEventListener(e, resume, { capture: true, passive: true }));
+  };
+
   window.REAui.wireAddButtons = (root) => {
     root.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-add]');

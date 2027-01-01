@@ -57,8 +57,11 @@
     artEl.innerHTML = `<a href="${ficha}" aria-hidden="true" tabindex="-1">
       <video class="catalog-hero-clip" src="${p.video}" poster="${p.videoPoster || ''}" width="864" height="1080"
         muted loop playsinline preload="metadata"></video></a>`;
-    playVideo(artEl.querySelector('video'));
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) playVideo(artEl.querySelector('video')); });
+    // Bucle sin pausa: seamlessLoop (app.js) releva dos videos y se ocupa de
+    // reanudar al volver a la pestaña.
+    const clip = artEl.querySelector('video');
+    playVideo(clip);
+    window.REAui.seamlessLoop(clip);
 
     // El texto se repinta al cambiar de región: el producto puede estar
     // agotado en esa bodega, y entonces no se anuncia un precio.

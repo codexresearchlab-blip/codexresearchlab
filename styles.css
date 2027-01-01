@@ -2572,3 +2572,9 @@ a.access-card:hover { background: #ebebee; }
   .cmp-tiles dl > div { border-radius: 16px; }
   .faq-split .faq-a { padding-right: 1.3rem; }
 }
+
+/* Gemelo del bucle sin pausa de los clips de producto (REAui.seamlessLoop en
+   app.js): va encima del primero, con su misma caja, y aparece con un fundido
+   corto. El contenedor ya es position: relative en el hero y en la ficha. */
+.loop-twin { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .14s linear; pointer-events: none; }
+.loop-twin.is-front { opacity: 1; }

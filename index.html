@@ -54,6 +54,9 @@
   <meta name="google-site-verification" content="L9lDDc7xU8pCYAIHxUfppv60sFtwOjJM07MMUEXTuww">
   <meta name="facebook-domain-verification" content="308z05uzi4qbkuod9enpgkvx48hpwx">
   <meta name="p:domain_verify" content="e95bdb36375a8408af07f822dde65fbb"/>
+  <!-- Como en las páginas generadas: sin esta clase styles.css trata la página
+       como «sin JavaScript» y el acordeón de preguntas sale siempre abierto. -->
+  <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"OnlineStore","@id":"https://codexresearchlab.com/#store","name":"Codex Research Lab","alternateName":["Codex Research","codexresearchlab"],"legalName":"Codex Research LLC","url":"https://codexresearchlab.com/","address":{"@type":"PostalAddress","streetAddress":"30 N Gould St","addressLocality":"Sheridan","addressRegion":"WY","postalCode":"82801","addressCountry":"US"},"logo":"https://codexresearchlab.com/assets/logo-horizontal-dark.png","image":"https://codexresearchlab.com/assets/og-default.png","description":"Online supplier of laboratory-grade research peptides. U.S. orders ship from stock held in the United States in 48-72 hours, and Panama City orders are delivered the same day. Every batch has a third-party certificate of analysis and a batch number that can be looked up on the site.","disambiguatingDescription":"Research peptide supplier at codexresearchlab.com, also written Codex Research. Not affiliated with other stores that use the name Codex.","slogan":"Lab-grade peptides, traceable to the batch.","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Panama"}],"currenciesAccepted":"USD","paymentAccepted":"Zelle, credit card, crypto (USDC, USDT) in the United States; Yappy, ACH Express, cash on delivery, credit card, crypto (USDC, USDT) in Panama","sameAs":["https://www.instagram.com/codexresearchlab/","https://www.instagram.com/codexresearch.usa/","https://x.com/codexresearchus","https://www.facebook.com/profile.php?id=61598047331362","https://www.threads.com/@codexresearch.usa","https://www.pinterest.com/codexresearchlab/","https://www.reddit.com/user/codexresearchlab/","https://www.quora.com/profile/Codex-Research-Lab","https://substack.com/@codexresearchlab"],"priceRange":"$$","knowsLanguage":["en","es"],"email":"sales@codexresearchlab.com","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+50767749282","availableLanguage":["English","Spanish"],"areaServed":["US","PA"],"email":"sales@codexresearchlab.com"}}
   </script>
@@ -121,49 +124,63 @@
     </div>
   </section>
 
-  <!-- ============ Grado analítico (sustituye a las 3 tarjetas de confianza:
-       decían lo mismo que este bloque, y sin una sola foto de personas la
-       portada entera era render de vial sobre tarjetas grises) ============ -->
-  <section class="section lab-sec" id="standard">
-    <div class="container lab-grid">
-      <figure class="lab-media">
-        <picture>
-          <!-- Dirección de arte: el corte va con el de la maquetación (900px).
-               En cuanto la rejilla se apila, el retrato 4:5 a ancho completo se
-               vuelve una columna altísima; ahí entra el 3:2 sobre las cabezas. -->
-          <source media="(max-width: 900px)" type="image/avif" srcset="assets/lab-analytical-wide.avif">
-          <source media="(max-width: 900px)" type="image/webp" srcset="assets/lab-analytical-wide.webp">
-          <source media="(max-width: 900px)" srcset="assets/lab-analytical-wide.jpg">
-          <source type="image/avif" srcset="assets/lab-analytical.avif">
-          <source type="image/webp" srcset="assets/lab-analytical.webp">
-          <img src="assets/lab-analytical.jpg" width="1120" height="1400" loading="lazy" decoding="async"
-               alt="Two researchers in cleanroom gear at a laboratory bench, one looking through a microscope.">
-        </picture>
-        <figcaption>Illustrative image. An independent laboratory analyzes every batch.</figcaption>
-      </figure>
-      <div class="lab-copy">
+  <!-- ============ Grado analítico + cifras (2026-12-31). El titular y el párrafo
+       son los de antes; en el sitio de la foto de laboratorio (de stock) van
+       cuatro cifras. Las fichas las genera build-seo.js (homeFigures): salen de
+       data.js y cambian de orden según el idioma. No borrar los marcadores. ============ -->
+  <section class="section home-figures" id="standard">
+    <div class="container">
+      <div class="home-figures-head">
         <h2>Analytical-grade materials for laboratory research</h2>
-        <p>Lyophilized peptides with 99% HPLC-verified purity, a certificate of analysis per batch
+        <div>
+          <p>Lyophilized peptides with 99% HPLC-verified purity, a certificate of analysis per batch
           and traceability by number. Cold-stored, light-protected and shipped sealed from local stock.</p>
-        <a class="btn btn-ghost lab-cta" href="catalog/">Explore the store</a>
+          <a class="btn btn-ghost" href="catalog/">Explore the store</a>
+        </div>
       </div>
+      <!-- HOME-FIGURES:START -->
+        <div class="home-figures-grid">
+        <div class="figure-tile"><b>22</b><h3>Products in the catalog</h3><p>Every vial carries its batch number on the label.</p></div>
+        <div class="figure-tile"><b>99%</b><h3>Minimum purity</h3><p>Measured by HPLC, with a certificate of analysis per batch.</p></div>
+        <div class="figure-tile"><b>48-72 h</b><h3>Delivery in the U.S.</h3><p>1-2 h in Panama City, from local stock.</p></div>
+        <div class="figure-tile"><b>7</b><h3>Countries where Codex is already present</h3><ul class="figure-chips"><li>Costa Rica</li><li>Panama</li><li>United States</li><li>Peru</li><li>United Arab Emirates</li><li>Kuwait</li><li>Egypt</li></ul></div>
+      </div>
+        <!-- HOME-FIGURES:END -->
     </div>
   </section>
 
-  <!-- ============ Banda de verificación de lote ============ -->
-  <section class="section verify-band-sec">
+  <!-- ============ Tres accesos (2026-12-31): verificar un lote, hablar con una
+       persona y las herramientas. Sustituye a la banda oscura de verificación y
+       al bloque «Questions? Message us.» de más abajo. Lo genera build-seo.js
+       (homeAccess). No borrar los marcadores. ============ -->
+  <section class="section home-access">
     <div class="container">
-      <div class="verify-band">
-        <div class="verify-band-copy">
-          <h2>Every vial is traceable</h2>
-          <p>Got a Codex Research vial? Enter its batch number and see the certificate we have on record for it.</p>
+      <!-- HOME-ACCESS:START -->
+        <div class="home-access-grid">
+        <div class="access-card access-card-ink">
+          <span class="tile-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Verify a batch</h3>
+          <p>Enter the number on the vial and see the certificate we have on record for it.</p>
+          <form class="access-verify" action="verify/" method="get">
+            <label class="visually-hidden" for="heroBatch">Batch number</label>
+            <input type="text" id="heroBatch" name="batch" placeholder="e.g. CDX-1017" autocomplete="off" spellcheck="false">
+            <button type="submit" class="btn btn-primary">Verify</button>
+          </form>
         </div>
-        <form class="verify-band-form" action="verify/" method="get">
-          <label class="visually-hidden" for="heroBatch">Batch number</label>
-          <input type="text" id="heroBatch" name="batch" placeholder="e.g. CDX-1017" autocomplete="off" spellcheck="false">
-          <button type="submit" class="btn btn-primary">Verify batch</button>
-        </form>
+        <a class="access-card" href="https://wa.me/50767749282" target="_blank" rel="noopener">
+          <span class="tile-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.500 8.500 0 0 1-12.600 7.400L3 21l1.700-5.100A8.500 8.500 0 1 1 21 12z"/></svg></span>
+          <h3>Talk to a person</h3>
+          <p>You can order without writing to anyone. If you prefer to ask first, we answer on WhatsApp.</p>
+          <span class="arrow-link">Message us on WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="access-card" href="tools/">
+          <span class="tile-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400a2 2 0 0 0 1.800-3l-5-9V3"/><path d="M7.500 15h9"/></svg></span>
+          <h3>Lab tools</h3>
+          <p>Molecular weight, isoelectric point, a CAS number validator and a checklist for reading a certificate.</p>
+          <span class="arrow-link">Open the tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
+        <!-- HOME-ACCESS:END -->
     </div>
   </section>
 
@@ -245,10 +262,49 @@
       <!-- Índice de compuestos con enlace a cada ficha; lo rellena build-seo.js
            (compoundIndex en data.js). No borrar los marcadores. -->
       <!-- HOME-INDEX:START -->
-        <nav class="cmp-index" aria-label="All compounds by research area"><h3>All compounds by research area</h3><dl><div><dt>Metabolic</dt><dd><span class="cmp-item"><a href="product/tirzepatide/">GLP2-T (Tirzepatide) 20 mg</a></span><span class="cmp-item"><a href="product/retatrutide/">GLP3-R (Retatrutide) 10 mg</a> · <a href="product/retatrutide-20mg/">20 mg</a> · <a href="product/retatrutide-30mg/">30 mg</a></span><span class="cmp-item"><a href="product/mots-c/">MOTS-c 10 mg</a></span></dd></div><div><dt>Tissue models</dt><dd><span class="cmp-item"><a href="product/bpc-157/">BPC-157 10 mg</a></span><span class="cmp-item"><a href="product/tb-500/">TB-500 10 mg</a></span></dd></div><div><dt>Copper peptides</dt><dd><span class="cmp-item"><a href="product/ghk-cu-50mg/">GHK-Cu 50 mg</a> · <a href="product/ghk-cu/">100 mg</a></span><span class="cmp-item"><a href="product/ahk-cu/">AHK-Cu 50 mg</a></span></dd></div><div><dt>GH axis</dt><dd><span class="cmp-item"><a href="product/ipamorelin/">Ipamorelin 10 mg</a></span><span class="cmp-item"><a href="product/cjc-1295-no-dac/">CJC-1295 no DAC (Mod GRF 1-29) 10 mg</a></span><span class="cmp-item"><a href="product/tesamorelin/">Tesamorelin 10 mg</a> · <a href="product/tesamorelin-20mg/">20 mg</a></span><span class="cmp-item"><a href="product/igf-1-lr3/">IGF-1 LR3 1 mg</a></span></dd></div><div><dt>Mitochondrial</dt><dd><span class="cmp-item"><a href="product/nad-plus/">NAD+ 1000 mg</a></span><span class="cmp-item"><a href="product/ss-31/">SS-31 (Elamipretide) 10 mg</a></span></dd></div><div><dt>Neuroendocrine</dt><dd><span class="cmp-item"><a href="product/kisspeptin/">Kisspeptin-10 10 mg</a></span><span class="cmp-item"><a href="product/pt-141/">PT-141 (Bremelanotide) 10 mg</a></span><span class="cmp-item"><a href="product/epithalon/">Epithalon (Epitalon) 10 mg</a></span></dd></div><div><dt>Laboratory supplies</dt><dd><span class="cmp-item"><a href="product/bac-water/">Bacteriostatic Water 3 ml</a> · <a href="product/bac-water-10ml/">10 ml</a></span></dd></div></dl></nav>
+        <nav class="cmp-index cmp-tiles" aria-label="All compounds by research area"><h3>All compounds by research area</h3><dl><div><dt><img class="cmp-photo" src="assets/areas/metabolic.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Metabolic</span><a class="cmp-go" href="catalog/?area=metabolic" aria-label="See Metabolic in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/tirzepatide/">GLP2-T (Tirzepatide) 20 mg</a></span><span class="cmp-item"><a href="product/retatrutide/">GLP3-R (Retatrutide) 10 mg</a> · <a href="product/retatrutide-20mg/">20 mg</a> · <a href="product/retatrutide-30mg/">30 mg</a></span><span class="cmp-item"><a href="product/mots-c/">MOTS-c 10 mg</a></span></dd></div><div><dt><img class="cmp-photo" src="assets/areas/tissue.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Tissue models</span><a class="cmp-go" href="catalog/?area=tissue" aria-label="See Tissue models in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/bpc-157/">BPC-157 10 mg</a></span><span class="cmp-item"><a href="product/tb-500/">TB-500 10 mg</a></span></dd></div><div><dt><img class="cmp-photo" src="assets/areas/copper.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Copper peptides</span><a class="cmp-go" href="catalog/?area=copper" aria-label="See Copper peptides in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/ghk-cu-50mg/">GHK-Cu 50 mg</a> · <a href="product/ghk-cu/">100 mg</a></span><span class="cmp-item"><a href="product/ahk-cu/">AHK-Cu 50 mg</a></span></dd></div><div><dt><img class="cmp-photo" src="assets/areas/gh-axis.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>GH axis</span><a class="cmp-go" href="catalog/?area=gh-axis" aria-label="See GH axis in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/ipamorelin/">Ipamorelin 10 mg</a></span><span class="cmp-item"><a href="product/cjc-1295-no-dac/">CJC-1295 no DAC (Mod GRF 1-29) 10 mg</a></span><span class="cmp-item"><a href="product/tesamorelin/">Tesamorelin 10 mg</a> · <a href="product/tesamorelin-20mg/">20 mg</a></span><span class="cmp-item"><a href="product/igf-1-lr3/">IGF-1 LR3 1 mg</a></span></dd></div><div><dt><img class="cmp-photo" src="assets/areas/mitochondrial.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Mitochondrial</span><a class="cmp-go" href="catalog/?area=mitochondrial" aria-label="See Mitochondrial in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/nad-plus/">NAD+ 1000 mg</a></span><span class="cmp-item"><a href="product/ss-31/">SS-31 (Elamipretide) 10 mg</a></span></dd></div><div><dt><img class="cmp-photo" src="assets/areas/neuroendocrine.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Neuroendocrine</span><a class="cmp-go" href="catalog/?area=neuroendocrine" aria-label="See Neuroendocrine in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/kisspeptin/">Kisspeptin-10 10 mg</a></span><span class="cmp-item"><a href="product/pt-141/">PT-141 (Bremelanotide) 10 mg</a></span><span class="cmp-item"><a href="product/epithalon/">Epithalon (Epitalon) 10 mg</a></span></dd></div><div><dt><span class="cmp-photo cmp-photo-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400a2 2 0 0 0 1.800-3l-5-9V3"/></svg></span><span>Laboratory supplies</span><a class="cmp-go" href="catalog/?area=supplies" aria-label="See Laboratory supplies in the catalog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dt><dd><span class="cmp-item"><a href="product/bac-water/">Bacteriostatic Water 3 ml</a> · <a href="product/bac-water-10ml/">10 ml</a></span></dd></div><div class="cmp-all"><dt>Full catalog</dt><dd><span>All 22 products, with price and availability.</span><a class="btn" href="catalog/">Shop the catalog <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dd></div></dl></nav>
         <!-- HOME-INDEX:END -->
     </div>
   </section>
+
+  <!-- ============ Distribuidores (2026-12-31): margen por nivel, pedido mínimo
+       y los tres pasos de la solicitud. Los datos son los de la landing
+       (distribuidores.codexresearchlab.com). Lo genera build-seo.js (homeDist).
+       No borrar los marcadores. ============ -->
+  <!-- HOME-DIST:START -->
+        <section class="section home-dist" id="distributors">
+    <div class="home-dist-box">
+      <div class="home-dist-card">
+        <div class="home-dist-copy">
+          <span class="mono-tag">We are looking for distributors in Costa Rica and Panama</span>
+          <h2>Distribute Codex Research <span>in your country.</span></h2>
+          <dl class="home-dist-facts">
+            <div><dt>Margin from 45% to 64%</dt><dd>You buy at 55% of the retail price from your first order, and down to 36% with volume.</dd></div>
+            <div><dt>Minimum order of $1,000</dt><dd>In boxes of 10 vials that you can mix. Delivery in 3 to 5 days, with customs handled by us.</dd></div>
+          </dl>
+          <div class="home-dist-cta">
+            <a class="btn btn-primary" href="https://distribuidores.codexresearchlab.com/">Request distributor pricing <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="arrow-link" href="mailto:sales@codexresearchlab.com" aria-label="Email sales@codexresearchlab.com">sales@codexresearchlab.com</a>
+          </div>
+          <p class="home-dist-note">The application form is in Spanish.</p>
+        </div>
+        <div class="home-dist-table">
+          <h3>Your margin by tier</h3>
+          <table>
+            <thead><tr><th scope="col">Your order</th><th scope="col">You pay</th><th scope="col">Your margin</th></tr></thead>
+            <tbody><tr><th scope="row">1 to 4 boxes</th><td>55%</td><td><b>45%</b></td></tr><tr><th scope="row">5 to 14 boxes</th><td>48%</td><td><b>52%</b></td></tr><tr><th scope="row">15 to 29 boxes</th><td>42%</td><td><b>58%</b></td></tr><tr><th scope="row">30 boxes or more</th><td>36%</td><td><b>64%</b></td></tr></tbody>
+          </table>
+          <p>“You pay” is relative to the retail price. Boxes of 10 vials. Approximate percentages; they vary by one or two points depending on the product.</p>
+        </div>
+      </div>
+      <ol class="home-dist-steps">
+        <li><span>Step 1</span><h3>You send the application</h3><p>Seven questions, about a minute.</p></li>
+        <li><span>Step 2</span><h3>You receive the proposal</h3><p>By email, within 48 business hours, with the price list for your tier.</p></li>
+        <li><span>Step 3</span><h3>You place your first order</h3><p>From $1,000. It arrives in 3 to 5 days, with no paperwork on your side.</p></li>
+      </ol>
+    </div>
+  </section>
+        <!-- HOME-DIST:END -->
 
   <!-- ============ Contraste (la alternativa real: comprar sin lote ni COA).
         Hechos de proceso verificables por el propio visitante. Nada de
@@ -314,24 +370,16 @@
     </div>
   </section>
 
-  <!-- ============ CTA WhatsApp ============ -->
-  <section class="section cta-band">
-    <div class="container">
-      <h2>Questions? Message us.</h2>
-      <p>You can order without writing to anyone. If you prefer to ask first, we answer on WhatsApp.</p>
-      <a class="btn btn-primary" href="https://wa.me/50767749282" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-        Message us on WhatsApp
-      </a>
-    </div>
-  </section>
-
   <!-- ============ FAQ ============ -->
-  <section class="section" id="faq" style="padding-top:0;">
-    <div class="container">
+  <section class="section" id="faq">
+    <div class="container faq-split">
       <div class="section-head">
         <h2>Frequently asked questions</h2>
         <p>What people ask before ordering.</p>
+        <div class="faq-aside">
+          <p>Still unsure? A person answers on WhatsApp.</p>
+          <a class="arrow-link" href="https://wa.me/50767749282" target="_blank" rel="noopener">Message us on WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
       <div class="faq-list" id="faqList"></div>
     </div>

@@ -783,8 +783,14 @@ const ES_CANONICAL = { 'bac-water': 'bac-water-10ml' };
    y product.js lo repone al hidratar. Un compuesto con varias presentaciones va en un
    solo elemento: el nombre con la primera y las demás por sus mg. `current` es la
    ficha que lo muestra y sale sin enlace. */
-function compoundIndex(es, current, tag) {
+function compoundIndex(es, current, tag, tiles) {
+  // `tiles` (sólo la portada, 2026-12-31): cada área es una ficha con la foto
+  // de su tarjeta y una flecha al catálogo ya filtrado, y una ficha final
+  // lleva al catálogo entero. Los enlaces a las fichas son los mismos. Sin
+  // `tiles` (pie de las fichas de producto) sale la tabla de siempre.
   const num = (x) => parseFloat(String(x.mg).replace(',', '.')) || 0;
+  const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const cat = `${es ? 'es/' : ''}catalog/`;
   const rows = AREAS.map((a) => {
     const groups = [];
     a.slugs.forEach((slug) => {
@@ -800,11 +806,21 @@ function compoundIndex(es, current, tag) {
         : `<a href="${es ? 'es/' : ''}product/${x.slug}/">${label}</a>`;
     };
     const item = (g) => `<span class="cmp-item">${g.slice().sort((x, y) => num(x) - num(y)).map(one).join(' · ')}</span>`;
-    return `<div><dt>${es ? AREA_ES[a.key] : a.label}</dt><dd>${groups.map(item).join('')}</dd></div>`;
+    const name = es ? AREA_ES[a.key] : a.label;
+    if (!tiles) return `<div><dt>${name}</dt><dd>${groups.map(item).join('')}</dd></div>`;
+    // «Insumos» no tiene tarjeta de área en la portada, así que no tiene foto.
+    const photo = a.key === 'supplies'
+      ? '<span class="cmp-photo cmp-photo-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400a2 2 0 0 0 1.800-3l-5-9V3"/></svg></span>'
+      : `<img class="cmp-photo" src="assets/areas/${a.key}.webp" alt="" width="44" height="44" loading="lazy" decoding="async">`;
+    const go = `<a class="cmp-go" href="${cat}?area=${a.key}" aria-label="${es ? `Ver ${name} en el catálogo` : `See ${name} in the catalog`}">${arrow}</a>`;
+    return `<div><dt>${photo}<span>${name}</span>${go}</dt><dd>${groups.map(item).join('')}</dd></div>`;
   }).join('');
+  const all = !tiles ? '' : `<div class="cmp-all"><dt>${es ? 'Catálogo completo' : 'Full catalog'}</dt><dd><span>${es
+    ? `Los ${PRODUCTS.length} productos, con precio y disponibilidad.`
+    : `All ${PRODUCTS.length} products, with price and availability.`}</span><a class="btn" href="${cat}">${es ? 'Ver el catálogo' : 'Shop the catalog'} ${arrow}</a></dd></div>`;
   const h = tag || 'h2';
   const title = es ? 'Todos los compuestos por área de investigación' : 'All compounds by research area';
-  return `<nav class="cmp-index" aria-label="${title}"><${h}>${title}</${h}><dl>${rows}</dl></nav>`;
+  return `<nav class="cmp-index${tiles ? ' cmp-tiles' : ''}" aria-label="${title}"><${h}>${title}</${h}><dl>${rows}${all}</dl></nav>`;
 }
 /* Filas de la ficha técnica para el bloque «en breve» de la guía del compuesto
    (build-seo.js). La fila de la forma física no va: describe el vial, no la molécula. */

@@ -415,21 +415,24 @@ html.js #productMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s
   grid-template-columns: repeat(4, 1fr);
   gap: 1.2rem;
 }
-/* Tarjeta sin caja (2026-10-18), a la manera de feelpeptides.com y Elixa: la
-   foto lleva el borde redondeado y el texto va suelto debajo, sobre la página.
-   Sin elevación al pasar el ratón; basta con el zoom suave de la foto. */
+/* Tarjeta en caja (2026-12-31; el dueño la eligió frente a la suelta del
+   2026-10-18 tras verlas en maqueta, referencia cellgenic.com): borde fino,
+   esquinas amplias y una sombra corta debajo; la foto llena el ancho y el texto
+   va dentro. Sin elevación al pasar el ratón; basta con el zoom de la foto.
+   La alineación por filas está al final del archivo («Tarjeta en caja»). */
 .product-card {
   display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+  overflow: hidden; box-shadow: 0 14px 21px -28px rgba(0, 0, 0, .5);
 }
 .product-media {
   background: var(--bg-soft);
-  border-radius: var(--radius);
   overflow: hidden;
   display: grid; place-items: center;
   padding: 2rem 1rem 1.4rem;
 }
 .product-media .vial { transform: scale(.72); transform-origin: center; margin: -18px 0; }
-.product-info { padding: .95rem .1rem 0; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
+.product-info { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
 .product-info h3 { font-size: 1.02rem; letter-spacing: -.01em; }
 .product-price { color: var(--muted); font-size: .88rem; }
 .product-price b { color: var(--ink); font-size: 1rem; }
@@ -438,12 +441,12 @@ html.js #productMain:not(.is-ready) { visibility: hidden; animation: cdx-show 0s
    el «+» redondo ni la flecha de «View product →». */
 .add-btn {
   width: 100%; min-height: 42px; padding: .55rem 1rem;
-  border: 1px solid var(--ink); border-radius: 8px;
+  border: 1px solid #d3d4da; border-radius: 999px;
   background: transparent; color: var(--ink);
   font-size: .86rem; font-weight: 600;
-  transition: background .15s, color .15s;
+  transition: background .15s, color .15s, border-color .15s;
 }
-.add-btn:hover { background: var(--ink); color: #fff; }
+.add-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* ---------- Proceso ---------- */
 /* ===================== Cinta de texto en movimiento =====================
@@ -769,6 +772,49 @@ html.rgate-open, html.rgate-open body { overflow: hidden; }
   .catalog-hero-video { position: static; display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-position: right center; -webkit-mask-image: none; mask-image: none; }
   .catalog-hero-video.is-twin { position: absolute; top: 0; left: 0; right: auto; }
   .catalog-hero-text { max-width: none; padding: 1.4rem 1.3rem 1.6rem; }
+}
+
+/* Hero con producto destacado (2026-12-31). `is-feat` lo trae el HTML y
+   catalog.js lo quita si no hay promo: sin él valen las reglas de arriba (los
+   4 viales a todo el ancho). Dos columnas: el texto y, a la derecha, el video
+   3D de la ficha (4:5) recortado al panel. En móvil el video va arriba,
+   cuadrado, para no perder medio vial. El bloque del destacado reserva su alto
+   antes de que catalog.js lo pinte, así el título no salta. */
+.catalog-hero-card.is-feat {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: stretch;
+  height: auto; min-height: clamp(440px, 40vw, 580px); background: var(--bg-soft);
+}
+.catalog-hero-card.is-feat .catalog-hero-text {
+  max-width: none; display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(2rem, 4vw, 3.6rem) clamp(1.6rem, 5vw, 4.5rem);
+}
+.catalog-hero-card.is-feat .catalog-hero-text h1 { font-size: clamp(2.1rem, 3.8vw, 3.3rem); letter-spacing: -.03em; }
+.catalog-hero-card.is-feat .catalog-hero-text > p { font-size: 1rem; margin-top: .7rem; max-width: 46ch; }
+.catalog-feat { margin-top: clamp(1.4rem, 2.6vw, 2.2rem); padding-top: clamp(1.2rem, 2.2vw, 1.8rem); border-top: 1px solid #dcdce1; min-height: 14.8rem; }
+.catalog-feat h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; margin-top: .35rem; }
+.catalog-feat h2 a:hover { color: var(--accent); }
+.catalog-feat .catalog-feat-desc { color: var(--muted); font-size: .92rem; margin-top: .15rem; }
+.catalog-feat .catalog-feat-price { color: var(--muted); font-size: .92rem; margin-top: .75rem; }
+.catalog-feat-price b { color: var(--ink); font-size: 1.55rem; letter-spacing: -.02em; margin-right: .15rem; }
+.catalog-feat-price s.was { font-size: 1rem; margin-right: .5rem; }
+.catalog-feat-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: 1.3rem; }
+.catalog-feat-link { font-weight: 600; font-size: .92rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.catalog-feat-link:hover { color: var(--accent); }
+.catalog-hero-art { position: relative; overflow: hidden; background: #8e8e90; }
+.catalog-hero-art a { position: absolute; inset: 0; display: block; }
+.catalog-hero-clip { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+@media (max-width: 1100px) {
+  .catalog-hero-card.is-feat { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .catalog-hero-card.is-feat .catalog-hero-text { padding-inline: clamp(1.4rem, 3.4vw, 2.6rem); }
+}
+@media (max-width: 720px) {
+  .catalog-hero-card.is-feat { display: flex; flex-direction: column; min-height: 0; }
+  .catalog-hero-card.is-feat .catalog-hero-art { order: -1; aspect-ratio: 1; }
+  .catalog-hero-clip { object-position: 50% 30%; }
+  .catalog-hero-card.is-feat .catalog-hero-text { padding: 1.4rem 1.3rem 1.6rem; }
+  .catalog-feat { min-height: 17.7rem; }
+  .catalog-feat-price span { display: block; margin-top: .1rem; }
+  .catalog-feat-cta .btn { width: 100%; justify-content: center; }
 }
 
 /* ---------- Carrito (drawer) ---------- */
@@ -1488,6 +1534,12 @@ s.was, .pd-price-was {
 @media (max-width: 1319px) {
   .header-actions > .btn-primary { display: none; }
   .nav { gap: 1.25rem; }
+}
+/* «Ser distribuidor» (2026-12-31) no repite ningún enlace del menú, así que se
+   queda mientras quepa: logo + menú + acciones piden 1187 px de ventana con los
+   enlaces en español. Por debajo sigue en el menú móvil. */
+@media (min-width: 1190px) and (max-width: 1319px) {
+  .header-actions > .header-cta-dist { display: inline-flex; }
 }
 @media (max-width: 1100px) {
   .nav { display: none; }
@@ -2264,3 +2316,49 @@ a, button, input, select, textarea, label, summary,
 .pd-pricetable small { color: var(--muted); font-size: .82em; }
 /* Sin esto el ítem del grid crece al ancho de la tabla de precios y el móvil se desborda. */
 .pd-info-main { min-width: 0; }
+
+
+/* ---------- Tarjeta en caja: filas alineadas (2026-12-31) ---------- */
+/* El descriptor de la tarjeta puede ocupar una línea o dos. Con subgrid cada
+   fila de tarjetas comparte sus renglones (foto, descriptor, nombre, precio,
+   botón): si un descriptor se parte, los nombres de esa fila siguen a la misma
+   altura. El texto deja de ir en .product-info (display: contents) y su
+   relleno pasa a los hijos. La separación entre filas va como margen y no como
+   `gap`: un subgrid con un gap distinto al del padre le roba medio hueco a su
+   primer renglón, que es la foto. Sin subgrid queda la tarjeta flex de arriba. */
+@supports (grid-template-rows: subgrid) {
+  .products-grid { row-gap: 0; }
+  .products-grid .product-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; margin-bottom: 1.2rem; padding-bottom: 1.2rem; }
+  .products-grid .product-info { display: contents; }
+  .products-grid .product-info > * { margin-inline: 1.15rem; }
+  .products-grid .product-info > .mono-tag { margin-top: .95rem; align-self: end; line-height: 1.3; }
+  .products-grid .product-info > h3,
+  .products-grid .product-info > .product-price { margin-top: .25rem; }
+  .products-grid .product-cta { margin-top: 0; }
+}
+@media (max-width: 540px) {
+  .product-card { border-radius: 18px; }
+  .product-info { padding: .8rem .7rem .85rem; }
+  @supports (grid-template-rows: subgrid) {
+    .products-grid .product-card { margin-bottom: .75rem; padding-bottom: .85rem; }
+    .products-grid .product-info > * { margin-inline: .7rem; }
+    .products-grid .product-info > .mono-tag { margin-top: .85rem; }
+  }
+}
+
+/* ---------- Cierre para distribuidores (2026-12-31) ---------- */
+/* Sólo en el catálogo en español (lo pinta layout.js antes del pie). */
+.dist-close { padding: 1rem 0 1.2rem; }
+.dist-close-card {
+  width: min(1360px, calc(100% - 2 * clamp(16px, 3vw, 40px))); margin-inline: auto;
+  border-radius: 28px; background: var(--bg-soft);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center;
+}
+.dist-close h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 400; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.dist-close-body p { color: #4b4f57; font-size: 1.05rem; max-width: 44ch; }
+.dist-close-cta { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+@media (max-width: 820px) {
+  .dist-close-card { grid-template-columns: 1fr; border-radius: 20px; }
+  .dist-close-cta .btn { width: 100%; justify-content: center; text-align: center; }
+}

@@ -655,6 +655,36 @@ const SHIPPING_LINE_ES = 'Los pedidos salen de stock local en cada país. Panam�
    uno distinto en el HTML crudo y en la página renderizada. Solo datos que ya
    están en este archivo (envío, pago, lote), nada que no se pueda comprobar. */
 const nameEs = (p) => p.nameEs || p.name;
+
+/* Descriptor de la tarjeta (2026-12-31): la línea gris de encima del nombre dice
+   qué es el compuesto, no su número CAS. El texto en inglés es el que lleva
+   impreso la etiqueta del vial; el español es su traducción. NAD+ es la
+   excepción: su línea es el nombre completo del compuesto. Sólo describe la
+   molécula: nada de efectos ni de usos. Un producto sin fila aquí conserva su
+   `tag` (el agua, por ejemplo). El CAS sigue en la ficha. */
+const DESCRIPTOR = {
+  'tirzepatide':      ['GIP / GLP-1 receptor agonist', 'Agonista de receptores GIP / GLP-1'],
+  'retatrutide':      ['GIP / GLP-1 / glucagon receptor agonist', 'Agonista de receptores GIP / GLP-1 / glucagón'],
+  'retatrutide-20mg': ['GIP / GLP-1 / glucagon receptor agonist', 'Agonista de receptores GIP / GLP-1 / glucagón'],
+  'retatrutide-30mg': ['GIP / GLP-1 / glucagon receptor agonist', 'Agonista de receptores GIP / GLP-1 / glucagón'],
+  'bpc-157':          ['15-amino acid peptide', 'Péptido de 15 aminoácidos'],
+  'mots-c':           ['Mitochondrial-derived peptide', 'Péptido de origen mitocondrial'],
+  'ipamorelin':       ['GHS-R1a agonist pentapeptide', 'Pentapéptido agonista de GHS-R1a'],
+  'ghk-cu':           ['Copper-binding tripeptide complex', 'Complejo de tripéptido y cobre'],
+  'ghk-cu-50mg':      ['Copper-binding tripeptide complex', 'Complejo de tripéptido y cobre'],
+  'ahk-cu':           ['Copper-binding tripeptide complex', 'Complejo de tripéptido y cobre'],
+  'pt-141':           ['Melanocortin receptor agonist', 'Agonista de receptores de melanocortina'],
+  'nad-plus':         ['Nicotinamide adenine dinucleotide', 'Nicotinamida adenina dinucleótido'],
+  'tesamorelin':      ['N-hexenoyl GHRH analog', 'Análogo N-hexenoilo de GHRH'],
+  'tesamorelin-20mg': ['N-hexenoyl GHRH analog', 'Análogo N-hexenoilo de GHRH'],
+  'cjc-1295-no-dac':  ['GHRH (1-29) analog', 'Análogo de GHRH (1-29)'],
+  'igf-1-lr3':        ['Recombinant IGF-1 analog', 'Análogo recombinante de IGF-1'],
+  'tb-500':           ['Synthetic thymosin β4 fragment', 'Fragmento sintético de timosina β4'],
+  'ss-31':            ['Mitochondria-targeted tetrapeptide', 'Tetrapéptido dirigido a la mitocondria'],
+  'epithalon':        ['Synthetic pineal tetrapeptide', 'Tetrapéptido pineal sintético'],
+  'kisspeptin':       ['KISS1R agonist decapeptide', 'Decapéptido agonista de KISS1R'],
+};
+const descriptor = (p, es) => (DESCRIPTOR[p.slug] ? DESCRIPTOR[p.slug][es ? 1 : 0] : '');
 // La otra grafía con la que también se busca el compuesto («ipamorelin» además de
 // «ipamorelina»). `altEs` la fija a mano cuando hay más de una: los GLP se buscan en
 // Panamá por el compuesto («tirzepatida», «retatrutide») y la tienda los vende como
@@ -2673,4 +2703,4 @@ const AREAS = [
 window.REA = { PRODUCTS, RETIRED_PRODUCTS, AREAS, FAQS, FAQS_ES, BUSINESS, COUNTRIES, MANUAL_PAY, COUPONS, BATCHES, batchFor, SALE, PROMOS, promoEndsAt,
   STOCK_BY_COUNTRY, applyStock, setStock,
   WHATSAPP: '50767749282', productFaq, productFaqEs, nameEs, altNamesEs, altNamesEn, nameEnFull, presInName, h1Es, h1En, siblingsLine, areaLine, compoundIndex, ES_CANONICAL, fichaRows, guideState, stockIsLive, oosAltHtml, labBlock, panamaBlockEs, fichaExtraEs, fechaEs, fichaExtraEn, usShipping, noUsShipping, usBlockEn, SHIPPING_LINE, SHIPPING_LINE_ES, PAYMENT_LINE,
-  faqs, overview };
+  faqs, overview, descriptor };

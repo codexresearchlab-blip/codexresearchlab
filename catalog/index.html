@@ -86,16 +86,19 @@
 
   <div data-header></div>
 
-  <!-- Hero a todo el ancho: 4 viales flotando (render 3D, 8 s en bucle, 2026-10-21),
-       con el título encima. El video es decorativo. -->
+  <!-- Hero del catálogo (2026-12-31). A la izquierda el título y, debajo, el
+       producto destacado; a la derecha su video 3D, el de la ficha. El destacado
+       es la primera línea de PROMOS (data.js) y lo pinta catalog.js en #catFeat
+       y #catHeroArt. Sin promo, catalog.js quita `is-feat` y deja el hero de
+       antes: los 4 viales flotando a todo el ancho con el título encima. -->
   <section class="page-head catalog-hero">
-    <div class="catalog-hero-card">
-      <video class="catalog-hero-video" src="assets/catalog-hero-full.mp4" poster="assets/catalog-hero-full.jpg"
-        width="2000" height="1000" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="catalog-hero-card is-feat" id="catHero">
       <div class="catalog-hero-text">
         <h1>Verified compounds</h1>
         <p>Ships from local stock: 48-72 h in the United States, 1-2 h in Panama City. Every batch includes its certificate of analysis.</p>
+        <div class="catalog-feat" id="catFeat"></div>
       </div>
+      <div class="catalog-hero-art" id="catHeroArt"></div>
     </div>
   </section>
 

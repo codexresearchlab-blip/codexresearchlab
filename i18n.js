@@ -206,6 +206,12 @@
     '<b>Same-day delivery in Panama City</b>, in your hands in 1-2 h': '<b>Entrega el mismo día en Ciudad de Panamá</b>, en tus manos en 1-2 h',
     '<b>Fast, sealed delivery across the US</b>': '<b>Entrega rápida y sellada en todo EE.UU.</b>',
     'Single vial': 'Vial individual',
+    // Hero del catálogo (producto destacado)
+    'Offer through {date}': 'Oferta hasta el {date}',
+    'Featured': 'Destacado',
+    '{pct}% off': '{pct}% menos',
+    'View {name}': 'Ver {name}',
+    'View certificate for batch {code}': 'Ver certificado del lote {code}',
     'Pack · 3 vials': 'Pack · 3 viales',
     'Pack · 5 vials': 'Pack · 5 viales',
     'Pack · 10 vials': 'Pack · 10 viales',

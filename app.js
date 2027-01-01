@@ -37,7 +37,12 @@
 
   // El número CAS no se parte por sus guiones en tarjetas estrechas; el resto
   // del tag sí puede pasar a otra línea.
+  // Desde el 2026-12-31 la línea dice qué es el compuesto (`descriptor()` en
+  // data.js); el CAS queda para el producto que no tenga descriptor. «GLP-1»
+  // no se parte, y la barra de «GIP / GLP-1» se queda pegada a lo de antes.
   const cardTag = (p) => {
+    const d = window.REA.descriptor ? window.REA.descriptor(p, window.REAi18n.lang === 'es') : '';
+    if (d) return d.replace(/ \//g, '&nbsp;/').replace(/GLP-1/g, '<span class="nowrap">GLP-1</span>');
     const t = window.T(p.tag);
     return p.cas && t.includes(p.cas) ? t.replace(p.cas, `<span class="nowrap">${p.cas}</span>`) : t;
   };

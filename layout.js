@@ -36,6 +36,15 @@
     return PAIRED.some((r) => r.test(p)) ? { href: '/es' + p, label: 'Español', code: 'ES' } : null;
   }
   const alt = altLang();
+  /* Botón principal del header (2026-12-31). En español lleva a la landing de
+     distribuidores: «Ver productos» repetía el enlace «Productos» de al lado, y
+     captar distribuidores es el foco desde el 2026-12-07. La landing sólo está
+     en español, así que en inglés el botón sigue yendo al catálogo. */
+  const DIST_URL = 'https://distribuidores.codexresearchlab.com/';
+  const headerCta = (cls, attrs) => (LANG === 'es'
+    ? `<a class="btn btn-primary header-cta-dist ${cls}" href="${DIST_URL}"${attrs}>Ser distribuidor</a>`
+    : `<a class="btn btn-primary ${cls}" href="${U('catalog/')}"${attrs}>${T('Shop products')}</a>`);
+
   const langLink = alt ? `<a class="lang-switch" href="${alt.href}" hreflang="${alt.code.toLowerCase()}">${alt.label}</a>` : '';
 
   // Región = idioma (2026-12-26): Estados Unidos es la versión en inglés y
@@ -83,7 +92,7 @@
         </nav>
         <div class="header-actions">
           ${langLink}
-          <a class="btn btn-primary hide-sm" href="${U('catalog/')}" style="padding:.6rem 1.2rem; font-size:.88rem;">${T('Shop products')}</a>
+          ${headerCta('hide-sm', ' style="padding:.6rem 1.2rem; font-size:.88rem;"')}
           <div class="country-wrap">
             <button class="country-chip" id="countryChip" aria-haspopup="true" aria-expanded="false" aria-label="${T('Change region')}"></button>
             <div class="country-menu" id="countryMenu" hidden>
@@ -123,7 +132,7 @@
       ${link(HOME + '#proceso', T('Process'), 'proceso')}
       ${link(HOME + '#faq', T('FAQ'), 'faq')}
       ${alt ? `<a class="mobile-nav-lang" href="${alt.href}" hreflang="${alt.code.toLowerCase()}">${alt.label}</a>` : ''}
-      <a class="btn btn-primary mobile-nav-cta" href="${U('catalog/')}">${T('Shop products')}</a>
+      ${headerCta('mobile-nav-cta', '')}
     </nav>`;
 
   // Identidad legal: sólo se pinta lo que exista en data.js (nada inventado).
@@ -171,7 +180,7 @@
               <a href="${HOME}#proceso">${T('Our process')}</a>
               <a href="${HOME}#faq">${T('FAQ')}</a>
               <a href="${U('blog/')}">${T('Blog')}</a>
-              <a href="https://distribuidores.codexresearchlab.com/">${T('Distributors')}</a>
+              <a href="${DIST_URL}">${T('Distributors')}</a>
             </div>
             <div class="footer-col">
               <h4>${T('Legal')}</h4>
@@ -247,6 +256,26 @@
         header.insertAdjacentElement('afterend', anchor);
       }
     }
+  }
+  /* Cierre para distribuidores (2026-12-31): sólo en el catálogo en español,
+     justo antes del pie. Pedido mínimo, plazo y certificado son los que publica
+     la landing; si cambian allá, cambian aquí. */
+  const pie = document.querySelector('[data-footer]');
+  if (pie && LANG === 'es' && document.getElementById('catGrid')) {
+    const correo = (window.REA.BUSINESS || {}).email;
+    pie.insertAdjacentHTML('beforebegin', `
+      <section class="dist-close" aria-labelledby="distCloseTitle">
+        <div class="dist-close-card">
+          <h2 id="distCloseTitle">¿Compras para revender?</h2>
+          <div class="dist-close-body">
+            <p>Precios de distribuidor con pedido mínimo de $1.000, entrega en 3 a 5 días y el certificado de análisis de cada lote.</p>
+            <div class="dist-close-cta">
+              <a class="btn btn-primary" href="${DIST_URL}">Solicitar precios de distribuidor</a>
+              ${correo ? `<a class="btn btn-ghost" href="mailto:${correo}">${correo}</a>` : ''}
+            </div>
+          </div>
+        </div>
+      </section>`);
   }
   mount('[data-footer]', footerHTML);
   document.body.insertAdjacentHTML('beforeend', gateHTML);

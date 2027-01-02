@@ -40,7 +40,7 @@
      distribuidores: «Ver productos» repetía el enlace «Productos» de al lado, y
      captar distribuidores es el foco desde el 2026-12-07. La landing sólo está
      en español, así que en inglés el botón sigue yendo al catálogo. */
-  const DIST_URL = 'https://distribuidores.codexresearchlab.com/';
+  const DIST_URL = 'https://costarica.codexresearchlab.com/';
   const headerCta = (cls, attrs) => (LANG === 'es'
     ? `<a class="btn btn-primary header-cta-dist ${cls}" href="${DIST_URL}"${attrs}>Ser distribuidor</a>`
     : `<a class="btn btn-primary ${cls}" href="${U('catalog/')}"${attrs}>${T('Shop products')}</a>`);
@@ -345,7 +345,7 @@
   // 2026-11-29: lo mismo para la página puente de promociones
   // (verify.codexresearchlab.com, repo landing-verify). Esa sí pide confirmar 21+ y
   // uso de laboratorio justo al lado del botón de entrada.
-  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es', 'verify.codexresearchlab.com', 'distribuidores.codexresearchlab.com'];
+  const LANDING_HOSTS = ['codexresearchlab.es', 'www.codexresearchlab.es', 'verify.codexresearchlab.com', 'costarica.codexresearchlab.com', 'distribuidores.codexresearchlab.com'];
   function arrivedFromLanding() {
     try {
       const u = new URL(location.href);

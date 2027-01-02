@@ -1,1 +1,1 @@
-location.replace('https://distribuidores.codexresearchlab.com/' + location.search + location.hash);
+location.replace('https://costarica.codexresearchlab.com/' + location.search + location.hash);
